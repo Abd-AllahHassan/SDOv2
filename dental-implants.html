@@ -1,0 +1,4422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dental Implants in Al Mushrif, Abu Dhabi | Permanent Smile Solutions – SDOC</title>
+  <meta
+    name="description"
+    content="Get natural-looking, permanent dental implants at SDO Center, Al Mushrif. Expert specialists, modern technology & free consultations. Book your appointment today."
+  />
+  <link rel="canonical" href="https://sdov2.vercel.app/dental-implants" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./favicon-192x192.png" />
+  <link rel="shortcut icon" href="./favicon.ico" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            skyMatte: '#DFF1FA',
+            skySurface: '#ECF7FD',
+            navyDeep: '#0B2C3D',
+            navyCard: '#0E3448',
+            emeraldDark: '#059669',
+            emeraldGlow: '#10B981',
+            emeraldSoft: '#34D399',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-light: #DFF1FA;
+      --surface-light: #ECF7FD;
+      --bg-dark: #0B2C3D;
+      --surface-dark: #0E3448;
+      --accent-on-light: #059669;
+      --accent-on-dark: #10B981;
+      --accent-bright: #34D399;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-light);
+      color: var(--bg-dark);
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body.is-loading {
+      overflow: hidden;
+    }
+
+    /* Subtle matte paper grain overlay */
+    .matte-grain::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ==========================================================================
+       1. DENTAL IMPLANT PRELOADER
+       ========================================================================== */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #0B2C3D;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition:
+        opacity 0.85s var(--ease-out-expo),
+        visibility 0.85s ease;
+    }
+
+    /* Subtle matte grain texture matching the landing page */
+    #preloader::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Ambient deep radial sanctuary glow */
+    #preloader::after {
+      content: '';
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 9999px;
+      background: radial-gradient(
+        circle,
+        rgba(16, 185, 129, 0.14) 0%,
+        rgba(14, 52, 72, 0.25) 45%,
+        transparent 72%
+      );
+      opacity: 0.35;
+      transform: scale(0.8);
+      transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
+      pointer-events: none;
+    }
+
+    #preloader.is-locked::after {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    #preloader.is-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .preloader-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: min(420px, 88vw);
+      transition: transform 0.9s var(--ease-out-expo), opacity 0.65s ease;
+    }
+
+    #preloader.is-done .preloader-stage {
+      transform: scale(1.06) translateY(-10px);
+      opacity: 0;
+    }
+
+    /* Subtle vertical surgical axis guide */
+    .preloader-axis-v {
+      position: absolute;
+      top: -28px;
+      bottom: 68px;
+      left: 50%;
+      width: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(223, 241, 250, 0.14) 30%,
+        rgba(16, 185, 129, 0.32) 70%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    /* Horizontal Smooth Wave SVG echoing Section 4's glowing wave */
+    .preloader-wave-svg {
+      position: absolute;
+      top: 44px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 420px;
+      height: 64px;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .preloader-wave-base {
+      fill: none;
+      stroke: rgba(223, 241, 250, 0.12);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+    }
+
+    .preloader-wave-glow {
+      fill: none;
+      stroke: #10B981;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-dasharray: 460;
+      stroke-dashoffset: 460;
+      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.9));
+      transition: stroke-dashoffset 0.95s var(--ease-out-expo);
+    }
+
+    #preloader.is-locked .preloader-wave-glow {
+      stroke-dashoffset: 0;
+    }
+
+    /* Implant Assembly Stage + Upward Emerald Light Cone Reflection */
+    .preloader-implant-stage {
+      position: relative;
+      width: 148px;
+      height: 158px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preloader-implant-stage::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      width: 164px;
+      height: 96px;
+      transform: translateX(-50%) scale(0.72);
+      border-radius: 50% 50% 0 0;
+      background: radial-gradient(
+        ellipse at 50% 100%,
+        rgba(16, 185, 129, 0.48) 0%,
+        rgba(52, 211, 153, 0.16) 50%,
+        transparent 78%
+      );
+      filter: blur(14px);
+      opacity: 0.1;
+      pointer-events: none;
+      transition: opacity 0.75s var(--ease-out-expo), transform 0.75s var(--ease-out-expo);
+    }
+
+    #preloader.is-locked .preloader-implant-stage::after {
+      opacity: 1;
+      transform: translateX(-50%) scale(1.1);
+    }
+
+    /* 3-Part Precision Implant Assembly: Root -> Abutment -> Custom Crown */
+    .implant-part-root,
+    .implant-part-abutment,
+    .implant-part-crown {
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .implant-part-root {
+      transform: translateY(20px);
+    }
+
+    .implant-part-abutment {
+      transform: translateY(-18px);
+    }
+
+    .implant-part-crown {
+      transform: translateY(-30px);
+    }
+
+    #preloader.is-running .implant-part-root {
+      animation: seatImplantPart 0.72s var(--ease-out-expo) 0.12s forwards;
+    }
+
+    #preloader.is-running .implant-part-abutment {
+      animation: seatImplantPart 0.68s var(--ease-out-expo) 0.44s forwards;
+    }
+
+    #preloader.is-running .implant-part-crown {
+      animation: seatImplantPart 0.76s var(--ease-out-expo) 0.76s forwards;
+    }
+
+    @keyframes seatImplantPart {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Center Lock Node Pulse at the Abutment Junction (echoes Section 4 nodes) */
+    .preloader-lock-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      transform: scale(0.35);
+    }
+
+    #preloader.is-locked .preloader-lock-ring {
+      animation: preloaderLockPulse 0.9s var(--ease-out-expo) forwards;
+    }
+
+    @keyframes preloaderLockPulse {
+      0% {
+        opacity: 0.95;
+        transform: scale(0.45);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(2.8);
+      }
+    }
+
+    .preloader-lock-dot {
+      opacity: 0.35;
+      transition: opacity 0.45s ease, filter 0.45s ease;
+    }
+
+    #preloader.is-locked .preloader-lock-dot {
+      opacity: 1;
+      filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.95));
+    }
+
+    /* Signature Illuminated Architectural Pedestal Base (matches Section 4 & 7) */
+    .preloader-pedestal {
+      position: relative;
+      width: 248px;
+      margin-top: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .preloader-pedestal-glow {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0.62);
+      width: 96%;
+      height: 36px;
+      border-radius: 9999px;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(16, 185, 129, 0.52) 0%,
+        rgba(16, 185, 129, 0.14) 50%,
+        transparent 76%
+      );
+      filter: blur(11px);
+      opacity: 0.14;
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+    }
+
+    .preloader-pedestal-beam-track {
+      width: 86%;
+      height: 2.5px;
+      border-radius: 9999px;
+      background-color: rgba(223, 241, 250, 0.12);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .preloader-pedestal-beam-fill {
+      width: 0%;
+      height: 100%;
+      margin: 0 auto;
+      border-radius: 9999px;
+      background: linear-gradient(
+        90deg,
+        rgba(16, 185, 129, 0.55) 0%,
+        #34D399 50%,
+        rgba(16, 185, 129, 0.55) 100%
+      );
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.92);
+    }
+
+    .preloader-pedestal-plate {
+      width: 100%;
+      height: 8px;
+      margin-top: 3px;
+      border-radius: 9999px;
+      background: linear-gradient(
+        180deg,
+        rgba(223, 241, 250, 0.08) 0%,
+        rgba(14, 52, 72, 0.94) 55%,
+        rgba(11, 44, 61, 1) 100%
+      );
+      border: 1px solid rgba(223, 241, 250, 0.12);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.65s ease, box-shadow 0.7s var(--ease-out-expo);
+    }
+
+    #preloader.is-locked .preloader-pedestal-glow {
+      opacity: 1;
+      transform: translateX(-50%) scaleX(1.06);
+    }
+
+    #preloader.is-locked .preloader-pedestal-plate {
+      border-color: rgba(52, 211, 153, 0.55);
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.55),
+        0 -4px 18px rgba(16, 185, 129, 0.48);
+    }
+
+    .preloader-meta {
+      margin-top: 22px;
+      width: 248px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(223, 241, 250, 0.7);
+    }
+
+    .preloader-pct {
+      color: #34D399;
+    }
+
+    .preloader-phase {
+      margin-top: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(223, 241, 250, 0.42);
+      height: 14px;
+      transition: color 0.4s ease;
+    }
+
+    #preloader.is-locked .preloader-phase {
+      color: #34D399;
+    }
+
+    /* ==========================================================================
+       2. ADAPTIVE NAVBAR
+       ========================================================================== */
+    #site-nav {
+      transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease;
+    }
+
+    #site-nav.nav-light {
+      background-color: rgba(223, 241, 250, 0.86);
+      color: #0B2C3D;
+      border-bottom: 1px solid rgba(11, 44, 61, 0.08);
+    }
+
+    #site-nav.nav-dark {
+      background-color: rgba(11, 44, 61, 0.88);
+      color: #DFF1FA;
+      border-bottom: 1px solid rgba(223, 241, 250, 0.1);
+    }
+
+    /* ==========================================================================
+       3. HERO — "THE ARCHITECTURAL APERTURE"
+          CAMERA APERTURE OPEN + MOUSE PARALLAX + MASKED LINES + PEDESTAL DOCK + DEPTH EXIT
+       ========================================================================== */
+    #section-hero {
+      --hero-exit-scale: 1;
+      --hero-exit-opacity: 1;
+      --hero-px: 0px;
+      --hero-py: 0px;
+    }
+
+    .hero-exit-wrapper {
+      transform: scale(var(--hero-exit-scale));
+      opacity: var(--hero-exit-opacity);
+      transform-origin: center top;
+      will-change: transform, opacity;
+      transition: opacity 0.1s linear;
+    }
+
+    .hero-aperture-frame {
+      clip-path: inset(11% 10% 11% 10% round 28px);
+      opacity: 0;
+      transition:
+        clip-path 1.45s var(--ease-out-expo) 0.05s,
+        opacity 0.9s ease 0.05s;
+      will-change: clip-path, opacity;
+    }
+
+    body.hero-ready .hero-aperture-frame {
+      clip-path: inset(0% 0% 0% 0% round 0px);
+      opacity: 1;
+    }
+
+    .hero-bg-image {
+      transform: translate3d(var(--hero-px), var(--hero-py), 0) scale(1.12);
+      transition: transform 1.65s var(--ease-out-expo) 0.05s;
+      will-change: transform;
+    }
+
+    body.hero-ready .hero-bg-image {
+      transform: translate3d(var(--hero-px), var(--hero-py), 0) scale(1.045);
+    }
+
+    body.hero-parallax-active .hero-bg-image {
+      transition: transform 0.12s linear;
+    }
+
+    .hero-bg-scrim {
+      background: linear-gradient(
+        102deg,
+        rgba(223, 241, 250, 0.97) 0%,
+        rgba(223, 241, 250, 0.91) 44%,
+        rgba(223, 241, 250, 0.64) 72%,
+        rgba(223, 241, 250, 0.30) 100%
+      );
+    }
+
+    @media (max-width: 1024px) {
+      .hero-bg-scrim {
+        background: linear-gradient(
+          180deg,
+          rgba(223, 241, 250, 0.94) 0%,
+          rgba(223, 241, 250, 0.87) 60%,
+          rgba(223, 241, 250, 0.96) 100%
+        );
+      }
+    }
+
+    .hero-line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.06em;
+    }
+
+    .hero-line-inner {
+      display: inline-block;
+      transform: translateY(112%);
+      opacity: 0;
+      transition:
+        transform 1.05s var(--ease-out-expo),
+        opacity 0.75s ease;
+      will-change: transform, opacity;
+    }
+
+    body.hero-ready .hero-line-inner {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+
+    .hero-line-delay-1 { transition-delay: 0.14s; }
+    .hero-line-delay-2 { transition-delay: 0.28s; }
+    .hero-line-delay-3 { transition-delay: 0.42s; }
+
+    .hero-highlight-phrase {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-highlight-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0.02em;
+      height: 2.5px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #059669 0%, #10B981 55%, #34D399 100%);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.7), 0 2px 10px rgba(5, 150, 105, 0.4);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.95s var(--ease-out-expo) 0.78s;
+    }
+
+    body.hero-ready .hero-highlight-line {
+      transform: scaleX(1);
+    }
+
+    .hero-enter-sub {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.95s var(--ease-out-expo) 0.52s, transform 0.95s var(--ease-out-expo) 0.52s;
+    }
+
+    .hero-enter-ctas {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.95s var(--ease-out-expo) 0.64s, transform 0.95s var(--ease-out-expo) 0.64s;
+    }
+
+    .hero-enter-bottom {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 1s var(--ease-out-expo) 0.74s, transform 1s var(--ease-out-expo) 0.74s;
+    }
+
+    body.hero-ready .hero-enter-sub,
+    body.hero-ready .hero-enter-ctas,
+    body.hero-ready .hero-enter-bottom {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Trust Bar: Floating Pedestal Dock */
+    .trust-dock-card {
+      background-color: rgba(236, 247, 253, 0.86);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(11, 44, 61, 0.11);
+      box-shadow:
+        0 20px 44px -18px rgba(11, 44, 61, 0.18),
+        0 10px 24px -12px rgba(5, 150, 105, 0.18);
+    }
+
+    .trust-dock-item {
+      cursor: default;
+      transition: color 0.35s ease, transform 0.35s var(--ease-out-expo);
+    }
+
+    .trust-dock-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(5, 150, 105, 0.1);
+      border: 1px solid rgba(5, 150, 105, 0.22);
+      color: #059669;
+      transition:
+        background-color 0.35s ease,
+        color 0.35s ease,
+        box-shadow 0.35s ease,
+        transform 0.35s var(--ease-out-expo);
+    }
+
+    .trust-dock-item:hover .trust-dock-check {
+      background-color: #059669;
+      color: #ECF7FD;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.72);
+      transform: scale(1.1);
+    }
+
+    /* ==========================================================================
+       4. SHARED SCROLL REVEAL & LIGHT-SURFACE PEDESTAL BASE
+       ========================================================================== */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .light-pedestal-base {
+      position: relative;
+      width: 84%;
+      margin: 14px auto 0;
+      height: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .light-pedestal-glow {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0.88);
+      width: 92%;
+      height: 36px;
+      border-radius: 9999px;
+      background: radial-gradient(
+        ellipse at 50% 80%,
+        rgba(5, 150, 105, 0.34) 0%,
+        rgba(16, 185, 129, 0.12) 52%,
+        transparent 78%
+      );
+      filter: blur(9px);
+      opacity: 0.72;
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+    }
+
+    .light-pedestal-beam {
+      width: 82%;
+      height: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(5, 150, 105, 0.55) 20%,
+        #10B981 50%,
+        rgba(5, 150, 105, 0.55) 80%,
+        transparent 100%
+      );
+      box-shadow: 0 0 12px rgba(5, 150, 105, 0.55);
+      transition: transform 0.7s var(--ease-out-expo), box-shadow 0.7s var(--ease-out-expo);
+    }
+
+    .light-pedestal-plate {
+      width: 100%;
+      height: 7px;
+      margin-top: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 44, 61, 0.14) 0%,
+        rgba(11, 44, 61, 0.05) 100%
+      );
+      border: 1px solid rgba(5, 150, 105, 0.25);
+    }
+
+    .pedestal-pulse .light-pedestal-glow {
+      opacity: 1;
+      transform: translateX(-50%) scaleX(1.06);
+    }
+
+    .pedestal-pulse .light-pedestal-beam {
+      transform: scaleX(1.06);
+      box-shadow: 0 0 18px rgba(5, 150, 105, 0.9), 0 -6px 20px rgba(16, 185, 129, 0.55);
+    }
+
+    /* ==========================================================================
+       5. SECTION 1: WHAT ARE DENTAL IMPLANTS?
+          SCROLL STORYTELLING + KINETIC TYPOGRAPHY + STICKY PEDESTAL STAGE
+       ========================================================================== */
+    .kinetic-line {
+      color: rgba(11, 44, 61, 0.22);
+      transition: color 0.7s var(--ease-out-expo);
+    }
+
+    .kinetic-line.is-lit {
+      color: #0B2C3D;
+    }
+
+    .kinetic-line.is-passed {
+      color: rgba(11, 44, 61, 0.62);
+    }
+
+    .story-visual-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      background-color: #0B2C3D;
+      box-shadow:
+        0 28px 60px -22px rgba(11, 44, 61, 0.28),
+        0 14px 30px -12px rgba(5, 150, 105, 0.18);
+    }
+
+    .story-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.06);
+      transition:
+        opacity 0.95s var(--ease-out-expo),
+        transform 1.15s var(--ease-out-expo);
+      pointer-events: none;
+    }
+
+    .story-slide.is-active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    .story-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .story-beacon {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      background-color: rgba(11, 44, 61, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #DFF1FA;
+    }
+
+    .story-beacon-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: #34D399;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.95);
+    }
+
+    /* ==========================================================================
+       6. SECTION 2: WHY CHOOSE DENTAL IMPLANTS?
+          INTERACTIVE EXPANDING ARCHITECTURAL PANELS
+       ========================================================================== */
+    .expanding-panels-deck {
+      display: flex;
+      gap: 14px;
+      height: 520px;
+    }
+
+    .expand-panel {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      border-radius: 1.35rem;
+      overflow: hidden;
+      background-color: #0E3448;
+      border: 1px solid rgba(223, 241, 250, 0.12);
+      cursor: pointer;
+      transition:
+        flex 0.8s var(--ease-out-expo),
+        border-color 0.55s ease,
+        box-shadow 0.65s var(--ease-out-expo);
+    }
+
+    .expand-panel.is-active {
+      flex: 3.5;
+      border-color: rgba(52, 211, 153, 0.45);
+      box-shadow:
+        0 24px 54px -18px rgba(4, 18, 27, 0.62),
+        0 14px 32px -12px rgba(16, 185, 129, 0.25);
+    }
+
+    .expand-panel-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.16;
+      transform: scale(1.08);
+      transition: opacity 0.8s var(--ease-out-expo), transform 1.1s var(--ease-out-expo);
+    }
+
+    .expand-panel.is-active .expand-panel-bg {
+      opacity: 0.52;
+      transform: scale(1);
+    }
+
+    .expand-panel-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 44, 61, 0.35) 0%,
+        rgba(11, 44, 61, 0.62) 55%,
+        rgba(11, 44, 61, 0.94) 100%
+      );
+    }
+
+    /* Collapsed vertical label */
+    .expand-panel-collapsed {
+      position: absolute;
+      inset: 0;
+      padding: 26px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 1;
+      transition: opacity 0.35s ease;
+    }
+
+    .expand-panel.is-active .expand-panel-collapsed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .expand-vertical-title {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap;
+      letter-spacing: 0.04em;
+    }
+
+    /* Expanded full content */
+    .expand-panel-content {
+      position: absolute;
+      inset: 0;
+      padding: 32px 34px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition:
+        opacity 0.45s ease 0s,
+        transform 0.65s var(--ease-out-expo) 0s;
+    }
+
+    .expand-panel.is-active .expand-panel-content {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      transition:
+        opacity 0.6s ease 0.22s,
+        transform 0.75s var(--ease-out-expo) 0.18s;
+    }
+
+    /* Luminous emerald bottom beam when panel opens */
+    .expand-panel-beam {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: 0;
+      height: 3px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, transparent, #10B981, #34D399, #10B981, transparent);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.95), 0 -8px 24px rgba(16, 185, 129, 0.55);
+      transform: scaleX(0);
+      opacity: 0;
+      transition: transform 0.75s var(--ease-out-expo), opacity 0.55s ease;
+    }
+
+    .expand-panel.is-active .expand-panel-beam {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+
+    @media (max-width: 1024px) {
+      .expanding-panels-deck {
+        flex-direction: column;
+        height: auto;
+      }
+
+      .expand-panel {
+        flex: none;
+        min-height: 76px;
+        transition: min-height 0.65s var(--ease-out-expo), border-color 0.45s ease;
+      }
+
+      .expand-panel.is-active {
+        flex: none;
+        min-height: 260px;
+      }
+
+      .expand-panel-collapsed {
+        flex-direction: row;
+        padding: 22px 24px;
+      }
+
+      .expand-vertical-title {
+        writing-mode: horizontal-tb;
+        transform: none;
+        white-space: normal;
+      }
+
+      .expand-panel-content {
+        padding: 24px;
+      }
+    }
+
+    /* ==========================================================================
+       7. SECTION 3: WHY CHOOSE SDO CENTER?
+          SPOTLIGHT EDITORIAL LIST + SMOOTH CURTAIN WIPE SHOWCASE
+       ========================================================================== */
+    .spotlight-row {
+      position: relative;
+      border-bottom: 1px solid rgba(11, 44, 61, 0.13);
+      transition:
+        padding-left 0.55s var(--ease-out-expo),
+        border-color 0.45s ease,
+        opacity 0.45s ease;
+    }
+
+    .spotlight-row::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18px;
+      bottom: 18px;
+      width: 2.5px;
+      border-radius: 9999px;
+      background-color: #059669;
+      transform: scaleY(0);
+      transform-origin: center;
+      transition: transform 0.55s var(--ease-out-expo);
+    }
+
+    #spotlight-list .spotlight-row:not(.is-active) {
+      opacity: 0.56;
+    }
+
+    .spotlight-row:hover {
+      opacity: 1 !important;
+    }
+
+    .spotlight-row.is-active {
+      padding-left: 18px;
+      border-bottom-color: rgba(5, 150, 105, 0.42);
+      opacity: 1 !important;
+    }
+
+    .spotlight-row.is-active::before {
+      transform: scaleY(1);
+    }
+
+    .spotlight-num {
+      color: rgba(11, 44, 61, 0.42);
+      transition: color 0.35s ease;
+    }
+
+    .spotlight-row.is-active .spotlight-num {
+      color: #059669;
+    }
+
+    .spotlight-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.55s var(--ease-out-expo);
+    }
+
+    .spotlight-row.is-active .spotlight-body {
+      grid-template-rows: 1fr;
+    }
+
+    .spotlight-body-inner {
+      overflow: hidden;
+    }
+
+    .spotlight-showcase-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      background-color: #0B2C3D;
+      box-shadow:
+        0 28px 56px -22px rgba(11, 44, 61, 0.28),
+        0 14px 28px -12px rgba(5, 150, 105, 0.18);
+    }
+
+    .showcase-slide {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      clip-path: inset(0 0 100% 0);
+      opacity: 0;
+      transition:
+        clip-path 0.85s var(--ease-out-expo),
+        opacity 0.55s ease;
+      pointer-events: none;
+    }
+
+    .showcase-slide.is-prev {
+      z-index: 2;
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+    }
+
+    .showcase-slide.is-active {
+      z-index: 3;
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .showcase-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.06);
+      transition: transform 1.1s var(--ease-out-expo);
+    }
+
+    .showcase-slide.is-active img {
+      transform: scale(1);
+    }
+
+    /* ==========================================================================
+       8. SECTION 4: THE DENTAL IMPLANT PROCESS
+          CONTINUOUS HORIZONTAL SCROLL + SMOOTH WAVE + ILLUMINATED PEDESTALS
+       ========================================================================== */
+    #section-process {
+      position: relative;
+      height: 420vh;
+      background-color: #0B2C3D;
+      color: #DFF1FA;
+    }
+
+    .h-sticky-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0.35;
+      transform: translateY(20px);
+      transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+    }
+
+    #section-process.in-view .h-sticky-stage {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .h-viewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    #horizontal-track {
+      position: relative;
+      display: flex;
+      height: 100%;
+      width: max-content;
+      will-change: transform;
+    }
+
+    #wave-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: visible;
+    }
+
+    .wave-node-halo {
+      fill: rgba(16, 185, 129, 0.24);
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0.5);
+      transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+    }
+
+    .wave-node-ring {
+      fill: #0B2C3D;
+      stroke: rgba(223, 241, 250, 0.28);
+      stroke-width: 2;
+      transition: stroke 0.55s ease, filter 0.55s ease;
+    }
+
+    .wave-node-core {
+      fill: rgba(223, 241, 250, 0.32);
+      transition: fill 0.55s ease;
+    }
+
+    .wave-node-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      fill: rgba(223, 241, 250, 0.4);
+      transition: fill 0.55s ease;
+    }
+
+    .wave-node-group.is-lit .wave-node-halo {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .wave-node-group.is-lit .wave-node-ring {
+      stroke: #10B981;
+      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.95));
+    }
+
+    .wave-node-group.is-lit .wave-node-core {
+      fill: #34D399;
+    }
+
+    .wave-node-group.is-lit .wave-node-label {
+      fill: #34D399;
+    }
+
+    /* Each of the 5 Process Slides */
+    .h-slide {
+      --focus: 0;
+      position: relative;
+      z-index: 3;
+      width: 100vw;
+      height: 100%;
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr);
+      align-items: center;
+      padding: 0 7vw;
+      box-sizing: border-box;
+    }
+
+    .slide-text-wrap {
+      align-self: start;
+      justify-self: start;
+      margin-top: 6vh;
+      width: 100%;
+      max-width: 470px;
+      opacity: calc(0.45 + var(--focus) * 0.55);
+      transform: translateY(calc((1 - var(--focus)) * 16px));
+      will-change: transform, opacity;
+    }
+
+    .slide-node-anchor {
+      width: 20px;
+      height: 20px;
+      justify-self: center;
+      align-self: center;
+      pointer-events: none;
+    }
+
+    .slide-node-anchor[data-wave-dir="up"] {
+      transform: translateY(-48px);
+    }
+
+    .slide-node-anchor[data-wave-dir="down"] {
+      transform: translateY(48px);
+    }
+
+    .slide-image-wrap {
+      align-self: end;
+      justify-self: end;
+      margin-bottom: 6vh;
+      width: 100%;
+      max-width: 470px;
+      opacity: calc(0.45 + var(--focus) * 0.55);
+      transform: translateY(calc((1 - var(--focus)) * -16px));
+      will-change: transform, opacity;
+    }
+
+    /* Architectural Text Card & Image Frame */
+    .editorial-text-card {
+      position: relative;
+      background-color: #0E3448;
+      border: 1px solid rgba(223, 241, 250, 0.12);
+      border-left: 3px solid #10B981;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(4, 18, 27, 0.42);
+      transition: box-shadow 0.7s var(--ease-out-expo), border-color 0.7s var(--ease-out-expo);
+    }
+
+    .editorial-text-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.7), rgba(223, 241, 250, 0.06) 65%, transparent);
+      pointer-events: none;
+    }
+
+    /* Upward light-bounce reflection cast onto bottom of Text Box when reached */
+    .editorial-text-card::after {
+      content: '';
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 0;
+      height: 52px;
+      background: radial-gradient(
+        ellipse at 50% 100%,
+        rgba(16, 185, 129, 0.30) 0%,
+        rgba(16, 185, 129, 0.08) 48%,
+        transparent 75%
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.7s var(--ease-out-expo);
+    }
+
+    .editorial-image-frame {
+      position: relative;
+      background-color: #0E3448;
+      padding: 8px;
+      border-radius: 1.15rem;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      box-shadow: 0 24px 52px rgba(4, 18, 27, 0.48);
+      transition: box-shadow 0.7s var(--ease-out-expo), border-color 0.7s var(--ease-out-expo);
+    }
+
+    /* Upward light-bounce reflection cast onto bottom of Image Box when reached */
+    .editorial-image-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        ellipse at 50% 100%,
+        rgba(16, 185, 129, 0.26) 0%,
+        rgba(16, 185, 129, 0.06) 36%,
+        transparent 62%
+      );
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2;
+      transition: opacity 0.7s var(--ease-out-expo);
+    }
+
+    .editorial-image-inner {
+      position: relative;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      background-color: #0B2C3D;
+      aspect-ratio: 16 / 10;
+    }
+
+    .editorial-image-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(calc(1.06 - var(--focus) * 0.06));
+      will-change: transform;
+    }
+
+    /* Illuminated Architectural Pedestal Base under every dark-surface box */
+    .pedestal-base {
+      position: relative;
+      width: 88%;
+      margin: 13px auto 0;
+      height: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .pedestal-base::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%) scaleX(0.75);
+      width: 92%;
+      height: 44px;
+      border-radius: 50% 50% 0 0;
+      background: radial-gradient(
+        ellipse at 50% 100%,
+        rgba(16, 185, 129, 0.46) 0%,
+        rgba(16, 185, 129, 0.14) 50%,
+        transparent 78%
+      );
+      filter: blur(10px);
+      opacity: 0;
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+    }
+
+    .pedestal-beam {
+      width: 84%;
+      height: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(16, 185, 129, 0.55) 20%,
+        #34D399 50%,
+        rgba(16, 185, 129, 0.55) 80%,
+        transparent 100%
+      );
+      opacity: 0.12;
+      transform: scaleX(0.55);
+      box-shadow: none;
+      transition:
+        opacity 0.65s var(--ease-out-expo),
+        transform 0.7s var(--ease-out-expo),
+        box-shadow 0.7s var(--ease-out-expo);
+    }
+
+    .pedestal-plate {
+      width: 100%;
+      height: 8px;
+      margin-top: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(
+        180deg,
+        rgba(223, 241, 250, 0.07) 0%,
+        rgba(14, 52, 72, 0.92) 55%,
+        rgba(11, 44, 61, 1) 100%
+      );
+      border: 1px solid rgba(223, 241, 250, 0.1);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+      transition: border-color 0.65s ease, box-shadow 0.7s var(--ease-out-expo);
+    }
+
+    .pedestal-glow {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.75);
+      width: 94%;
+      height: 36px;
+      border-radius: 9999px;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(16, 185, 129, 0.42) 0%,
+        rgba(16, 185, 129, 0.12) 48%,
+        transparent 76%
+      );
+      filter: blur(11px);
+      opacity: 0;
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+    }
+
+    /* REACHED STATE: Synchronized ignition when wave line lights the center node */
+    .h-slide.is-reached .pedestal-base::before {
+      opacity: 1;
+      transform: translateX(-50%) scaleX(1.02);
+    }
+
+    .h-slide.is-reached .pedestal-beam {
+      opacity: 1;
+      transform: scaleX(1);
+      box-shadow:
+        0 0 16px rgba(16, 185, 129, 0.95),
+        0 -8px 22px rgba(16, 185, 129, 0.58);
+    }
+
+    .h-slide.is-reached .pedestal-plate {
+      border-color: rgba(52, 211, 153, 0.48);
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.5),
+        0 -4px 16px rgba(16, 185, 129, 0.42);
+    }
+
+    .h-slide.is-reached .pedestal-glow {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .h-slide.is-reached .editorial-text-card {
+      border-color: rgba(52, 211, 153, 0.36);
+      border-left-color: #34D399;
+      box-shadow:
+        0 22px 48px rgba(4, 18, 27, 0.46),
+        0 18px 38px -8px rgba(16, 185, 129, 0.46),
+        inset 0 -18px 28px -12px rgba(16, 185, 129, 0.34);
+    }
+
+    .h-slide.is-reached .editorial-text-card::after {
+      opacity: 1;
+    }
+
+    .h-slide.is-reached .editorial-image-frame {
+      border-color: rgba(52, 211, 153, 0.46);
+      box-shadow:
+        0 24px 52px rgba(4, 18, 27, 0.52),
+        0 20px 42px -8px rgba(16, 185, 129, 0.48),
+        inset 0 -16px 26px -10px rgba(16, 185, 129, 0.32);
+    }
+
+    .h-slide.is-reached .editorial-image-frame::after {
+      opacity: 1;
+    }
+
+    .step-pill {
+      width: 24px;
+      height: 5px;
+      border-radius: 9999px;
+      background-color: rgba(223, 241, 250, 0.22);
+      transition: width 0.45s var(--ease-out-expo), background-color 0.45s ease;
+      cursor: pointer;
+    }
+
+    .step-pill.is-active {
+      width: 44px;
+      background-color: #10B981;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.7);
+    }
+
+    /* ==========================================================================
+       9. SECTION 5: WHO IS A CANDIDATE? — "THE LUMINOUS READINESS RING"
+       ========================================================================== */
+    .readiness-ring-stage {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .readiness-ring-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      overflow: visible;
+    }
+
+    .readiness-ring-track {
+      fill: none;
+      stroke: rgba(11, 44, 61, 0.11);
+      stroke-width: 5;
+    }
+
+    .readiness-ring-progress {
+      fill: none;
+      stroke: #059669;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.65));
+      transition: stroke-dashoffset 0.75s var(--ease-out-expo), stroke 0.45s ease;
+    }
+
+    .candidate-slat {
+      position: relative;
+      overflow: hidden;
+      background-color: rgba(236, 247, 253, 0.88);
+      border: 1px solid rgba(11, 44, 61, 0.12);
+      color: #0B2C3D;
+      transition:
+        background-color 0.55s var(--ease-out-expo),
+        border-color 0.55s ease,
+        color 0.45s ease,
+        transform 0.55s var(--ease-out-expo),
+        box-shadow 0.65s var(--ease-out-expo);
+    }
+
+    .candidate-slat::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3.5px;
+      background: linear-gradient(180deg, #34D399, #10B981, #059669);
+      transform: scaleY(0);
+      transform-origin: center;
+      transition: transform 0.55s var(--ease-out-expo);
+    }
+
+    .candidate-slat::after {
+      content: '';
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 0;
+      height: 34px;
+      background: radial-gradient(
+        ellipse at 50% 100%,
+        rgba(16, 185, 129, 0.35) 0%,
+        rgba(16, 185, 129, 0.08) 52%,
+        transparent 78%
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s var(--ease-out-expo);
+    }
+
+    .candidate-slat:hover {
+      border-color: rgba(5, 150, 105, 0.42);
+      transform: translateX(4px);
+    }
+
+    .candidate-slat.is-checked {
+      background-color: #0B2C3D;
+      border-color: rgba(52, 211, 153, 0.52);
+      color: #DFF1FA;
+      transform: translateX(6px);
+      box-shadow:
+        0 18px 36px -14px rgba(11, 44, 61, 0.42),
+        0 14px 28px -12px rgba(16, 185, 129, 0.36);
+    }
+
+    .candidate-slat.is-checked::before {
+      transform: scaleY(1);
+    }
+
+    .candidate-slat.is-checked::after {
+      opacity: 1;
+    }
+
+    .slat-num {
+      color: rgba(11, 44, 61, 0.42);
+      transition: color 0.4s ease;
+    }
+
+    .candidate-slat.is-checked .slat-num {
+      color: #34D399;
+    }
+
+    .slat-pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(11, 44, 61, 0.25);
+      background-color: transparent;
+      transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .candidate-slat.is-checked .slat-pulse-dot {
+      background-color: #34D399;
+      border-color: #34D399;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.9);
+    }
+
+    #candidate-cta {
+      --cta-glow: 0;
+      box-shadow:
+        0 10px 24px -8px rgba(5, 150, 105, calc(0.22 + var(--cta-glow) * 0.48)),
+        0 0 calc(var(--cta-glow) * 28px) rgba(16, 185, 129, calc(var(--cta-glow) * 0.52));
+      transition: background-color 0.35s ease, box-shadow 0.65s var(--ease-out-expo), transform 0.35s ease;
+    }
+
+    /* ==========================================================================
+       10. SECTION 6: FAQ — "THE SPLIT READING STAGE"
+       ========================================================================== */
+    .faq-index-row {
+      position: relative;
+      border-bottom: 1px solid rgba(11, 44, 61, 0.13);
+      transition:
+        padding-left 0.55s var(--ease-out-expo),
+        border-color 0.45s ease,
+        opacity 0.4s ease;
+    }
+
+    .faq-index-row::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18px;
+      bottom: 18px;
+      width: 2.5px;
+      border-radius: 9999px;
+      background-color: #059669;
+      transform: scaleY(0);
+      transform-origin: center;
+      transition: transform 0.55s var(--ease-out-expo);
+    }
+
+    .faq-index-list .faq-index-row:not(.is-active) {
+      opacity: 0.62;
+    }
+
+    .faq-index-row:hover {
+      opacity: 1 !important;
+    }
+
+    .faq-index-row.is-active {
+      padding-left: 18px;
+      border-bottom-color: rgba(5, 150, 105, 0.42);
+      opacity: 1 !important;
+    }
+
+    .faq-index-row.is-active::before {
+      transform: scaleY(1);
+    }
+
+    .faq-index-num {
+      color: rgba(11, 44, 61, 0.4);
+      transition: color 0.35s ease;
+    }
+
+    .faq-index-row.is-active .faq-index-num {
+      color: #059669;
+    }
+
+    .faq-reading-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 360px;
+      border-radius: 1.5rem;
+      background-color: #DFF1FA;
+      border: 1px solid rgba(11, 44, 61, 0.12);
+      box-shadow:
+        0 26px 54px -20px rgba(11, 44, 61, 0.16),
+        0 14px 28px -12px rgba(5, 150, 105, 0.16);
+    }
+
+    .faq-reading-panel {
+      position: absolute;
+      inset: 0;
+      padding: 40px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition:
+        opacity 0.55s var(--ease-out-expo),
+        transform 0.65s var(--ease-out-expo);
+    }
+
+    .faq-reading-panel.is-active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .faq-mobile-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.45s var(--ease-out-expo);
+    }
+
+    .faq-index-row.is-active .faq-mobile-drawer {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-mobile-drawer-inner {
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       11. SECTION 7: FINAL CTA — "THE FINALE SANCTUARY"
+           CLOSING LIGHT LINE + TACTILE CONTACT TILES + LIVE PEDESTAL + MORPH
+       ========================================================================== */
+    .finale-closing-line {
+      height: 2px;
+      width: 100%;
+      max-width: 240px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, transparent 0%, #10B981 30%, #34D399 50%, #10B981 70%, transparent 100%);
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.85);
+      transform-origin: center center;
+      transform: scaleX(0);
+      opacity: 0;
+      transition: transform 1.2s var(--ease-out-expo) 0.15s, opacity 0.8s ease 0.15s;
+    }
+
+    #section-contact.in-view .finale-closing-line {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+
+    .contact-tile {
+      position: relative;
+      background-color: rgba(14, 52, 72, 0.65);
+      border: 1px solid rgba(223, 241, 250, 0.11);
+      border-radius: 0.95rem;
+      padding: 14px 16px;
+      transition:
+        border-color 0.4s ease,
+        background-color 0.4s ease,
+        box-shadow 0.45s var(--ease-out-expo),
+        transform 0.45s var(--ease-out-expo);
+    }
+
+    .contact-tile:hover {
+      background-color: rgba(14, 52, 72, 0.96);
+      border-color: rgba(52, 211, 153, 0.48);
+      box-shadow: 0 12px 26px -12px rgba(16, 185, 129, 0.34);
+      transform: translateY(-2px);
+    }
+
+    .copy-pill {
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.3s ease, transform 0.3s var(--ease-out-expo);
+      pointer-events: none;
+    }
+
+    .copy-pill.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #form-pedestal-wrap {
+      --form-charge: 0.22;
+    }
+
+    #form-pedestal-wrap .live-form-card {
+      position: relative;
+      overflow: hidden;
+      background-color: #0E3448;
+      border: 1px solid rgba(16, 185, 129, calc(0.2 + var(--form-charge) * 0.48));
+      box-shadow:
+        0 24px 55px rgba(4, 18, 27, 0.52),
+        0 20px calc(26px + var(--form-charge) * 28px) -10px rgba(16, 185, 129, calc(0.14 + var(--form-charge) * 0.46)),
+        inset 0 -18px 30px -14px rgba(16, 185, 129, calc(0.06 + var(--form-charge) * 0.38));
+      transition: border-color 0.65s var(--ease-out-expo), box-shadow 0.65s var(--ease-out-expo);
+    }
+
+    #form-pedestal-wrap .live-form-card::after {
+      content: '';
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 0;
+      height: 58px;
+      background: radial-gradient(
+        ellipse at 50% 100%,
+        rgba(16, 185, 129, calc(0.08 + var(--form-charge) * 0.32)) 0%,
+        rgba(16, 185, 129, calc(0.02 + var(--form-charge) * 0.1)) 50%,
+        transparent 78%
+      );
+      pointer-events: none;
+      transition: background 0.65s ease;
+    }
+
+    #form-pedestal-wrap .pedestal-base::before {
+      opacity: calc(0.15 + var(--form-charge) * 0.85);
+      transform: translateX(-50%) scaleX(calc(0.7 + var(--form-charge) * 0.32));
+    }
+
+    #form-pedestal-wrap .pedestal-beam {
+      opacity: calc(0.25 + var(--form-charge) * 0.75);
+      transform: scaleX(calc(0.62 + var(--form-charge) * 0.38));
+      box-shadow:
+        0 0 calc(8px + var(--form-charge) * 14px) rgba(16, 185, 129, calc(0.35 + var(--form-charge) * 0.6)),
+        0 -8px calc(12px + var(--form-charge) * 18px) rgba(16, 185, 129, calc(0.2 + var(--form-charge) * 0.45));
+    }
+
+    #form-pedestal-wrap .pedestal-plate {
+      border-color: rgba(52, 211, 153, calc(0.18 + var(--form-charge) * 0.45));
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.5),
+        0 -4px calc(10px + var(--form-charge) * 14px) rgba(16, 185, 129, calc(0.12 + var(--form-charge) * 0.38));
+    }
+
+    #form-pedestal-wrap .pedestal-glow {
+      opacity: calc(0.18 + var(--form-charge) * 0.82);
+      transform: translateX(-50%) scale(calc(0.75 + var(--form-charge) * 0.28));
+    }
+
+    .form-view-panel {
+      transition: opacity 0.55s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+    }
+
+    .form-view-panel.is-hidden-morph {
+      opacity: 0;
+      transform: translateY(-14px) scale(0.98);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      visibility: hidden;
+    }
+
+    .confirm-check-circle {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      transition: stroke-dashoffset 0.9s var(--ease-out-expo) 0.12s;
+    }
+
+    .confirm-check-mark {
+      stroke-dasharray: 64;
+      stroke-dashoffset: 64;
+      transition: stroke-dashoffset 0.65s var(--ease-out-expo) 0.55s;
+    }
+
+    .is-confirmed .confirm-check-circle,
+    .is-confirmed .confirm-check-mark {
+      stroke-dashoffset: 0;
+    }
+
+    @media (max-width: 900px) {
+      .h-slide {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 28px auto;
+        padding: 0 5vw;
+        align-content: center;
+      }
+
+      .slide-text-wrap {
+        align-self: end;
+        justify-self: center;
+        margin-top: 0;
+        max-width: 520px;
+      }
+
+      .slide-node-anchor {
+        transform: none !important;
+      }
+
+      .slide-image-wrap {
+        align-self: start;
+        justify-self: center;
+        margin-bottom: 0;
+        max-width: 520px;
+      }
+
+      .editorial-image-inner {
+        aspect-ratio: 16 / 9;
+      }
+    }
+  </style>
+</head>
+
+<body class="is-loading">
+  <!-- =========================================================================
+       1. DENTAL IMPLANT PRELOADER
+       ========================================================================= -->
+  <div id="preloader" aria-label="Loading SDOC Dental Implants">
+    <div class="preloader-stage">
+      <!-- Vertical Alignment Reticle -->
+      <div class="preloader-axis-v" aria-hidden="true"></div>
+
+      <!-- Smooth Horizontal Emerald Wave (Echoing Section 4) -->
+      <svg class="preloader-wave-svg" viewBox="0 0 420 64" aria-hidden="true">
+        <path
+          class="preloader-wave-base"
+          d="M 8 36 C 72 36, 108 14, 158 24 C 182 29, 196 32, 210 32 C 224 32, 238 29, 262 24 C 312 14, 348 36, 412 36"
+        />
+        <path
+          class="preloader-wave-glow"
+          d="M 8 36 C 72 36, 108 14, 158 24 C 182 29, 196 32, 210 32 C 224 32, 238 29, 262 24 C 312 14, 348 36, 412 36"
+        />
+      </svg>
+
+      <!-- 3-Part Precision Implant Assembly Above the Illuminated Pedestal -->
+      <div class="preloader-implant-stage">
+        <svg
+          width="118"
+          height="144"
+          viewBox="0 0 116 140"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="crown-porcelain" x1="34" y1="12" x2="82" y2="62" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ECF7FD" stop-opacity="0.32" />
+              <stop offset="55%" stop-color="#DFF1FA" stop-opacity="0.12" />
+              <stop offset="100%" stop-color="#10B981" stop-opacity="0.18" />
+            </linearGradient>
+            <linearGradient id="titanium-body" x1="46" y1="74" x2="70" y2="128" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#DFF1FA" stop-opacity="0.24" />
+              <stop offset="100%" stop-color="#0E3448" stop-opacity="0.68" />
+            </linearGradient>
+          </defs>
+
+          <!-- PART 1: Titanium Artificial Root -->
+          <g class="implant-part-root">
+            <path
+              d="M47 76H69L64.8 122C64.3 126.5 61.5 130 58 130C54.5 130 51.7 126.5 51.2 122L47 76Z"
+              fill="url(#titanium-body)"
+              stroke="#DFF1FA"
+              stroke-opacity="0.75"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+            <!-- Precision Helical Titanium Threads -->
+            <path
+              d="M44.5 85L71.5 82.2M45.5 94L70.5 91.2M46.8 103L69.2 100.2M48.5 112L67.5 109.2M50.8 120.5L65.2 118.2"
+              stroke="#10B981"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </g>
+
+          <!-- PART 2: Precision Abutment Junction + Luminous Node -->
+          <g class="implant-part-abutment">
+            <path
+              d="M44 62H72L69 76H47L44 62Z"
+              fill="#0E3448"
+              stroke="#34D399"
+              stroke-width="1.7"
+              stroke-linejoin="round"
+            />
+            <circle class="preloader-lock-ring" cx="58" cy="69" r="9" stroke="#34D399" stroke-width="1.5" fill="none" />
+            <circle class="preloader-lock-dot" cx="58" cy="69" r="3" fill="#34D399" />
+          </g>
+
+          <!-- PART 3: Custom Porcelain Crown -->
+          <g class="implant-part-crown">
+            <path
+              d="M32 30C32 18.5 41.2 12 49.5 16.4C54.8 19.2 61.2 19.2 66.5 16.4C74.8 12 84 18.5 84 30C84 43 79.2 55.5 72 62H44C36.8 55.5 32 43 32 30Z"
+              fill="url(#crown-porcelain)"
+              stroke="#DFF1FA"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M42 25C40.5 32 41.8 42 46.5 52"
+              stroke="#ECF7FD"
+              stroke-opacity="0.48"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Signature Illuminated Architectural Pedestal Base -->
+      <div class="preloader-pedestal">
+        <div class="preloader-pedestal-glow"></div>
+        <div class="preloader-pedestal-beam-track">
+          <div id="preloader-beam-fill" class="preloader-pedestal-beam-fill"></div>
+        </div>
+        <div class="preloader-pedestal-plate"></div>
+      </div>
+
+      <!-- Brand & Live Monotonic Progress Readout -->
+      <div class="preloader-meta">
+        <span>SDOC · AL MUSHRIF</span>
+        <span id="preloader-pct" class="preloader-pct">00%</span>
+      </div>
+
+      <div id="preloader-phase" class="preloader-phase">TITANIUM ROOT</div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       FIXED ADAPTIVE NAVBAR
+       ========================================================================= -->
+  <header id="site-nav" class="nav-light fixed top-0 left-0 right-0 z-50 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-3" title="Back to SDO Center Main Site">
+        <div class="w-9 h-9 rounded-lg border border-current/25 flex items-center justify-center font-display font-semibold text-xs tracking-wider">
+          SD
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-semibold text-sm tracking-wide">SDOC</div>
+          <div class="font-mono text-[9px] tracking-[0.16em] uppercase opacity-65">
+            AL MUSHRIF · ABU DHABI
+          </div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 font-mono text-[11px] tracking-[0.12em] uppercase">
+        <a href="/" class="opacity-75 hover:opacity-100 transition-opacity">Home</a>
+        <a href="#section-what" class="opacity-75 hover:opacity-100 transition-opacity">Implants</a>
+        <a href="#section-benefits" class="opacity-75 hover:opacity-100 transition-opacity">Benefits</a>
+        <a href="#section-sdoc" class="opacity-75 hover:opacity-100 transition-opacity">Why SDOC</a>
+        <a href="#section-process" class="opacity-75 hover:opacity-100 transition-opacity">Process</a>
+        <a href="#section-candidate" class="opacity-75 hover:opacity-100 transition-opacity">Candidates</a>
+        <a href="#section-faq" class="opacity-75 hover:opacity-100 transition-opacity">FAQ</a>
+        <a href="/orthodontics" class="opacity-75 hover:opacity-100 transition-opacity">Orthodontics</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a
+          id="nav-cta"
+          href="#section-contact"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg font-display font-medium text-xs sm:text-sm bg-[#059669] text-[#ECF7FD] hover:opacity-90 transition-all"
+        >
+          <span class="w-2 h-2 rounded-full bg-[#34D399]"></span>
+          Free Consultation
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle Menu"
+          class="lg:hidden w-9 h-9 rounded-lg border border-current/20 flex items-center justify-center"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-current/10 px-6 py-4">
+      <div class="flex flex-col gap-3 font-mono text-xs tracking-[0.12em] uppercase">
+        <a href="/" class="mobile-nav-link py-1.5 opacity-85">Main Site (Home)</a>
+        <a href="#section-what" class="mobile-nav-link py-1.5 opacity-85">What Are Dental Implants?</a>
+        <a href="#section-benefits" class="mobile-nav-link py-1.5 opacity-85">Why Choose Dental Implants?</a>
+        <a href="#section-sdoc" class="mobile-nav-link py-1.5 opacity-85">Why Choose SDO Center?</a>
+        <a href="#section-process" class="mobile-nav-link py-1.5 opacity-85">The Dental Implant Process</a>
+        <a href="#section-candidate" class="mobile-nav-link py-1.5 opacity-85">Who Is a Candidate?</a>
+        <a href="#section-faq" class="mobile-nav-link py-1.5 opacity-85">FAQ</a>
+        <a href="/orthodontics" class="mobile-nav-link py-1.5 opacity-85">Orthodontics Page</a>
+        <a href="#section-contact" class="mobile-nav-link py-1.5 text-[#10B981] font-semibold">Book Your Free Consultation</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =======================================================================
+         HERO SECTION — "THE ARCHITECTURAL APERTURE"
+         ======================================================================= -->
+    <section
+      id="section-hero"
+      data-theme="light"
+      class="matte-grain relative min-h-screen bg-[#DFF1FA] text-[#0B2C3D] pt-28 pb-10 flex flex-col justify-between overflow-hidden"
+    >
+      <div class="hero-exit-wrapper absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="hero-aperture-frame w-full h-full">
+          <img
+            id="hero-parallax-img"
+            src="assets/Dental Implants & Bone Reconstruction.jpg"
+            alt="Natural confident smile dental implant care at SDO Center Al Mushrif"
+            class="hero-bg-image w-full h-full object-cover object-[72%_center]"
+            onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+          />
+          <div class="hero-bg-scrim absolute inset-0"></div>
+        </div>
+      </div>
+
+      <div class="hero-exit-wrapper relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 my-auto py-10">
+        <div class="max-w-2xl">
+          <h1 class="font-display font-semibold text-4xl sm:text-5xl lg:text-[3.65rem] leading-[1.09] tracking-tight text-[#0B2C3D]">
+            <span class="hero-line-mask">
+              <span class="hero-line-inner hero-line-delay-1">Dental Implants in Abu Dhabi —</span>
+            </span>
+            <span class="hero-line-mask">
+              <span class="hero-line-inner hero-line-delay-2">
+                <span class="hero-highlight-phrase text-[#059669]">
+                  A Permanent Solution
+                  <span class="hero-highlight-line" aria-hidden="true"></span>
+                </span>
+              </span>
+            </span>
+            <span class="hero-line-mask">
+              <span class="hero-line-inner hero-line-delay-3">for a Confident Smile</span>
+            </span>
+          </h1>
+
+          <p class="hero-enter-sub mt-6 text-base sm:text-lg leading-relaxed text-[#0B2C3D]/85 max-w-xl">
+            Replace missing teeth with implants that look, feel, and function just like your natural
+            teeth — backed by expert care at
+            <strong class="font-semibold text-[#0B2C3D]">
+              Specialized Dental &amp; Orthodontics Center, Al Mushrif
+            </strong>.
+          </p>
+
+          <div class="hero-enter-ctas mt-9 flex flex-wrap items-center gap-3.5">
+            <a
+              href="#section-contact"
+              class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#059669] text-[#ECF7FD] font-display font-medium text-sm sm:text-base shadow-[0_14px_30px_rgba(5,150,105,0.30)] hover:bg-[#0B2C3D] transition-colors"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-[#34D399] shadow-[0_0_8px_rgba(52,211,153,0.9)]"></span>
+              Book Your Free Consultation
+            </a>
+
+            <a
+              href="tel:+971024439688"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#ECF7FD]/92 backdrop-blur-md border border-[#0B2C3D]/15 text-[#0B2C3D] font-display font-medium text-sm hover:border-[#059669] transition-colors"
+            >
+              <svg class="w-4 h-4 text-[#059669]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              Call Now: +971 02 443 9688
+            </a>
+
+            <a
+              href="https://wa.me/971501556260"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#ECF7FD]/78 backdrop-blur-md border border-[#0B2C3D]/20 text-[#0B2C3D] font-display font-medium text-sm hover:bg-[#ECF7FD] hover:border-[#059669] transition-colors"
+            >
+              <svg class="w-4 h-4 text-[#059669]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+              WhatsApp Us
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRUST BAR: FLOATING PEDESTAL DOCK -->
+      <div class="hero-exit-wrapper relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pt-6 hero-enter-bottom">
+        <div class="trust-dock-card rounded-2xl px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-xs sm:text-sm font-medium text-[#0B2C3D]">
+          <span class="trust-dock-item inline-flex items-center gap-2.5">
+            <span class="trust-dock-check">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            Specialist Dental Team
+          </span>
+          <span class="trust-dock-item inline-flex items-center gap-2.5">
+            <span class="trust-dock-check">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            Modern Technology
+          </span>
+          <span class="trust-dock-item inline-flex items-center gap-2.5">
+            <span class="trust-dock-check">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            Located in Al Mushrif
+          </span>
+          <span class="trust-dock-item inline-flex items-center gap-2.5">
+            <span class="trust-dock-check">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            Flexible Appointments
+          </span>
+          <span class="trust-dock-item inline-flex items-center gap-2.5">
+            <span class="trust-dock-check">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            Bilingual Care (EN/AR)
+          </span>
+        </div>
+
+        <div class="light-pedestal-base" style="width: 72%; margin-top: 10px;">
+          <div class="light-pedestal-glow"></div>
+          <div class="light-pedestal-beam"></div>
+          <div class="light-pedestal-plate"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 1: WHAT ARE DENTAL IMPLANTS?
+         SCROLL STORYTELLING + KINETIC TYPOGRAPHY + STICKY PEDESTAL STAGE
+         ======================================================================= -->
+    <section
+      id="section-what"
+      data-theme="light"
+      class="matte-grain relative bg-[#ECF7FD] text-[#0B2C3D] py-28 sm:py-36 border-t border-[#0B2C3D]/10"
+    >
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
+        <div class="lg:col-span-7">
+          <h2 class="font-display font-semibold text-3xl sm:text-4xl lg:text-[2.75rem] leading-tight tracking-tight text-[#0B2C3D] reveal-up">
+            What Are <span class="text-[#059669]">Dental Implants?</span>
+          </h2>
+
+          <div class="mt-14 sm:mt-20 space-y-20 sm:space-y-28">
+            <div class="story-block" data-story-step="0">
+              <p class="font-display font-medium text-2xl sm:text-[1.75rem] lg:text-[1.95rem] leading-[1.45] tracking-tight">
+                <span class="kinetic-line">Dental implants are the most effective, biomechanically sound, and esthetically appealing way to replace missing teeth.</span>
+                <span class="kinetic-line"> Unlike dentures or bridges, implants are a permanent solution — designed to act, feel, and look like your natural teeth.</span>
+              </p>
+            </div>
+
+            <div class="story-block" data-story-step="1">
+              <p class="font-display font-medium text-2xl sm:text-[1.75rem] lg:text-[1.95rem] leading-[1.45] tracking-tight">
+                <span class="kinetic-line">A titanium post is placed into the jawbone, acting as an artificial tooth root.</span>
+                <span class="kinetic-line"> Once it integrates with the bone, a custom-made crown is attached —</span>
+                <span class="kinetic-line"> giving you a result that is virtually impossible to distinguish from your natural teeth.</span>
+              </p>
+            </div>
+
+            <div class="story-block pt-4 pb-6 border-t border-[#0B2C3D]/12" data-story-step="2">
+              <p class="font-display font-semibold text-3xl sm:text-4xl lg:text-[2.6rem] leading-[1.2] tracking-tight">
+                <span class="kinetic-line">With proper care, dental implants can <span class="text-[#059669]">last a lifetime.</span></span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 lg:sticky lg:top-28">
+          <div id="story-stage-wrapper">
+            <div class="story-visual-stage">
+              <div class="story-slide is-active" data-story-slide="0">
+                <img
+                  src="assets/implant-studio/hero-implant-studio.webp"
+                  alt="Dental implants permanent tooth replacement"
+                  onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0B2C3D]/60 via-transparent to-transparent"></div>
+                <div class="story-beacon bottom-6 left-6">
+                  <span class="story-beacon-dot"></span>
+                  <span class="font-mono text-[11px] tracking-[0.14em] uppercase">01 / 03</span>
+                </div>
+              </div>
+
+              <div class="story-slide" data-story-slide="1">
+                <img
+                  src="assets/implant-studio/anatomy-osseointegration.webp"
+                  alt="Titanium post placed into jawbone and custom-made crown"
+                  onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0B2C3D]/65 via-transparent to-transparent"></div>
+                <div class="story-beacon bottom-6 left-6">
+                  <span class="story-beacon-dot"></span>
+                  <span class="font-mono text-[11px] tracking-[0.14em] uppercase">02 / 03</span>
+                </div>
+              </div>
+
+              <div class="story-slide" data-story-slide="2">
+                <img
+                  src="assets/implant-studio/process-05-crown.webp"
+                  alt="Confident natural smile lasting a lifetime"
+                  onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0B2C3D]/65 via-transparent to-transparent"></div>
+                <div class="story-beacon bottom-6 left-6">
+                  <span class="story-beacon-dot"></span>
+                  <span class="font-mono text-[11px] tracking-[0.14em] uppercase">03 / 03</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="light-pedestal-base">
+              <div class="light-pedestal-glow"></div>
+              <div class="light-pedestal-beam"></div>
+              <div class="light-pedestal-plate"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 2: WHY CHOOSE DENTAL IMPLANTS?
+         INTERACTIVE EXPANDING ARCHITECTURAL PANELS (EXACT 5 BENEFITS)
+         ======================================================================= -->
+    <section
+      id="section-benefits"
+      data-theme="dark"
+      class="matte-grain relative bg-[#0B2C3D] text-[#DFF1FA] py-28 sm:py-32 border-t border-[#DFF1FA]/10"
+    >
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="reveal-up">
+          <h2 class="font-display font-semibold text-3xl sm:text-4xl lg:text-[2.75rem] leading-tight tracking-tight text-[#DFF1FA]">
+            Why Choose <span class="text-[#10B981]">Dental Implants?</span>
+          </h2>
+        </div>
+
+        <div id="expanding-panels" class="expanding-panels-deck mt-12 reveal-up" style="transition-delay: 100ms;">
+          <!-- Panel 01 -->
+          <article class="expand-panel is-active" tabindex="0" role="button" aria-expanded="true">
+            <img
+              class="expand-panel-bg"
+              src="assets/implant-studio/anatomy-custom-crown.webp"
+              alt="Natural Look and Feel"
+              onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+            />
+            <div class="expand-panel-scrim"></div>
+            <div class="expand-panel-collapsed">
+              <span class="font-mono text-xs tracking-[0.16em] text-[#34D399]">01</span>
+              <span class="expand-vertical-title font-display font-medium text-base text-[#DFF1FA]/85">
+                Natural Look &amp; Feel
+              </span>
+            </div>
+            <div class="expand-panel-content">
+              <span class="font-mono text-xs tracking-[0.18em] text-[#34D399]">01 / 05</span>
+              <div class="max-w-md">
+                <h3 class="font-display font-semibold text-2xl sm:text-3xl text-[#DFF1FA] leading-snug">
+                  Natural Look &amp; Feel
+                </h3>
+                <p class="mt-3.5 text-sm sm:text-base leading-relaxed text-[#DFF1FA]/82">
+                  Implants are designed to blend seamlessly with your existing teeth — no one will know
+                  the difference.
+                </p>
+              </div>
+            </div>
+            <div class="expand-panel-beam" aria-hidden="true"></div>
+          </article>
+
+          <!-- Panel 02 -->
+          <article class="expand-panel" tabindex="0" role="button" aria-expanded="false">
+            <img
+              class="expand-panel-bg"
+              src="assets/implant-studio/anatomy-titanium-post.webp"
+              alt="Long-Term Durability"
+              onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+            />
+            <div class="expand-panel-scrim"></div>
+            <div class="expand-panel-collapsed">
+              <span class="font-mono text-xs tracking-[0.16em] text-[#34D399]">02</span>
+              <span class="expand-vertical-title font-display font-medium text-base text-[#DFF1FA]/85">
+                Long-Term Durability
+              </span>
+            </div>
+            <div class="expand-panel-content">
+              <span class="font-mono text-xs tracking-[0.18em] text-[#34D399]">02 / 05</span>
+              <div class="max-w-md">
+                <h3 class="font-display font-semibold text-2xl sm:text-3xl text-[#DFF1FA] leading-snug">
+                  Long-Term Durability
+                </h3>
+                <p class="mt-3.5 text-sm sm:text-base leading-relaxed text-[#DFF1FA]/82">
+                  Built to last, dental implants offer the strength and stability of natural tooth roots.
+                </p>
+              </div>
+            </div>
+            <div class="expand-panel-beam" aria-hidden="true"></div>
+          </article>
+
+          <!-- Panel 03 -->
+          <article class="expand-panel" tabindex="0" role="button" aria-expanded="false">
+            <img
+              class="expand-panel-bg"
+              src="assets/Dental Implants & Bone Reconstruction.jpg"
+              alt="Protect Your Jawbone and Gums"
+              onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+            />
+            <div class="expand-panel-scrim"></div>
+            <div class="expand-panel-collapsed">
+              <span class="font-mono text-xs tracking-[0.16em] text-[#34D399]">03</span>
+              <span class="expand-vertical-title font-display font-medium text-base text-[#DFF1FA]/85">
+                Protect Your Jawbone &amp; Gums
+              </span>
+            </div>
+            <div class="expand-panel-content">
+              <span class="font-mono text-xs tracking-[0.18em] text-[#34D399]">03 / 05</span>
+              <div class="max-w-md">
+                <h3 class="font-display font-semibold text-2xl sm:text-3xl text-[#DFF1FA] leading-snug">
+                  Protect Your Jawbone &amp; Gums
+                </h3>
+                <p class="mt-3.5 text-sm sm:text-base leading-relaxed text-[#DFF1FA]/82">
+                  Replacing a missing tooth with an implant helps prevent bone loss and stops the
+                  progression of gum disease.
+                </p>
+              </div>
+            </div>
+            <div class="expand-panel-beam" aria-hidden="true"></div>
+          </article>
+
+          <!-- Panel 04 -->
+          <article class="expand-panel" tabindex="0" role="button" aria-expanded="false">
+            <img
+              class="expand-panel-bg"
+              src="assets/implant-studio/clinic-sdoc-standard.webp"
+              alt="Restore Full Function"
+              onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+            />
+            <div class="expand-panel-scrim"></div>
+            <div class="expand-panel-collapsed">
+              <span class="font-mono text-xs tracking-[0.16em] text-[#34D399]">04</span>
+              <span class="expand-vertical-title font-display font-medium text-base text-[#DFF1FA]/85">
+                Restore Full Function
+              </span>
+            </div>
+            <div class="expand-panel-content">
+              <span class="font-mono text-xs tracking-[0.18em] text-[#34D399]">04 / 05</span>
+              <div class="max-w-md">
+                <h3 class="font-display font-semibold text-2xl sm:text-3xl text-[#DFF1FA] leading-snug">
+                  Restore Full Function
+                </h3>
+                <p class="mt-3.5 text-sm sm:text-base leading-relaxed text-[#DFF1FA]/82">
+                  Eat, speak, and smile with confidence — implants restore your bite just like natural
+                  teeth.
+                </p>
+              </div>
+            </div>
+            <div class="expand-panel-beam" aria-hidden="true"></div>
+          </article>
+
+          <!-- Panel 05 -->
+          <article class="expand-panel" tabindex="0" role="button" aria-expanded="false">
+            <img
+              class="expand-panel-bg"
+              src="assets/Restorative Dentistry & Prosthetics.jpg"
+              alt="Single Tooth or Full Mouth"
+              onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+            />
+            <div class="expand-panel-scrim"></div>
+            <div class="expand-panel-collapsed">
+              <span class="font-mono text-xs tracking-[0.16em] text-[#34D399]">05</span>
+              <span class="expand-vertical-title font-display font-medium text-base text-[#DFF1FA]/85">
+                Single Tooth or Full Mouth
+              </span>
+            </div>
+            <div class="expand-panel-content">
+              <span class="font-mono text-xs tracking-[0.18em] text-[#34D399]">05 / 05</span>
+              <div class="max-w-md">
+                <h3 class="font-display font-semibold text-2xl sm:text-3xl text-[#DFF1FA] leading-snug">
+                  Single Tooth or Full Mouth
+                </h3>
+                <p class="mt-3.5 text-sm sm:text-base leading-relaxed text-[#DFF1FA]/82">
+                  Whether you're missing one tooth or several, SDOC offers tailored implant solutions
+                  for every case.
+                </p>
+              </div>
+            </div>
+            <div class="expand-panel-beam" aria-hidden="true"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 3: WHY CHOOSE SDO CENTER FOR YOUR IMPLANTS?
+         SPOTLIGHT EDITORIAL LIST + FLOATING SHOWCASE ON PEDESTAL (EXACT 6 POINTS)
+         ======================================================================= -->
+    <section
+      id="section-sdoc"
+      data-theme="light"
+      class="matte-grain relative bg-[#DFF1FA] text-[#0B2C3D] py-28 sm:py-32 border-t border-[#0B2C3D]/10"
+    >
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl reveal-up">
+          <h2 class="font-display font-semibold text-3xl sm:text-4xl lg:text-[2.7rem] leading-tight tracking-tight text-[#0B2C3D]">
+            Why Choose <span class="text-[#059669]">SDO Center</span> for Your Implants?
+          </h2>
+          <p class="mt-4 text-base sm:text-lg leading-relaxed text-[#0B2C3D]/80">
+            At Specialized Dental &amp; Orthodontics Center, we combine specialist expertise with a
+            patient-first approach to deliver implant results that look and feel completely natural.
+          </p>
+        </div>
+
+        <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Left: 6 Architectural Spotlight Rows -->
+          <div id="spotlight-list" class="lg:col-span-7 border-t border-[#0B2C3D]/13 reveal-up">
+            <!-- Row 01 -->
+            <div class="spotlight-row is-active py-6 cursor-pointer" tabindex="0" role="button" aria-expanded="true">
+              <div class="flex items-baseline gap-5">
+                <span class="spotlight-num font-mono text-xs tracking-[0.16em] shrink-0">01</span>
+                <div class="flex-1">
+                  <h3 class="font-display font-semibold text-xl sm:text-2xl text-[#0B2C3D]">
+                    Experienced Specialists
+                  </h3>
+                  <div class="spotlight-body">
+                    <div class="spotlight-body-inner">
+                      <p class="pt-3 text-sm sm:text-base leading-relaxed text-[#0B2C3D]/80">
+                        Our doctors bring years of expertise in implant dentistry and restorative care.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 02 -->
+            <div class="spotlight-row py-6 cursor-pointer" tabindex="0" role="button" aria-expanded="false">
+              <div class="flex items-baseline gap-5">
+                <span class="spotlight-num font-mono text-xs tracking-[0.16em] shrink-0">02</span>
+                <div class="flex-1">
+                  <h3 class="font-display font-semibold text-xl sm:text-2xl text-[#0B2C3D]">
+                    Modern Technology
+                  </h3>
+                  <div class="spotlight-body">
+                    <div class="spotlight-body-inner">
+                      <p class="pt-3 text-sm sm:text-base leading-relaxed text-[#0B2C3D]/80">
+                        Precise diagnostics and treatment planning for predictable, lasting results.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 03 -->
+            <div class="spotlight-row py-6 cursor-pointer" tabindex="0" role="button" aria-expanded="false">
+              <div class="flex items-baseline gap-5">
+                <span class="spotlight-num font-mono text-xs tracking-[0.16em] shrink-0">03</span>
+                <div class="flex-1">
+                  <h3 class="font-display font-semibold text-xl sm:text-2xl text-[#0B2C3D]">
+                    Patient-Centered Care
+                  </h3>
+                  <div class="spotlight-body">
+                    <div class="spotlight-body-inner">
+                      <p class="pt-3 text-sm sm:text-base leading-relaxed text-[#0B2C3D]/80">
+                        Every treatment plan is tailored to your individual needs, with full transparency at every step.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 04 -->
+            <div class="spotlight-row py-6 cursor-pointer" tabindex="0" role="button" aria-expanded="false">
+              <div class="flex items-baseline gap-5">
+                <span class="spotlight-num font-mono text-xs tracking-[0.16em] shrink-0">04</span>
+                <div class="flex-1">
+                  <h3 class="font-display font-semibold text-xl sm:text-2xl text-[#0B2C3D]">
+                    Convenient Location
+                  </h3>
+                  <div class="spotlight-body">
+                    <div class="spotlight-body-inner">
+                      <p class="pt-3 text-sm sm:text-base leading-relaxed text-[#0B2C3D]/80">
+                        Easily accessible in Al Mushrif, Abu Dhabi.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 05 -->
+            <div class="spotlight-row py-6 cursor-pointer" tabindex="0" role="button" aria-expanded="false">
+              <div class="flex items-baseline gap-5">
+                <span class="spotlight-num font-mono text-xs tracking-[0.16em] shrink-0">05</span>
+                <div class="flex-1">
+                  <h3 class="font-display font-semibold text-xl sm:text-2xl text-[#0B2C3D]">
+                    Bilingual Team
+                  </h3>
+                  <div class="spotlight-body">
+                    <div class="spotlight-body-inner">
+                      <p class="pt-3 text-sm sm:text-base leading-relaxed text-[#0B2C3D]/80">
+                        Comfortable communication in both English and Arabic.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 06 -->
+            <div class="spotlight-row py-6 cursor-pointer" tabindex="0" role="button" aria-expanded="false">
+              <div class="flex items-baseline gap-5">
+                <span class="spotlight-num font-mono text-xs tracking-[0.16em] shrink-0">06</span>
+                <div class="flex-1">
+                  <h3 class="font-display font-semibold text-xl sm:text-2xl text-[#0B2C3D]">
+                    Quick &amp; Easy Booking
+                  </h3>
+                  <div class="spotlight-body">
+                    <div class="spotlight-body-inner">
+                      <p class="pt-3 text-sm sm:text-base leading-relaxed text-[#0B2C3D]/80">
+                        Online, phone, or WhatsApp appointments available.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Floating Showcase Stage with Curtain Wipe + Pedestal -->
+          <div class="lg:col-span-5 lg:sticky lg:top-28 reveal-up" style="transition-delay: 120ms;">
+            <div id="spotlight-showcase" class="spotlight-showcase-stage">
+              <!-- Slide 01: Experienced Specialists -->
+              <div class="showcase-slide is-active bg-gradient-to-b from-[#13425A] to-[#0B2C3D]">
+                <img
+                  src="assets/doctor-snehal-760.webp"
+                  alt="Experienced dental implant specialists"
+                  style="object-fit: contain; object-position: bottom center; padding-top: 1.5rem;"
+                  onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0B2C3D]/85 via-transparent to-transparent"></div>
+                <div class="absolute bottom-7 left-7 right-7">
+                  <span class="font-mono text-[11px] tracking-[0.18em] text-[#34D399]">01 / 06</span>
+                  <p class="mt-1.5 font-display font-semibold text-xl text-[#DFF1FA]">Experienced Specialists</p>
+                </div>
+              </div>
+
+              <!-- Slide 02: Modern Technology -->
+              <div class="showcase-slide">
+                <img
+                  src="assets/implant-studio/process-01-cbct.webp"
+                  alt="Modern digital dental diagnostics"
+                  onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0B2C3D]/80 via-transparent to-transparent"></div>
+                <div class="absolute bottom-7 left-7 right-7">
+                  <span class="font-mono text-[11px] tracking-[0.18em] text-[#34D399]">02 / 06</span>
+                  <p class="mt-1.5 font-display font-semibold text-xl text-[#DFF1FA]">Modern Technology</p>
+                </div>
+              </div>
+
+              <!-- Slide 03: Patient-Centered Care -->
+              <div class="showcase-slide">
+                <img
+                  src="assets/implant-studio/process-02-guide.webp"
+                  alt="Patient-centered personalized dental care"
+                  onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0B2C3D]/80 via-transparent to-transparent"></div>
+                <div class="absolute bottom-7 left-7 right-7">
+                  <span class="font-mono text-[11px] tracking-[0.18em] text-[#34D399]">03 / 06</span>
+                  <p class="mt-1.5 font-display font-semibold text-xl text-[#DFF1FA]">Patient-Centered Care</p>
+                </div>
+              </div>
+
+              <!-- Slide 04: Convenient Location (Al Mushrif, Abu Dhabi) -->
+              <div class="showcase-slide">
+                <img
+                  src="assets/sdo/clinic-cover.webp"
+                  alt="SDO Center in Al Mushrif, Abu Dhabi"
+                  onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0B2C3D]/90 via-[#0B2C3D]/35 to-transparent"></div>
+                <div class="absolute bottom-7 left-7 right-7 rounded-2xl bg-[#0B2C3D]/80 backdrop-blur-md border border-[#34D399]/35 p-5">
+                  <div class="flex items-center gap-2 text-[#34D399]">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <span class="font-mono text-[11px] tracking-[0.16em] uppercase">W24-01</span>
+                  </div>
+                  <p class="mt-2 font-display font-semibold text-xl text-[#DFF1FA]">Al Mushrif, Abu Dhabi</p>
+                </div>
+              </div>
+
+              <!-- Slide 05: Bilingual Team (EN ⇄ عربي) -->
+              <div class="showcase-slide">
+                <div class="w-full h-full bg-[#0B2C3D] flex flex-col items-center justify-center p-8 text-center">
+                  <div class="flex items-center gap-5">
+                    <span class="px-5 py-3 rounded-2xl bg-[#0E3448] border border-[#34D399]/40 font-display font-semibold text-2xl text-[#DFF1FA]">
+                      EN
+                    </span>
+                    <span class="font-mono text-2xl text-[#34D399]">⇄</span>
+                    <span class="px-5 py-3 rounded-2xl bg-[#0E3448] border border-[#34D399]/40 font-display font-semibold text-2xl text-[#DFF1FA]">
+                      عربي
+                    </span>
+                  </div>
+                  <p class="mt-8 font-display font-medium text-lg text-[#DFF1FA]/85 max-w-xs">
+                    English &amp; Arabic
+                  </p>
+                </div>
+              </div>
+
+              <!-- Slide 06: Quick & Easy Booking -->
+              <div class="showcase-slide">
+                <div class="w-full h-full bg-[#0B2C3D] flex flex-col items-center justify-center p-8 text-center">
+                  <div class="w-full max-w-xs space-y-3">
+                    <div class="rounded-xl bg-[#0E3448] border border-[#34D399]/35 px-5 py-3.5 flex items-center justify-between text-sm text-[#DFF1FA]">
+                      <span>Online</span>
+                      <span class="w-2 h-2 rounded-full bg-[#34D399]"></span>
+                    </div>
+                    <div class="rounded-xl bg-[#0E3448] border border-[#34D399]/35 px-5 py-3.5 flex items-center justify-between text-sm text-[#DFF1FA]">
+                      <span>Phone</span>
+                      <span class="w-2 h-2 rounded-full bg-[#34D399]"></span>
+                    </div>
+                    <div class="rounded-xl bg-[#0E3448] border border-[#34D399]/35 px-5 py-3.5 flex items-center justify-between text-sm text-[#DFF1FA]">
+                      <span>WhatsApp</span>
+                      <span class="w-2 h-2 rounded-full bg-[#34D399]"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="light-pedestal-base">
+              <div class="light-pedestal-glow"></div>
+              <div class="light-pedestal-beam"></div>
+              <div class="light-pedestal-plate"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 4: THE DENTAL IMPLANT PROCESS
+         CONTINUOUS SMOOTH HORIZONTAL SCROLL + SMOOTH WAVE + ILLUMINATED PEDESTALS
+         ======================================================================= -->
+    <section id="section-process" data-theme="dark">
+      <div class="h-sticky-stage matte-grain pt-20 pb-7">
+        <!-- Top Bar -->
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 flex items-center justify-between gap-4">
+          <h2 class="font-display font-semibold text-2xl sm:text-3xl lg:text-[2.2rem] text-[#DFF1FA] tracking-tight">
+            The Dental Implant <span class="text-[#10B981]">Process</span>
+          </h2>
+
+          <div class="flex items-center gap-3">
+            <span id="slide-counter" class="font-mono text-xs sm:text-sm tracking-[0.16em] text-[#DFF1FA]/80">
+              01 / 05
+            </span>
+            <button
+              id="btn-prev-slide"
+              type="button"
+              aria-label="Previous step"
+              class="w-9 h-9 rounded-lg border border-[#DFF1FA]/20 bg-[#0E3448] text-[#DFF1FA] hover:border-[#10B981] hover:text-[#34D399] transition-colors flex items-center justify-center"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              id="btn-next-slide"
+              type="button"
+              aria-label="Next step"
+              class="w-9 h-9 rounded-lg border border-[#DFF1FA]/20 bg-[#0E3448] text-[#DFF1FA] hover:border-[#10B981] hover:text-[#34D399] transition-colors flex items-center justify-center"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Viewport -->
+        <div class="h-viewport">
+          <div id="horizontal-track">
+            <!-- Continuous Smooth Wave SVG spanning all 5 steps -->
+            <svg id="wave-svg" aria-hidden="true">
+              <defs>
+                <filter id="wave-glow-filter" x="-10%" y="-40%" width="120%" height="180%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <path
+                id="wave-path-base"
+                fill="none"
+                stroke="rgba(223, 241, 250, 0.14)"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                id="wave-path-progress"
+                fill="none"
+                stroke="#10B981"
+                stroke-width="2.75"
+                stroke-linecap="round"
+                filter="url(#wave-glow-filter)"
+              />
+              <g id="wave-nodes-layer"></g>
+            </svg>
+
+            <!-- STEP 01 -->
+            <article class="h-slide">
+              <div class="slide-text-wrap">
+                <div class="editorial-text-card p-6 sm:p-7">
+                  <span class="pointer-events-none select-none absolute -top-2 right-5 font-display font-bold text-6xl text-[#DFF1FA]/[0.05]">01</span>
+                  <span class="inline-block px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/30 font-mono text-[10px] tracking-[0.18em] text-[#34D399]">
+                    STEP 01
+                  </span>
+                  <h3 class="mt-4 font-display font-semibold text-2xl sm:text-[1.65rem] text-[#DFF1FA] leading-snug">
+                    Free Consultation &amp; Assessment
+                  </h3>
+                  <p class="mt-3 text-sm sm:text-[0.95rem] leading-relaxed text-[#DFF1FA]/78">
+                    A thorough examination and digital imaging to evaluate your jawbone and oral health.
+                  </p>
+                </div>
+                <div class="pedestal-base">
+                  <div class="pedestal-glow"></div>
+                  <div class="pedestal-beam"></div>
+                  <div class="pedestal-plate"></div>
+                </div>
+              </div>
+
+              <div class="slide-node-anchor" data-wave-dir="up" data-label="01"></div>
+
+              <div class="slide-image-wrap">
+                <div class="editorial-image-frame">
+                  <div class="editorial-image-inner">
+                    <img
+                      src="assets/implant-studio/process-01-cbct.webp"
+                      alt="Free Consultation and Assessment"
+                      onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                    />
+                  </div>
+                </div>
+                <div class="pedestal-base">
+                  <div class="pedestal-glow"></div>
+                  <div class="pedestal-beam"></div>
+                  <div class="pedestal-plate"></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- STEP 02 -->
+            <article class="h-slide">
+              <div class="slide-text-wrap">
+                <div class="editorial-text-card p-6 sm:p-7">
+                  <span class="pointer-events-none select-none absolute -top-2 right-5 font-display font-bold text-6xl text-[#DFF1FA]/[0.05]">02</span>
+                  <span class="inline-block px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/30 font-mono text-[10px] tracking-[0.18em] text-[#34D399]">
+                    STEP 02
+                  </span>
+                  <h3 class="mt-4 font-display font-semibold text-2xl sm:text-[1.65rem] text-[#DFF1FA] leading-snug">
+                    Personalized Treatment Plan
+                  </h3>
+                  <p class="mt-3 text-sm sm:text-[0.95rem] leading-relaxed text-[#DFF1FA]/78">
+                    Our specialists design a plan tailored to your specific needs and goals.
+                  </p>
+                </div>
+                <div class="pedestal-base">
+                  <div class="pedestal-glow"></div>
+                  <div class="pedestal-beam"></div>
+                  <div class="pedestal-plate"></div>
+                </div>
+              </div>
+
+              <div class="slide-node-anchor" data-wave-dir="down" data-label="02"></div>
+
+              <div class="slide-image-wrap">
+                <div class="editorial-image-frame">
+                  <div class="editorial-image-inner">
+                    <img
+                      src="assets/implant-studio/process-02-guide.webp"
+                      alt="Personalized Treatment Plan"
+                      onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                    />
+                  </div>
+                </div>
+                <div class="pedestal-base">
+                  <div class="pedestal-glow"></div>
+                  <div class="pedestal-beam"></div>
+                  <div class="pedestal-plate"></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- STEP 03 -->
+            <article class="h-slide">
+              <div class="slide-text-wrap">
+                <div class="editorial-text-card p-6 sm:p-7">
+                  <span class="pointer-events-none select-none absolute -top-2 right-5 font-display font-bold text-6xl text-[#DFF1FA]/[0.05]">03</span>
+                  <span class="inline-block px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/30 font-mono text-[10px] tracking-[0.18em] text-[#34D399]">
+                    STEP 03
+                  </span>
+                  <h3 class="mt-4 font-display font-semibold text-2xl sm:text-[1.65rem] text-[#DFF1FA] leading-snug">
+                    Implant Placement
+                  </h3>
+                  <p class="mt-3 text-sm sm:text-[0.95rem] leading-relaxed text-[#DFF1FA]/78">
+                    The titanium implant post is precisely placed into the jawbone under local anesthesia.
+                  </p>
+                </div>
+                <div class="pedestal-base">
+                  <div class="pedestal-glow"></div>
+                  <div class="pedestal-beam"></div>
+                  <div class="pedestal-plate"></div>
+                </div>
+              </div>
+
+              <div class="slide-node-anchor" data-wave-dir="up" data-label="03"></div>
+
+              <div class="slide-image-wrap">
+                <div class="editorial-image-frame">
+                  <div class="editorial-image-inner">
+                    <img
+                      src="assets/implant-studio/process-03-placement.webp"
+                      alt="Implant Placement"
+                      onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                    />
+                  </div>
+                </div>
+                <div class="pedestal-base">
+                  <div class="pedestal-glow"></div>
+                  <div class="pedestal-beam"></div>
+                  <div class="pedestal-plate"></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- STEP 04 -->
+            <article class="h-slide">
+              <div class="slide-text-wrap">
+                <div class="editorial-text-card p-6 sm:p-7">
+                  <span class="pointer-events-none select-none absolute -top-2 right-5 font-display font-bold text-6xl text-[#DFF1FA]/[0.05]">04</span>
+                  <span class="inline-block px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/30 font-mono text-[10px] tracking-[0.18em] text-[#34D399]">
+                    STEP 04
+                  </span>
+                  <h3 class="mt-4 font-display font-semibold text-2xl sm:text-[1.65rem] text-[#DFF1FA] leading-snug">
+                    Healing &amp; Integration
+                  </h3>
+                  <p class="mt-3 text-sm sm:text-[0.95rem] leading-relaxed text-[#DFF1FA]/78">
+                    The implant fuses with the bone over a few months for a strong, stable foundation.
+                  </p>
+                </div>
+                <div class="pedestal-base">
+                  <div class="pedestal-glow"></div>
+                  <div class="pedestal-beam"></div>
+                  <div class="pedestal-plate"></div>
+                </div>
+              </div>
+
+              <div class="slide-node-anchor" data-wave-dir="down" data-label="04"></div>
+
+              <div class="slide-image-wrap">
+                <div class="editorial-image-frame">
+                  <div class="editorial-image-inner">
+                    <img
+                      src="assets/implant-studio/process-04-healing.webp"
+                      alt="Healing and Integration"
+                      onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                    />
+                  </div>
+                </div>
+                <div class="pedestal-base">
+                  <div class="pedestal-glow"></div>
+                  <div class="pedestal-beam"></div>
+                  <div class="pedestal-plate"></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- STEP 05 -->
+            <article class="h-slide">
+              <div class="slide-text-wrap">
+                <div class="editorial-text-card p-6 sm:p-7">
+                  <span class="pointer-events-none select-none absolute -top-2 right-5 font-display font-bold text-6xl text-[#DFF1FA]/[0.05]">05</span>
+                  <span class="inline-block px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/30 font-mono text-[10px] tracking-[0.18em] text-[#34D399]">
+                    STEP 05
+                  </span>
+                  <h3 class="mt-4 font-display font-semibold text-2xl sm:text-[1.65rem] text-[#DFF1FA] leading-snug">
+                    Custom Crown Placement
+                  </h3>
+                  <p class="mt-3 text-sm sm:text-[0.95rem] leading-relaxed text-[#DFF1FA]/78">
+                    A natural-looking crown is fitted, completing your new smile.
+                  </p>
+                </div>
+                <div class="pedestal-base">
+                  <div class="pedestal-glow"></div>
+                  <div class="pedestal-beam"></div>
+                  <div class="pedestal-plate"></div>
+                </div>
+              </div>
+
+              <div class="slide-node-anchor" data-wave-dir="up" data-label="05"></div>
+
+              <div class="slide-image-wrap">
+                <div class="editorial-image-frame">
+                  <div class="editorial-image-inner">
+                    <img
+                      src="assets/implant-studio/process-05-crown.webp"
+                      alt="Custom Crown Placement"
+                      onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                    />
+                  </div>
+                </div>
+                <div class="pedestal-base">
+                  <div class="pedestal-glow"></div>
+                  <div class="pedestal-beam"></div>
+                  <div class="pedestal-plate"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Bottom Progress Rail -->
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <button type="button" class="step-pill is-active" aria-label="Step 1"></button>
+            <button type="button" class="step-pill" aria-label="Step 2"></button>
+            <button type="button" class="step-pill" aria-label="Step 3"></button>
+            <button type="button" class="step-pill" aria-label="Step 4"></button>
+            <button type="button" class="step-pill" aria-label="Step 5"></button>
+          </div>
+          <span class="hidden sm:inline font-mono text-[10px] tracking-[0.2em] uppercase text-[#DFF1FA]/50">
+            SCROLL GENTLY TO GLIDE HORIZONTALLY →
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 5: WHO IS A CANDIDATE FOR DENTAL IMPLANTS?
+         "THE LUMINOUS READINESS RING" + 5 TACTILE SLATS
+         ======================================================================= -->
+    <section
+      id="section-candidate"
+      data-theme="light"
+      class="matte-grain relative bg-[#DFF1FA] text-[#0B2C3D] py-28 sm:py-32 border-t border-[#0B2C3D]/10"
+    >
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-5 reveal-up">
+          <h2 class="font-display font-semibold text-3xl sm:text-4xl lg:text-[2.6rem] leading-tight tracking-tight text-[#0B2C3D]">
+            Who Is a Candidate for <span class="text-[#059669]">Dental Implants?</span>
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-[#0B2C3D]/80">
+            Dental implants may be right for you if you:
+          </p>
+
+          <div id="readiness-ring-wrap" class="mt-10 flex flex-col items-center sm:items-start">
+            <div class="flex flex-col items-center">
+              <div class="readiness-ring-stage">
+                <svg class="readiness-ring-svg" viewBox="0 0 160 160" aria-hidden="true">
+                  <circle class="readiness-ring-track" cx="80" cy="80" r="68"></circle>
+                  <circle
+                    id="readiness-ring-progress"
+                    class="readiness-ring-progress"
+                    cx="80"
+                    cy="80"
+                    r="68"
+                  ></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="readiness-counter" class="font-display font-semibold text-3xl tracking-tight text-[#0B2C3D]">
+                    0 / 5
+                  </span>
+                </div>
+              </div>
+
+              <div class="light-pedestal-base" style="width: 148px; margin-top: 8px;">
+                <div class="light-pedestal-glow"></div>
+                <div class="light-pedestal-beam"></div>
+                <div class="light-pedestal-plate"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-9 pt-7 border-t border-[#0B2C3D]/12">
+            <p class="text-sm sm:text-[0.95rem] leading-relaxed text-[#0B2C3D]/82">
+              Not sure if implants are right for you? Book a free consultation and our specialists will
+              assess your case and walk you through your options.
+            </p>
+            <a
+              id="candidate-cta"
+              href="#section-contact"
+              class="mt-6 inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#059669] text-[#ECF7FD] font-display font-medium text-sm sm:text-base hover:bg-[#0B2C3D]"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-[#34D399]"></span>
+              Book Your Free Consultation
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-3.5 reveal-up" style="transition-delay: 100ms;">
+          <button
+            type="button"
+            class="candidate-slat w-full text-left rounded-2xl px-6 py-5 sm:py-6 flex items-center justify-between gap-5"
+            aria-pressed="false"
+          >
+            <div class="flex items-baseline gap-5">
+              <span class="slat-num font-mono text-xs tracking-[0.16em] shrink-0">01</span>
+              <span class="font-display font-medium text-base sm:text-lg leading-snug">
+                Have one or more missing teeth
+              </span>
+            </div>
+            <span class="slat-pulse-dot shrink-0" aria-hidden="true"></span>
+          </button>
+
+          <button
+            type="button"
+            class="candidate-slat w-full text-left rounded-2xl px-6 py-5 sm:py-6 flex items-center justify-between gap-5"
+            aria-pressed="false"
+          >
+            <div class="flex items-baseline gap-5">
+              <span class="slat-num font-mono text-xs tracking-[0.16em] shrink-0">02</span>
+              <span class="font-display font-medium text-base sm:text-lg leading-snug">
+                Wear dentures or bridges that feel uncomfortable or unstable
+              </span>
+            </div>
+            <span class="slat-pulse-dot shrink-0" aria-hidden="true"></span>
+          </button>
+
+          <button
+            type="button"
+            class="candidate-slat w-full text-left rounded-2xl px-6 py-5 sm:py-6 flex items-center justify-between gap-5"
+            aria-pressed="false"
+          >
+            <div class="flex items-baseline gap-5">
+              <span class="slat-num font-mono text-xs tracking-[0.16em] shrink-0">03</span>
+              <span class="font-display font-medium text-base sm:text-lg leading-snug">
+                Want a permanent alternative to removable dental devices
+              </span>
+            </div>
+            <span class="slat-pulse-dot shrink-0" aria-hidden="true"></span>
+          </button>
+
+          <button
+            type="button"
+            class="candidate-slat w-full text-left rounded-2xl px-6 py-5 sm:py-6 flex items-center justify-between gap-5"
+            aria-pressed="false"
+          >
+            <div class="flex items-baseline gap-5">
+              <span class="slat-num font-mono text-xs tracking-[0.16em] shrink-0">04</span>
+              <span class="font-display font-medium text-base sm:text-lg leading-snug">
+                Have adequate jawbone density (or are open to bone grafting if needed)
+              </span>
+            </div>
+            <span class="slat-pulse-dot shrink-0" aria-hidden="true"></span>
+          </button>
+
+          <button
+            type="button"
+            class="candidate-slat w-full text-left rounded-2xl px-6 py-5 sm:py-6 flex items-center justify-between gap-5"
+            aria-pressed="false"
+          >
+            <div class="flex items-baseline gap-5">
+              <span class="slat-num font-mono text-xs tracking-[0.16em] shrink-0">05</span>
+              <span class="font-display font-medium text-base sm:text-lg leading-snug">
+                Are in good general oral health
+              </span>
+            </div>
+            <span class="slat-pulse-dot shrink-0" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 6: FREQUENTLY ASKED QUESTIONS
+         "THE SPLIT READING STAGE"
+         ======================================================================= -->
+    <section
+      id="section-faq"
+      data-theme="light"
+      class="matte-grain relative bg-[#ECF7FD] text-[#0B2C3D] py-28 sm:py-32 border-t border-[#0B2C3D]/10"
+    >
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="reveal-up">
+          <h2 class="font-display font-semibold text-3xl sm:text-4xl lg:text-[2.6rem] leading-tight tracking-tight text-[#0B2C3D]">
+            Frequently Asked <span class="text-[#059669]">Questions</span>
+          </h2>
+        </div>
+
+        <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div id="faq-index-list" class="faq-index-list lg:col-span-6 border-t border-[#0B2C3D]/13 reveal-up">
+            <!-- Q01 -->
+            <div class="faq-index-row is-active py-6 cursor-pointer" data-faq-index="0" tabindex="0" role="button" aria-expanded="true">
+              <div class="flex items-baseline justify-between gap-4">
+                <div class="flex items-baseline gap-5">
+                  <span class="faq-index-num font-mono text-xs tracking-[0.16em] shrink-0">01</span>
+                  <h3 class="font-display font-semibold text-lg sm:text-xl text-[#0B2C3D] leading-snug">
+                    Do dental implants hurt?
+                  </h3>
+                </div>
+                <span class="font-mono text-sm text-[#059669] shrink-0 hidden lg:inline">→</span>
+              </div>
+              <div class="faq-mobile-drawer lg:hidden">
+                <div class="faq-mobile-drawer-inner">
+                  <p class="pt-3.5 pl-9 text-sm leading-relaxed text-[#0B2C3D]/78">
+                    The procedure is performed under local anesthesia, so discomfort during placement is
+                    minimal. Most patients report mild soreness afterward, manageable with standard pain relief.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q02 -->
+            <div class="faq-index-row py-6 cursor-pointer" data-faq-index="1" tabindex="0" role="button" aria-expanded="false">
+              <div class="flex items-baseline justify-between gap-4">
+                <div class="flex items-baseline gap-5">
+                  <span class="faq-index-num font-mono text-xs tracking-[0.16em] shrink-0">02</span>
+                  <h3 class="font-display font-semibold text-lg sm:text-xl text-[#0B2C3D] leading-snug">
+                    How long do dental implants last?
+                  </h3>
+                </div>
+                <span class="font-mono text-sm text-[#059669] shrink-0 hidden lg:inline">→</span>
+              </div>
+              <div class="faq-mobile-drawer lg:hidden">
+                <div class="faq-mobile-drawer-inner">
+                  <p class="pt-3.5 pl-9 text-sm leading-relaxed text-[#0B2C3D]/78">
+                    With proper oral hygiene and regular checkups, dental implants can last a lifetime.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q03 -->
+            <div class="faq-index-row py-6 cursor-pointer" data-faq-index="2" tabindex="0" role="button" aria-expanded="false">
+              <div class="flex items-baseline justify-between gap-4">
+                <div class="flex items-baseline gap-5">
+                  <span class="faq-index-num font-mono text-xs tracking-[0.16em] shrink-0">03</span>
+                  <h3 class="font-display font-semibold text-lg sm:text-xl text-[#0B2C3D] leading-snug">
+                    How long does the entire process take?
+                  </h3>
+                </div>
+                <span class="font-mono text-sm text-[#059669] shrink-0 hidden lg:inline">→</span>
+              </div>
+              <div class="faq-mobile-drawer lg:hidden">
+                <div class="faq-mobile-drawer-inner">
+                  <p class="pt-3.5 pl-9 text-sm leading-relaxed text-[#0B2C3D]/78">
+                    Treatment timelines vary depending on individual healing and whether bone grafting is
+                    needed — typically ranging from a few months to about a year for full integration and
+                    final crown placement.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q04 -->
+            <div class="faq-index-row py-6 cursor-pointer" data-faq-index="3" tabindex="0" role="button" aria-expanded="false">
+              <div class="flex items-baseline justify-between gap-4">
+                <div class="flex items-baseline gap-5">
+                  <span class="faq-index-num font-mono text-xs tracking-[0.16em] shrink-0">04</span>
+                  <h3 class="font-display font-semibold text-lg sm:text-xl text-[#0B2C3D] leading-snug">
+                    Are dental implants better than dentures or bridges?
+                  </h3>
+                </div>
+                <span class="font-mono text-sm text-[#059669] shrink-0 hidden lg:inline">→</span>
+              </div>
+              <div class="faq-mobile-drawer lg:hidden">
+                <div class="faq-mobile-drawer-inner">
+                  <p class="pt-3.5 pl-9 text-sm leading-relaxed text-[#0B2C3D]/78">
+                    Implants offer superior stability, a more natural feel, and help preserve jawbone
+                    health — unlike removable dentures or bridges that rest on adjacent teeth.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q05 -->
+            <div class="faq-index-row py-6 cursor-pointer" data-faq-index="4" tabindex="0" role="button" aria-expanded="false">
+              <div class="flex items-baseline justify-between gap-4">
+                <div class="flex items-baseline gap-5">
+                  <span class="faq-index-num font-mono text-xs tracking-[0.16em] shrink-0">05</span>
+                  <h3 class="font-display font-semibold text-lg sm:text-xl text-[#0B2C3D] leading-snug">
+                    Does SDOC offer payment plans?
+                  </h3>
+                </div>
+                <span class="font-mono text-sm text-[#059669] shrink-0 hidden lg:inline">→</span>
+              </div>
+              <div class="faq-mobile-drawer lg:hidden">
+                <div class="faq-mobile-drawer-inner">
+                  <p class="pt-3.5 pl-9 text-sm leading-relaxed text-[#0B2C3D]/78">
+                    Yes, flexible payment options are available. Contact our team to discuss what works
+                    best for you.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop Fixed Reading Stage -->
+          <div class="hidden lg:block lg:col-span-6 lg:sticky lg:top-28 reveal-up" style="transition-delay: 120ms;">
+            <div class="faq-reading-card">
+              <div class="faq-reading-panel is-active" data-faq-panel="0">
+                <span class="pointer-events-none select-none absolute -top-4 right-7 font-display font-bold text-[8.5rem] leading-none text-[#0B2C3D]/[0.05]">01</span>
+                <div class="relative z-10">
+                  <span class="font-mono text-xs tracking-[0.18em] text-[#059669]">01 / 05</span>
+                  <h3 class="mt-4 font-display font-semibold text-2xl text-[#0B2C3D] leading-snug max-w-md">
+                    Do dental implants hurt?
+                  </h3>
+                </div>
+                <p class="relative z-10 text-base sm:text-lg leading-relaxed text-[#0B2C3D]/84">
+                  The procedure is performed under local anesthesia, so discomfort during placement is
+                  minimal. Most patients report mild soreness afterward, manageable with standard pain relief.
+                </p>
+              </div>
+
+              <div class="faq-reading-panel" data-faq-panel="1">
+                <span class="pointer-events-none select-none absolute -top-4 right-7 font-display font-bold text-[8.5rem] leading-none text-[#0B2C3D]/[0.05]">02</span>
+                <div class="relative z-10">
+                  <span class="font-mono text-xs tracking-[0.18em] text-[#059669]">02 / 05</span>
+                  <h3 class="mt-4 font-display font-semibold text-2xl text-[#0B2C3D] leading-snug max-w-md">
+                    How long do dental implants last?
+                  </h3>
+                </div>
+                <p class="relative z-10 text-base sm:text-lg leading-relaxed text-[#0B2C3D]/84">
+                  With proper oral hygiene and regular checkups, dental implants can last a lifetime.
+                </p>
+              </div>
+
+              <div class="faq-reading-panel" data-faq-panel="2">
+                <span class="pointer-events-none select-none absolute -top-4 right-7 font-display font-bold text-[8.5rem] leading-none text-[#0B2C3D]/[0.05]">03</span>
+                <div class="relative z-10">
+                  <span class="font-mono text-xs tracking-[0.18em] text-[#059669]">03 / 05</span>
+                  <h3 class="mt-4 font-display font-semibold text-2xl text-[#0B2C3D] leading-snug max-w-md">
+                    How long does the entire process take?
+                  </h3>
+                </div>
+                <p class="relative z-10 text-base sm:text-lg leading-relaxed text-[#0B2C3D]/84">
+                  Treatment timelines vary depending on individual healing and whether bone grafting is
+                  needed — typically ranging from a few months to about a year for full integration and
+                  final crown placement.
+                </p>
+              </div>
+
+              <div class="faq-reading-panel" data-faq-panel="3">
+                <span class="pointer-events-none select-none absolute -top-4 right-7 font-display font-bold text-[8.5rem] leading-none text-[#0B2C3D]/[0.05]">04</span>
+                <div class="relative z-10">
+                  <span class="font-mono text-xs tracking-[0.18em] text-[#059669]">04 / 05</span>
+                  <h3 class="mt-4 font-display font-semibold text-2xl text-[#0B2C3D] leading-snug max-w-md">
+                    Are dental implants better than dentures or bridges?
+                  </h3>
+                </div>
+                <p class="relative z-10 text-base sm:text-lg leading-relaxed text-[#0B2C3D]/84">
+                  Implants offer superior stability, a more natural feel, and help preserve jawbone
+                  health — unlike removable dentures or bridges that rest on adjacent teeth.
+                </p>
+              </div>
+
+              <div class="faq-reading-panel" data-faq-panel="4">
+                <span class="pointer-events-none select-none absolute -top-4 right-7 font-display font-bold text-[8.5rem] leading-none text-[#0B2C3D]/[0.05]">05</span>
+                <div class="relative z-10">
+                  <span class="font-mono text-xs tracking-[0.18em] text-[#059669]">05 / 05</span>
+                  <h3 class="mt-4 font-display font-semibold text-2xl text-[#0B2C3D] leading-snug max-w-md">
+                    Does SDOC offer payment plans?
+                  </h3>
+                </div>
+                <p class="relative z-10 text-base sm:text-lg leading-relaxed text-[#0B2C3D]/84">
+                  Yes, flexible payment options are available. Contact our team to discuss what works
+                  best for you.
+                </p>
+              </div>
+            </div>
+
+            <div class="light-pedestal-base">
+              <div class="light-pedestal-glow"></div>
+              <div class="light-pedestal-beam"></div>
+              <div class="light-pedestal-plate"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 7: FINAL CALL-TO-ACTION — "THE FINALE SANCTUARY"
+         ======================================================================= -->
+    <section
+      id="section-contact"
+      data-theme="dark"
+      class="matte-grain relative bg-[#0B2C3D] text-[#DFF1FA] pt-28 pb-16 border-t border-[#DFF1FA]/10"
+    >
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+        <div class="lg:col-span-5 reveal-up">
+          <div class="finale-closing-line mb-7" aria-hidden="true"></div>
+
+          <h2 class="font-display font-semibold text-3xl sm:text-4xl lg:text-[2.7rem] leading-tight tracking-tight text-[#DFF1FA]">
+            Ready to Restore <span class="text-[#10B981]">Your Smile?</span>
+          </h2>
+          <p class="mt-5 text-base leading-relaxed text-[#DFF1FA]/80">
+            Don't let missing teeth hold you back. Get the natural-looking, permanent smile you deserve
+            with expert dental implant care at SDO Center, Al Mushrif.
+          </p>
+
+          <div class="mt-7">
+            <a
+              href="#consultation-form"
+              class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#10B981] text-[#0B2C3D] font-display font-semibold text-sm sm:text-base hover:bg-[#34D399] transition-colors"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-[#0B2C3D]"></span>
+              Book Your Free Consultation Today
+            </a>
+          </div>
+
+          <div class="mt-9 space-y-2.5 text-sm">
+            <div class="contact-tile flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <svg class="w-4 h-4 text-[#34D399] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="text-[#DFF1FA] truncate">Al Mushrif, W24-01, Abu Dhabi, UAE</span>
+              </div>
+              <button
+                type="button"
+                class="copy-trigger shrink-0 inline-flex items-center gap-1.5 text-[#DFF1FA]/50 hover:text-[#34D399] transition-colors"
+                data-copy="Al Mushrif, W24-01, Abu Dhabi, UAE"
+                aria-label="Copy address"
+              >
+                <span class="copy-pill font-mono text-[10px] tracking-wider uppercase text-[#34D399]">Copied</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="contact-tile flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5 flex-wrap">
+                <svg class="w-4 h-4 text-[#34D399] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                <div class="text-[#DFF1FA] flex flex-wrap items-center gap-x-2">
+                  <a href="tel:+971024439688" class="hover:text-[#34D399] transition-colors">+971 02 443 9688</a>
+                  <span class="opacity-35">|</span>
+                  <a href="tel:+971501556260" class="hover:text-[#34D399] transition-colors">+971 50 155 6260</a>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="copy-trigger shrink-0 inline-flex items-center gap-1.5 text-[#DFF1FA]/50 hover:text-[#34D399] transition-colors"
+                data-copy="+971 02 443 9688"
+                aria-label="Copy phone number"
+              >
+                <span class="copy-pill font-mono text-[10px] tracking-wider uppercase text-[#34D399]">Copied</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </button>
+            </div>
+
+            <a
+              href="https://wa.me/971501556260"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-tile flex items-center justify-between gap-3"
+            >
+              <div class="flex items-center gap-3.5">
+                <svg class="w-4 h-4 text-[#34D399] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+                <span class="text-[#DFF1FA]">WhatsApp: +971 50 155 6260</span>
+              </div>
+              <span class="font-mono text-xs text-[#34D399]/75">↗</span>
+            </a>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="contact-tile flex items-center justify-between gap-2">
+                <a href="mailto:info@sdocenter.com" class="flex items-center gap-3 min-w-0 text-[#DFF1FA] hover:text-[#34D399] transition-colors">
+                  <svg class="w-4 h-4 text-[#34D399] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  <span class="truncate">info@sdocenter.com</span>
+                </a>
+                <button
+                  type="button"
+                  class="copy-trigger shrink-0 inline-flex items-center gap-1 text-[#DFF1FA]/50 hover:text-[#34D399] transition-colors"
+                  data-copy="info@sdocenter.com"
+                  aria-label="Copy email"
+                >
+                  <span class="copy-pill font-mono text-[9px] tracking-wider uppercase text-[#34D399]">Copied</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                </button>
+              </div>
+
+              <a
+                href="https://sdocenter.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-tile flex items-center justify-between gap-2"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <svg class="w-4 h-4 text-[#34D399] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                  </svg>
+                  <span class="text-[#DFF1FA] truncate">sdocenter.com</span>
+                </div>
+                <span class="font-mono text-xs text-[#34D399]/75">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div id="form-pedestal-wrap" class="lg:col-span-7 reveal-up" style="transition-delay: 120ms;">
+          <div class="live-form-card rounded-2xl p-7 sm:p-9 min-h-[470px] flex flex-col justify-center">
+            <div class="relative z-10">
+              <div id="form-input-panel" class="form-view-panel">
+                <h3 class="font-display font-semibold text-2xl text-[#DFF1FA]">
+                  Book Your Free Implant Consultation
+                </h3>
+
+                <form id="consultation-form" class="mt-6 space-y-4" novalidate>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="full-name" class="block text-xs font-mono uppercase tracking-[0.14em] text-[#DFF1FA]/70 mb-2">
+                        Full Name
+                      </label>
+                      <input
+                        id="full-name"
+                        name="fullName"
+                        type="text"
+                        required
+                        class="live-charge-field w-full rounded-xl bg-[#0B2C3D] border border-[#DFF1FA]/15 px-4 py-3 text-sm text-[#DFF1FA] focus:outline-none focus:border-[#10B981] transition-colors"
+                      />
+                    </div>
+
+                    <div>
+                      <label for="phone-number" class="block text-xs font-mono uppercase tracking-[0.14em] text-[#DFF1FA]/70 mb-2">
+                        Phone Number
+                      </label>
+                      <input
+                        id="phone-number"
+                        name="phone"
+                        type="tel"
+                        required
+                        class="live-charge-field w-full rounded-xl bg-[#0B2C3D] border border-[#DFF1FA]/15 px-4 py-3 text-sm text-[#DFF1FA] focus:outline-none focus:border-[#10B981] transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="preferred-datetime" class="block text-xs font-mono uppercase tracking-[0.14em] text-[#DFF1FA]/70 mb-2">
+                      Preferred Date/Time
+                    </label>
+                    <input
+                      id="preferred-datetime"
+                      name="preferredDateTime"
+                      type="text"
+                      class="live-charge-field w-full rounded-xl bg-[#0B2C3D] border border-[#DFF1FA]/15 px-4 py-3 text-sm text-[#DFF1FA] focus:outline-none focus:border-[#10B981] transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="patient-message" class="block text-xs font-mono uppercase tracking-[0.14em] text-[#DFF1FA]/70 mb-2">
+                      Message (optional)
+                    </label>
+                    <textarea
+                      id="patient-message"
+                      name="message"
+                      rows="3"
+                      class="live-charge-field w-full rounded-xl bg-[#0B2C3D] border border-[#DFF1FA]/15 px-4 py-3 text-sm text-[#DFF1FA] focus:outline-none focus:border-[#10B981] transition-colors resize-none"
+                    ></textarea>
+                  </div>
+
+                  <div
+                    id="form-error-msg"
+                    class="hidden rounded-xl px-4 py-3 text-sm bg-red-500/15 border border-red-400/40 text-red-200"
+                    role="alert"
+                  ></div>
+
+                  <button
+                    type="submit"
+                    class="w-full py-3.5 px-6 rounded-xl bg-[#10B981] text-[#0B2C3D] font-display font-semibold text-base hover:bg-[#34D399] transition-colors shadow-[0_12px_28px_rgba(16,185,129,0.28)]"
+                  >
+                    Request Appointment
+                  </button>
+
+                  <p class="text-center text-xs text-[#DFF1FA]/65 pt-1">
+                    Our team will contact you within 24 hours to confirm your appointment.
+                  </p>
+                </form>
+              </div>
+
+              <div
+                id="form-confirm-panel"
+                class="form-view-panel is-hidden-morph py-10 px-4 flex flex-col items-center text-center"
+                aria-live="polite"
+              >
+                <svg
+                  width="78"
+                  height="78"
+                  viewBox="0 0 80 80"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <circle
+                    class="confirm-check-circle"
+                    cx="40"
+                    cy="40"
+                    r="34"
+                    stroke="#10B981"
+                    stroke-width="2"
+                  />
+                  <path
+                    class="confirm-check-mark"
+                    d="M25 41L35.5 51.5L56 30"
+                    stroke="#34D399"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+
+                <h3 class="mt-7 font-display font-semibold text-2xl sm:text-3xl text-[#DFF1FA]">
+                  Book Your Free Implant Consultation
+                </h3>
+                <p class="mt-4 max-w-md text-base leading-relaxed text-[#DFF1FA]/82">
+                  Our team will contact you within 24 hours to confirm your appointment.
+                </p>
+
+                <button
+                  id="reset-form-btn"
+                  type="button"
+                  class="mt-8 px-5 py-2.5 rounded-xl border border-[#DFF1FA]/20 text-xs font-mono tracking-[0.14em] uppercase text-[#DFF1FA]/75 hover:border-[#34D399] hover:text-[#34D399] transition-colors"
+                >
+                  Request Appointment
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pedestal-base">
+            <div class="pedestal-glow"></div>
+            <div class="pedestal-beam"></div>
+            <div class="pedestal-plate"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 mt-20 pt-8 border-t border-[#DFF1FA]/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#DFF1FA]/55">
+        <p>© Specialized Dental &amp; Orthodontics Center (SDOC) — Al Mushrif, Abu Dhabi, UAE.</p>
+        <div class="flex flex-wrap items-center gap-5 font-mono text-[11px] uppercase tracking-[0.1em]">
+          <a href="/" class="hover:text-[#34D399] transition-colors">Main Site</a>
+          <a href="/dental-implants" class="text-[#34D399]">Dental Implants</a>
+          <a href="/orthodontics" class="hover:text-[#34D399] transition-colors">Orthodontics</a>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       INTERACTIVE ENGINE
+       ========================================================================= -->
+  <script>
+    let preloaderRafId = null;
+    let preloaderExitTimer = null;
+
+    function runImplantPreloader(onComplete) {
+      const preloader = document.getElementById('preloader');
+      const beamFill = document.getElementById('preloader-beam-fill');
+      const pctEl = document.getElementById('preloader-pct');
+      const phaseEl = document.getElementById('preloader-phase');
+
+      if (!preloader) return;
+
+      if (preloaderRafId) cancelAnimationFrame(preloaderRafId);
+      if (preloaderExitTimer) clearTimeout(preloaderExitTimer);
+
+      document.body.classList.add('is-loading');
+      document.body.classList.remove('hero-ready', 'hero-parallax-active');
+      preloader.classList.remove('is-done', 'is-locked', 'is-running');
+      if (beamFill) beamFill.style.width = '0%';
+      if (pctEl) pctEl.textContent = '00%';
+      if (phaseEl) phaseEl.textContent = 'TITANIUM ROOT';
+
+      void preloader.offsetWidth;
+      preloader.classList.add('is-running');
+
+      const durationMs = 1580;
+      const startTime = performance.now();
+      let lockedTriggered = false;
+
+      function tick(now) {
+        const elapsed = now - startTime;
+        const rawT = Math.min(1, elapsed / durationMs);
+        const eased = 1 - Math.pow(1 - rawT, 3);
+        const pct = Math.round(eased * 100);
+
+        if (beamFill) beamFill.style.width = `${(eased * 100).toFixed(1)}%`;
+        if (pctEl) pctEl.textContent = `${String(pct).padStart(2, '0')}%`;
+
+        if (phaseEl) {
+          if (elapsed < 440) {
+            phaseEl.textContent = 'TITANIUM ROOT';
+          } else if (elapsed < 820) {
+            phaseEl.textContent = 'PRECISION ABUTMENT';
+          } else if (elapsed < 1140) {
+            phaseEl.textContent = 'CUSTOM CROWN';
+          } else {
+            phaseEl.textContent = 'PERMANENT LOCK';
+          }
+        }
+
+        if (!lockedTriggered && elapsed >= 1140) {
+          lockedTriggered = true;
+          preloader.classList.add('is-locked');
+        }
+
+        if (rawT < 1) {
+          preloaderRafId = requestAnimationFrame(tick);
+        } else {
+          preloaderExitTimer = setTimeout(() => {
+            preloader.classList.add('is-done');
+            document.body.classList.remove('is-loading');
+
+            requestAnimationFrame(() => {
+              document.body.classList.add('hero-ready');
+            });
+            setTimeout(() => {
+              document.body.classList.add('hero-parallax-active');
+            }, 1650);
+
+            if (typeof onComplete === 'function') onComplete();
+          }, 420);
+        }
+      }
+
+      preloaderRafId = requestAnimationFrame(tick);
+    }
+
+    /**
+     * 1. Preloader & Hero Architectural Aperture (Parallax + Scroll Depth Exit)
+     */
+    function initPreloaderAndHero() {
+      runImplantPreloader();
+      const heroSection = document.getElementById('section-hero');
+      if (!heroSection) return;
+
+      let targetX = 0;
+      let targetY = 0;
+      let currentX = 0;
+      let currentY = 0;
+
+      heroSection.addEventListener('mousemove', (e) => {
+        if (window.innerWidth < 1024) return;
+        const rect = heroSection.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        targetX = -nx * 16;
+        targetY = -ny * 12;
+      });
+
+      heroSection.addEventListener('mouseleave', () => {
+        targetX = 0;
+        targetY = 0;
+      });
+
+      function tickParallax() {
+        currentX += (targetX - currentX) * 0.08;
+        currentY += (targetY - currentY) * 0.08;
+        heroSection.style.setProperty('--hero-px', `${currentX.toFixed(2)}px`);
+        heroSection.style.setProperty('--hero-py', `${currentY.toFixed(2)}px`);
+        requestAnimationFrame(tickParallax);
+      }
+      tickParallax();
+
+      let exitTicking = false;
+      const updateDepthExit = () => {
+        exitTicking = false;
+        const h = heroSection.offsetHeight || window.innerHeight;
+        const scrollY = window.scrollY;
+        const progress = Math.max(0, Math.min(1, scrollY / (h * 0.92)));
+        const scale = 1 - progress * 0.045;
+        const opacity = 1 - progress * 0.42;
+        heroSection.style.setProperty('--hero-exit-scale', scale.toFixed(4));
+        heroSection.style.setProperty('--hero-exit-opacity', opacity.toFixed(4));
+      };
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!exitTicking) {
+            exitTicking = true;
+            requestAnimationFrame(updateDepthExit);
+          }
+        },
+        { passive: true }
+      );
+      updateDepthExit();
+    }
+
+    /**
+     * 2. Adaptive Navbar theme polarity + Mobile menu toggle
+     */
+    function initAdaptiveNavbar() {
+      const nav = document.getElementById('site-nav');
+      const navCta = document.getElementById('nav-cta');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+      const sections = Array.from(document.querySelectorAll('section[data-theme]'));
+
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        mobileLinks.forEach((link) => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      if (!nav || !sections.length) return;
+      let ticking = false;
+
+      const updateNavTheme = () => {
+        ticking = false;
+        const probeY = 72;
+        let activeTheme = 'light';
+
+        for (const sec of sections) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= probeY && rect.bottom > probeY) {
+            activeTheme = sec.getAttribute('data-theme') || 'light';
+            break;
+          }
+        }
+
+        if (activeTheme === 'dark') {
+          nav.classList.remove('nav-light');
+          nav.classList.add('nav-dark');
+          if (navCta) {
+            navCta.classList.remove('bg-[#059669]', 'text-[#ECF7FD]');
+            navCta.classList.add('bg-[#10B981]', 'text-[#0B2C3D]');
+          }
+        } else {
+          nav.classList.remove('nav-dark');
+          nav.classList.add('nav-light');
+          if (navCta) {
+            navCta.classList.remove('bg-[#10B981]', 'text-[#0B2C3D]');
+            navCta.classList.add('bg-[#059669]', 'text-[#ECF7FD]');
+          }
+        }
+      };
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateNavTheme);
+          }
+        },
+        { passive: true }
+      );
+      updateNavTheme();
+    }
+
+    /**
+     * 3. Section 1 (What Are Dental Implants?):
+     *    Kinetic Line-by-Line Illumination + Synchronized Sticky Pedestal Visuals
+     */
+    function initKineticStorytelling() {
+      const section = document.getElementById('section-what');
+      const lines = Array.from(document.querySelectorAll('#section-what .kinetic-line'));
+      const blocks = Array.from(document.querySelectorAll('#section-what .story-block'));
+      const slides = Array.from(document.querySelectorAll('#section-what .story-slide'));
+      const stageWrapper = document.getElementById('story-stage-wrapper');
+
+      if (!section || !lines.length || !blocks.length) return;
+      let ticking = false;
+
+      const updateStory = () => {
+        ticking = false;
+        const vh = window.innerHeight;
+        const focusLineY = vh * 0.62;
+
+        lines.forEach((line) => {
+          const rect = line.getBoundingClientRect();
+          const lineCenter = rect.top + rect.height * 0.5;
+          if (lineCenter <= focusLineY) {
+            line.classList.add('is-lit');
+            line.classList.toggle('is-passed', lineCenter < vh * 0.24);
+          } else {
+            line.classList.remove('is-lit', 'is-passed');
+          }
+        });
+
+        let activeStep = 0;
+        blocks.forEach((block, idx) => {
+          const rect = block.getBoundingClientRect();
+          if (rect.top <= vh * 0.58) {
+            activeStep = idx;
+          }
+        });
+
+        slides.forEach((slide, idx) => {
+          slide.classList.toggle('is-active', idx === activeStep);
+        });
+
+        if (stageWrapper) {
+          stageWrapper.classList.toggle('pedestal-pulse', activeStep === 2);
+        }
+      };
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateStory);
+          }
+        },
+        { passive: true }
+      );
+      updateStory();
+    }
+
+    /**
+     * 4. Section 2 (Why Choose Dental Implants?):
+     *    Interactive Expanding Architectural Panels
+     */
+    function initExpandingPanels() {
+      const panels = Array.from(document.querySelectorAll('#expanding-panels .expand-panel'));
+      if (!panels.length) return;
+
+      const activatePanel = (target) => {
+        panels.forEach((panel) => {
+          const isTarget = panel === target;
+          panel.classList.toggle('is-active', isTarget);
+          panel.setAttribute('aria-expanded', isTarget ? 'true' : 'false');
+        });
+      };
+
+      panels.forEach((panel) => {
+        panel.addEventListener('mouseenter', () => {
+          if (window.innerWidth > 1024) activatePanel(panel);
+        });
+        panel.addEventListener('click', () => activatePanel(panel));
+        panel.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activatePanel(panel);
+          }
+        });
+      });
+    }
+
+    /**
+     * 5. Section 3 (Why Choose SDO Center?):
+     *    Spotlight Editorial List + Smooth Curtain Wipe Showcase
+     */
+    function initSpotlightEditorialList() {
+      const list = document.getElementById('spotlight-list');
+      const rows = Array.from(document.querySelectorAll('#spotlight-list .spotlight-row'));
+      const slides = Array.from(document.querySelectorAll('#spotlight-showcase .showcase-slide'));
+      if (!list || !rows.length || !slides.length) return;
+
+      let activeIdx = 0;
+
+      const setActive = (nextIdx) => {
+        if (nextIdx === activeIdx && rows[nextIdx].classList.contains('is-active')) return;
+        const prevIdx = activeIdx;
+        activeIdx = nextIdx;
+
+        rows.forEach((row, i) => {
+          const isCurrent = i === activeIdx;
+          row.classList.toggle('is-active', isCurrent);
+          row.setAttribute('aria-expanded', isCurrent ? 'true' : 'false');
+        });
+
+        slides.forEach((slide, i) => {
+          slide.classList.remove('is-active', 'is-prev');
+          if (i === prevIdx) slide.classList.add('is-prev');
+          if (i === activeIdx) slide.classList.add('is-active');
+        });
+      };
+
+      rows.forEach((row, idx) => {
+        row.addEventListener('mouseenter', () => {
+          if (window.innerWidth > 1024) setActive(idx);
+        });
+        row.addEventListener('click', () => setActive(idx));
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setActive(idx);
+          }
+        });
+      });
+    }
+
+    /**
+     * 6. Section 4 (The Dental Implant Process):
+     *    Continuous Smooth Lerp Horizontal Scroll + Smooth Wave SVG + Illuminated Pedestals
+     */
+    function initHorizontalWaveSection() {
+      const section = document.getElementById('section-process');
+      const track = document.getElementById('horizontal-track');
+      const slides = Array.from(document.querySelectorAll('.h-slide'));
+      const waveSvg = document.getElementById('wave-svg');
+      const basePath = document.getElementById('wave-path-base');
+      const progressPath = document.getElementById('wave-path-progress');
+      const nodesLayer = document.getElementById('wave-nodes-layer');
+      const counterEl = document.getElementById('slide-counter');
+      const stepPills = Array.from(document.querySelectorAll('.step-pill'));
+      const btnPrev = document.getElementById('btn-prev-slide');
+      const btnNext = document.getElementById('btn-next-slide');
+
+      if (!section || !track || !slides.length || !waveSvg || !basePath || !progressPath) return;
+
+      const totalSlides = slides.length;
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      let targetProgress = 0;
+      let smoothProgress = 0;
+      let totalPathLength = 1;
+      let nodeRatios = [];
+      let nodeElements = [];
+      let currentActiveIndex = 0;
+
+      const viewObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              section.classList.add('in-view');
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      viewObserver.observe(section);
+
+      function buildWaveGeometry() {
+        try {
+          const trackRect = track.getBoundingClientRect();
+          const trackWidth = track.scrollWidth;
+          const trackHeight = track.clientHeight || window.innerHeight;
+
+          waveSvg.setAttribute('width', trackWidth);
+          waveSvg.setAttribute('height', trackHeight);
+          waveSvg.setAttribute('viewBox', `0 0 ${trackWidth} ${trackHeight}`);
+
+          const points = slides.map((slide) => {
+            const anchor = slide.querySelector('.slide-node-anchor');
+            const rect = anchor.getBoundingClientRect();
+            return {
+              x: rect.left - trackRect.left + rect.width / 2,
+              y: rect.top - trackRect.top + rect.height / 2,
+              label: anchor.getAttribute('data-label') || '',
+            };
+          });
+
+          if (!points.length) return;
+
+          let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+          for (let i = 0; i < points.length - 1; i++) {
+            const p0 = points[i];
+            const p1 = points[i + 1];
+            const cpX = (p0.x + p1.x) / 2;
+            d += ` C ${cpX.toFixed(1)} ${p0.y.toFixed(1)}, ${cpX.toFixed(1)} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+          }
+
+          basePath.setAttribute('d', d);
+          progressPath.setAttribute('d', d);
+
+          totalPathLength = progressPath.getTotalLength() || 1;
+          progressPath.style.strokeDasharray = `${totalPathLength}`;
+          progressPath.style.strokeDashoffset = `${totalPathLength}`;
+
+          const samples = 240;
+          const sampledPts = [];
+          for (let s = 0; s <= samples; s++) {
+            const len = (s / samples) * totalPathLength;
+            const pt = progressPath.getPointAtLength(len);
+            sampledPts.push({ len, x: pt.x, y: pt.y });
+          }
+
+          nodeRatios = points.map((pt, idx) => {
+            if (idx === 0) return 0;
+            if (idx === points.length - 1) return 1;
+            let bestLen = 0;
+            let bestDist = Infinity;
+            for (const sp of sampledPts) {
+              const dx = sp.x - pt.x;
+              const dy = sp.y - pt.y;
+              const dist = dx * dx + dy * dy;
+              if (dist < bestDist) {
+                bestDist = dist;
+                bestLen = sp.len;
+              }
+            }
+            return bestLen / totalPathLength;
+          });
+
+          nodesLayer.innerHTML = '';
+          nodeElements = points.map((pt) => {
+            const g = document.createElementNS(SVG_NS, 'g');
+            g.setAttribute('class', 'wave-node-group');
+
+            const halo = document.createElementNS(SVG_NS, 'circle');
+            halo.setAttribute('class', 'wave-node-halo');
+            halo.setAttribute('cx', pt.x.toFixed(1));
+            halo.setAttribute('cy', pt.y.toFixed(1));
+            halo.setAttribute('r', '22');
+
+            const ring = document.createElementNS(SVG_NS, 'circle');
+            ring.setAttribute('class', 'wave-node-ring');
+            ring.setAttribute('cx', pt.x.toFixed(1));
+            ring.setAttribute('cy', pt.y.toFixed(1));
+            ring.setAttribute('r', '9');
+
+            const core = document.createElementNS(SVG_NS, 'circle');
+            core.setAttribute('class', 'wave-node-core');
+            core.setAttribute('cx', pt.x.toFixed(1));
+            core.setAttribute('cy', pt.y.toFixed(1));
+            core.setAttribute('r', '3.5');
+
+            const text = document.createElementNS(SVG_NS, 'text');
+            text.setAttribute('class', 'wave-node-label');
+            text.setAttribute('x', pt.x.toFixed(1));
+            text.setAttribute('y', (pt.y - 18).toFixed(1));
+            text.setAttribute('text-anchor', 'middle');
+            text.textContent = pt.label;
+
+            g.appendChild(halo);
+            g.appendChild(ring);
+            g.appendChild(core);
+            g.appendChild(text);
+            nodesLayer.appendChild(g);
+            return g;
+          });
+        } catch (err) {
+          console.error('Wave geometry error:', err);
+        }
+      }
+
+      function computeScrollTarget() {
+        const rect = section.getBoundingClientRect();
+        const scrollableDist = Math.max(1, section.offsetHeight - window.innerHeight);
+        const scrolled = -rect.top;
+        targetProgress = Math.max(0, Math.min(1, scrolled / scrollableDist));
+      }
+
+      function scrollToSlide(index) {
+        const clamped = Math.max(0, Math.min(totalSlides - 1, index));
+        const scrollableDist = Math.max(1, section.offsetHeight - window.innerHeight);
+        const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+        const targetScrollY = sectionTop + (clamped / (totalSlides - 1)) * scrollableDist;
+        window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
+      }
+
+      if (btnPrev) btnPrev.addEventListener('click', () => scrollToSlide(currentActiveIndex - 1));
+      if (btnNext) btnNext.addEventListener('click', () => scrollToSlide(currentActiveIndex + 1));
+      stepPills.forEach((pill, i) => {
+        pill.addEventListener('click', () => scrollToSlide(i));
+      });
+
+      window.addEventListener('scroll', computeScrollTarget, { passive: true });
+      window.addEventListener('resize', () => {
+        buildWaveGeometry();
+        computeScrollTarget();
+      });
+
+      function animate() {
+        smoothProgress += (targetProgress - smoothProgress) * 0.085;
+        if (Math.abs(targetProgress - smoothProgress) < 0.0001) {
+          smoothProgress = targetProgress;
+        }
+
+        const maxTranslateX = (totalSlides - 1) * window.innerWidth;
+        const currentX = smoothProgress * maxTranslateX;
+        track.style.transform = `translate3d(${-currentX.toFixed(2)}px, 0, 0)`;
+
+        if (totalPathLength > 1) {
+          const ratio = smoothProgress;
+          const dashOffset = totalPathLength * (1 - ratio);
+          progressPath.style.strokeDashoffset = `${dashOffset.toFixed(2)}`;
+
+          nodeElements.forEach((nodeEl, i) => {
+            const reached = ratio >= nodeRatios[i] - 0.01;
+            nodeEl.classList.toggle('is-lit', reached);
+            if (slides[i]) {
+              slides[i].classList.toggle('is-reached', reached);
+            }
+          });
+        }
+
+        const continuousIndex = smoothProgress * (totalSlides - 1);
+        slides.forEach((slide, i) => {
+          const dist = Math.abs(continuousIndex - i);
+          const focus = Math.max(0, 1 - dist * 1.15);
+          slide.style.setProperty('--focus', focus.toFixed(3));
+        });
+
+        const nearestIndex = Math.round(continuousIndex);
+        if (nearestIndex !== currentActiveIndex) {
+          currentActiveIndex = nearestIndex;
+          if (counterEl) {
+            counterEl.textContent = `0${currentActiveIndex + 1} / 0${totalSlides}`;
+          }
+          stepPills.forEach((pill, i) => {
+            pill.classList.toggle('is-active', i === currentActiveIndex);
+          });
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      buildWaveGeometry();
+      computeScrollTarget();
+      animate();
+    }
+
+    /**
+     * 7. Section 5: "The Luminous Readiness Ring" + 5 Tactile Criteria Slats
+     */
+    function initLuminousReadinessRing() {
+      const slats = Array.from(document.querySelectorAll('#section-candidate .candidate-slat'));
+      const ringCircle = document.getElementById('readiness-ring-progress');
+      const counterEl = document.getElementById('readiness-counter');
+      const ringWrap = document.getElementById('readiness-ring-wrap');
+      const ctaBtn = document.getElementById('candidate-cta');
+
+      if (!slats.length || !ringCircle) return;
+
+      const radius = 68;
+      const circumference = 2 * Math.PI * radius;
+      ringCircle.style.strokeDasharray = `${circumference}`;
+      ringCircle.style.strokeDashoffset = `${circumference}`;
+
+      const updateRing = () => {
+        const checkedCount = slats.filter((s) => s.classList.contains('is-checked')).length;
+        const ratio = checkedCount / slats.length;
+        const offset = circumference * (1 - ratio);
+
+        ringCircle.style.strokeDashoffset = `${offset.toFixed(2)}`;
+        if (counterEl) {
+          counterEl.textContent = `${checkedCount} / ${slats.length}`;
+        }
+        if (ringWrap) {
+          ringWrap.classList.toggle('pedestal-pulse', checkedCount >= 2);
+        }
+        if (ctaBtn) {
+          ctaBtn.style.setProperty('--cta-glow', ratio.toFixed(2));
+        }
+      };
+
+      slats.forEach((slat) => {
+        slat.addEventListener('click', () => {
+          const isChecked = slat.classList.toggle('is-checked');
+          slat.setAttribute('aria-pressed', isChecked ? 'true' : 'false');
+          updateRing();
+        });
+      });
+
+      updateRing();
+    }
+
+    /**
+     * 8. Section 6: FAQ "The Split Reading Stage"
+     */
+    function initSplitFaqStage() {
+      const rows = Array.from(document.querySelectorAll('#faq-index-list .faq-index-row'));
+      const panels = Array.from(document.querySelectorAll('#section-faq .faq-reading-panel'));
+      if (!rows.length) return;
+
+      const setActiveFaq = (targetIdx) => {
+        rows.forEach((row, i) => {
+          const active = i === targetIdx;
+          row.classList.toggle('is-active', active);
+          row.setAttribute('aria-expanded', active ? 'true' : 'false');
+        });
+        panels.forEach((panel, i) => {
+          panel.classList.toggle('is-active', i === targetIdx);
+        });
+      };
+
+      rows.forEach((row, idx) => {
+        row.addEventListener('mouseenter', () => {
+          if (window.innerWidth >= 1024) setActiveFaq(idx);
+        });
+        row.addEventListener('click', () => {
+          if (window.innerWidth < 1024 && row.classList.contains('is-active')) {
+            row.classList.remove('is-active');
+            row.setAttribute('aria-expanded', 'false');
+          } else {
+            setActiveFaq(idx);
+          }
+        });
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setActiveFaq(idx);
+          }
+        });
+      });
+    }
+
+    /**
+     * 9. Section 7: "The Finale Sanctuary"
+     */
+    function initFinaleSanctuary() {
+      const section = document.getElementById('section-contact');
+      const formWrap = document.getElementById('form-pedestal-wrap');
+      const form = document.getElementById('consultation-form');
+      const chargeFields = Array.from(document.querySelectorAll('.live-charge-field'));
+      const errorBox = document.getElementById('form-error-msg');
+      const inputPanel = document.getElementById('form-input-panel');
+      const confirmPanel = document.getElementById('form-confirm-panel');
+      const resetBtn = document.getElementById('reset-form-btn');
+      const copyTriggers = Array.from(document.querySelectorAll('.copy-trigger'));
+
+      if (section) {
+        const finaleObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                section.classList.add('in-view');
+              }
+            });
+          },
+          { threshold: 0.16 }
+        );
+        finaleObserver.observe(section);
+      }
+
+      copyTriggers.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const text = btn.getAttribute('data-copy');
+          if (!text) return;
+          try {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            const pill = btn.querySelector('.copy-pill');
+            if (pill) {
+              pill.classList.add('is-shown');
+              setTimeout(() => pill.classList.remove('is-shown'), 1600);
+            }
+          } catch (err) {
+            console.error('Copy failed:', err);
+          }
+        });
+      });
+
+      const updateFormCharge = () => {
+        if (!formWrap || !chargeFields.length) return;
+        const filled = chargeFields.filter((f) => f.value.trim().length > 0).length;
+        const charge = Math.min(1, 0.22 + (filled / 3) * 0.78);
+        formWrap.style.setProperty('--form-charge', charge.toFixed(2));
+      };
+
+      chargeFields.forEach((field) => {
+        field.addEventListener('input', updateFormCharge);
+        field.addEventListener('focus', () => {
+          if (!formWrap) return;
+          const current = parseFloat(formWrap.style.getPropertyValue('--form-charge')) || 0.22;
+          if (current < 0.38) formWrap.style.setProperty('--form-charge', '0.38');
+        });
+      });
+
+      if (!form || !inputPanel || !confirmPanel) return;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('full-name');
+        const phoneInput = document.getElementById('phone-number');
+        const fullName = nameInput ? nameInput.value.trim() : '';
+        const phone = phoneInput ? phoneInput.value.trim() : '';
+
+        if (!fullName || !phone) {
+          if (errorBox) {
+            errorBox.textContent = 'Please enter your Full Name and Phone Number.';
+            errorBox.classList.remove('hidden');
+          }
+          return;
+        }
+
+        if (errorBox) errorBox.classList.add('hidden');
+        if (formWrap) formWrap.style.setProperty('--form-charge', '1');
+
+        inputPanel.classList.add('is-hidden-morph');
+        confirmPanel.classList.remove('is-hidden-morph');
+        requestAnimationFrame(() => {
+          confirmPanel.classList.add('is-confirmed');
+        });
+        form.reset();
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          confirmPanel.classList.remove('is-confirmed');
+          confirmPanel.classList.add('is-hidden-morph');
+          inputPanel.classList.remove('is-hidden-morph');
+          updateFormCharge();
+        });
+      }
+
+      updateFormCharge();
+    }
+
+    /**
+     * 10. Scroll Reveal Observer across all sections
+     */
+    function initScrollReveals() {
+      const elements = document.querySelectorAll('.reveal-up');
+      if (!elements.length) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      elements.forEach((el) => observer.observe(el));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initPreloaderAndHero();
+      initAdaptiveNavbar();
+      initKineticStorytelling();
+      initExpandingPanels();
+      initSpotlightEditorialList();
+      initHorizontalWaveSection();
+      initLuminousReadinessRing();
+      initSplitFaqStage();
+      initFinaleSanctuary();
+      initScrollReveals();
+    });
+  </script>
+</body>
+</html>

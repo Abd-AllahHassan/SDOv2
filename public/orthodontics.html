@@ -1,0 +1,3037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orthodontics in Al Mushrif, Abu Dhabi | Braces &amp; Invisalign – SDOC</title>
+  <meta
+    name="description"
+    content="Expert orthodontic care at SDO Center, Al Mushrif. Braces, ceramic braces & Invisalign for kids, teens & adults. Book your free consultation today."
+  />
+  <link rel="canonical" href="https://sdov2.vercel.app/orthodontics" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./favicon-192x192.png" />
+  <link rel="shortcut icon" href="./favicon.ico" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            skyMatte: '#DFF1FA',
+            skySurface: '#ECF7FD',
+            navyDeep: '#0B2C3D',
+            navyCard: '#0E3448',
+            emeraldDark: '#059669',
+            emeraldGlow: '#10B981',
+            emeraldSoft: '#34D399',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-light: #DFF1FA;
+      --surface-light: #ECF7FD;
+      --bg-dark: #0B2C3D;
+      --surface-dark: #0E3448;
+      --accent-on-light: #059669;
+      --accent-on-dark: #10B981;
+      --accent-bright: #34D399;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-light);
+      color: var(--bg-dark);
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body.is-loading {
+      overflow: hidden;
+    }
+
+    /* Subtle matte paper grain texture matching SDOC visual identity */
+    .matte-grain::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ==========================================================================
+       0. PRELOADER — "THE ALIGNMENT SHIFT"
+          5 Misaligned Teeth Arches Straightening When the Emerald Archwire Sweeps
+       ========================================================================== */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #0B2C3D;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.75s var(--ease-out-expo), visibility 0.75s ease;
+    }
+
+    #preloader.is-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .preloader-archwire {
+      stroke-dasharray: 240;
+      stroke-dashoffset: 240;
+      animation: sweepArchwire 1.15s var(--ease-out-expo) 0.12s forwards;
+    }
+
+    @keyframes sweepArchwire {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .preloader-tooth {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition:
+        transform 0.72s var(--ease-out-expo),
+        stroke 0.55s ease,
+        fill 0.55s ease;
+    }
+
+    /* Initial irregular angles before the archwire snaps them straight */
+    .tooth-1 { transform: translateY(-7px) rotate(-14deg); }
+    .tooth-2 { transform: translateY(6px) rotate(11deg); }
+    .tooth-3 { transform: translateY(-5px) rotate(-8deg); }
+    .tooth-4 { transform: translateY(7px) rotate(13deg); }
+    .tooth-5 { transform: translateY(-6px) rotate(-11deg); }
+
+    .preloader-bracket-dot {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0.3);
+      transition: opacity 0.45s ease, transform 0.55s var(--ease-out-expo);
+    }
+
+    #preloader.is-aligned .preloader-tooth {
+      transform: translateY(0) rotate(0deg);
+      stroke: #DFF1FA;
+    }
+
+    #preloader.is-aligned .tooth-1 { transition-delay: 0.04s; }
+    #preloader.is-aligned .tooth-2 { transition-delay: 0.10s; }
+    #preloader.is-aligned .tooth-3 { transition-delay: 0.16s; }
+    #preloader.is-aligned .tooth-4 { transition-delay: 0.22s; }
+    #preloader.is-aligned .tooth-5 { transition-delay: 0.28s; }
+
+    #preloader.is-aligned .preloader-bracket-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .preloader-bar-fill {
+      width: 0%;
+      animation: fillBar 1.35s var(--ease-out-expo) forwards;
+    }
+
+    @keyframes fillBar {
+      to { width: 100%; }
+    }
+
+    /* ==========================================================================
+       ADAPTIVE NAVBAR
+       ========================================================================== */
+    #site-nav {
+      transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease;
+    }
+
+    #site-nav.nav-light {
+      background-color: rgba(223, 241, 250, 0.88);
+      color: #0B2C3D;
+      border-bottom: 1px solid rgba(11, 44, 61, 0.08);
+    }
+
+    #site-nav.nav-dark {
+      background-color: rgba(11, 44, 61, 0.90);
+      color: #DFF1FA;
+      border-bottom: 1px solid rgba(223, 241, 250, 0.10);
+    }
+
+    /* ==========================================================================
+       1. HERO SECTION — "THE INTERACTIVE BEFORE / AFTER ALIGNMENT CURTAIN"
+       ========================================================================== */
+    .align-line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.1em;
+      margin-bottom: -0.08em;
+    }
+
+    .align-line-inner {
+      display: inline-block;
+      opacity: 0;
+      transform-origin: left center;
+      transition:
+        transform 1.15s var(--ease-out-expo),
+        opacity 0.85s ease;
+      will-change: transform, opacity;
+    }
+
+    .align-tilt-1 { transform: translateY(95%) rotate(-1.6deg); transition-delay: 0.10s; }
+    .align-tilt-2 { transform: translateY(95%) rotate(1.5deg);  transition-delay: 0.22s; }
+    .align-tilt-3 { transform: translateY(95%) rotate(-1.4deg); transition-delay: 0.34s; }
+
+    body.hero-ready .align-line-inner {
+      opacity: 1;
+      transform: translateY(0%) rotate(0deg);
+    }
+
+    .hero-fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.95s var(--ease-out-expo), transform 0.95s var(--ease-out-expo);
+    }
+
+    body.hero-ready .hero-fade-up {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-delay-sub  { transition-delay: 0.44s; }
+    .hero-delay-ctas { transition-delay: 0.56s; }
+    .hero-delay-curtain { transition-delay: 0.26s; }
+    .hero-delay-trust { transition-delay: 0.68s; }
+
+    /* Interactive Before / After Draggable Alignment Curtain */
+    .curtain-stage {
+      --split: 52%;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.6;
+      max-height: 540px;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+      cursor: ew-resize;
+      background-color: #0B2C3D;
+      border: 1px solid rgba(11, 44, 61, 0.14);
+      box-shadow:
+        0 30px 64px -24px rgba(11, 44, 61, 0.28),
+        0 14px 28px -12px rgba(5, 150, 105, 0.18);
+    }
+
+    .curtain-layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    .curtain-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .curtain-before-clip {
+      clip-path: inset(0 calc(100% - var(--split)) 0 0);
+    }
+
+    .curtain-divider-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--split);
+      width: 2px;
+      transform: translateX(-50%);
+      background-color: #10B981;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.92), 0 0 4px #34D399;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .curtain-handle {
+      position: absolute;
+      top: 50%;
+      left: var(--split);
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      background-color: #0B2C3D;
+      border: 2px solid #34D399;
+      color: #DFF1FA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 0 0 6px rgba(16, 185, 129, 0.18),
+        0 12px 28px rgba(11, 44, 61, 0.45);
+      z-index: 12;
+      transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease;
+    }
+
+    .curtain-stage.is-dragging .curtain-handle {
+      transform: translate(-50%, -50%) scale(1.08);
+      box-shadow:
+        0 0 0 10px rgba(16, 185, 129, 0.28),
+        0 14px 32px rgba(11, 44, 61, 0.52);
+    }
+
+    .curtain-pill {
+      position: absolute;
+      bottom: 18px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background-color: rgba(11, 44, 61, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(223, 241, 250, 0.16);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #DFF1FA;
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    /* Architectural Trust Bar with crisp 1px vertical dividers */
+    .trust-bar-architectural {
+      border-top: 1px solid rgba(11, 44, 61, 0.13);
+      border-bottom: 1px solid rgba(11, 44, 61, 0.13);
+    }
+
+    @media (min-width: 1024px) {
+      .trust-bar-cell + .trust-bar-cell {
+        border-left: 1px solid rgba(11, 44, 61, 0.13);
+      }
+    }
+
+    /* ==========================================================================
+       2. SECTION 1: WHAT IS ORTHODONTICS? — "THE CENTRAL ALIGNMENT AXIS"
+       ========================================================================== */
+    .axis-container {
+      position: relative;
+    }
+
+    .axis-rail-track {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      transform: translateX(-50%);
+      background-color: rgba(11, 44, 61, 0.14);
+    }
+
+    .axis-rail-fill {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 2px;
+      height: 0%;
+      transform: translateX(-50%);
+      background-color: #059669;
+      box-shadow: 0 0 12px rgba(5, 150, 105, 0.55);
+      will-change: height;
+    }
+
+    .axis-node {
+      position: relative;
+      z-index: 5;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background-color: #ECF7FD;
+      border: 2px solid rgba(11, 44, 61, 0.25);
+      transition:
+        border-color 0.6s ease,
+        background-color 0.6s ease,
+        box-shadow 0.6s ease,
+        transform 0.6s var(--ease-out-expo);
+    }
+
+    .axis-row.is-aligned .axis-node {
+      background-color: #059669;
+      border-color: #34D399;
+      box-shadow: 0 0 0 6px rgba(5, 150, 105, 0.16), 0 0 14px rgba(5, 150, 105, 0.55);
+      transform: scale(1.12);
+    }
+
+    .axis-card {
+      opacity: 0.35;
+      transition:
+        transform 0.95s var(--ease-out-expo),
+        opacity 0.85s var(--ease-out-expo),
+        border-color 0.6s ease;
+      will-change: transform, opacity;
+    }
+
+    .axis-row[data-offset="left"] .axis-card {
+      transform: translateX(-34px) rotate(-1.35deg);
+    }
+
+    .axis-row[data-offset="right"] .axis-card {
+      transform: translateX(34px) rotate(1.35deg);
+    }
+
+    .axis-row.is-aligned .axis-card {
+      opacity: 1;
+      transform: translateX(0px) rotate(0deg);
+      border-color: rgba(5, 150, 105, 0.34);
+    }
+
+    @media (max-width: 1023px) {
+      .axis-rail-track,
+      .axis-rail-fill {
+        left: 16px;
+        transform: none;
+      }
+
+      .axis-row[data-offset="left"] .axis-card,
+      .axis-row[data-offset="right"] .axis-card {
+        transform: translateX(18px) rotate(1deg);
+      }
+
+      .axis-row.is-aligned .axis-card {
+        transform: translateX(0px) rotate(0deg);
+      }
+    }
+
+    /* ==========================================================================
+       3. SECTION 2: TREATMENT OPTIONS — "THE PRECISION OPTICAL CONSOLE"
+       ========================================================================== */
+    .console-tab-bar {
+      position: relative;
+      background-color: rgba(14, 52, 72, 0.72);
+      border: 1px solid rgba(223, 241, 250, 0.12);
+    }
+
+    .console-sliding-pill {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 0;
+      border-radius: 0.75rem;
+      background-color: #10B981;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);
+      transition:
+        transform 0.55s var(--ease-out-expo),
+        width 0.55s var(--ease-out-expo);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .console-tab-btn {
+      position: relative;
+      z-index: 2;
+      color: rgba(223, 241, 250, 0.74);
+      transition: color 0.35s ease;
+    }
+
+    .console-tab-btn:hover {
+      color: #DFF1FA;
+    }
+
+    .console-tab-btn.is-active {
+      color: #0B2C3D;
+    }
+
+    /* Optical Frame Material Morph per Orthodontic Option */
+    .optical-frame {
+      position: relative;
+      border-radius: 1.5rem;
+      padding: 10px;
+      transition:
+        background-color 0.7s var(--ease-out-expo),
+        border-color 0.7s var(--ease-out-expo),
+        box-shadow 0.7s var(--ease-out-expo),
+        backdrop-filter 0.7s ease;
+    }
+
+    /* Mode 0: Metal Braces — Brushed surgical steel rim */
+    .optical-frame[data-mode="metal"] {
+      background-color: #0E3448;
+      border: 1px solid rgba(223, 241, 250, 0.28);
+      box-shadow:
+        0 26px 56px -18px rgba(4, 18, 27, 0.65),
+        inset 0 1px 0 rgba(223, 241, 250, 0.35);
+    }
+
+    /* Mode 1: Ceramic Braces — Soft tooth-toned matte porcelain border */
+    .optical-frame[data-mode="ceramic"] {
+      background-color: rgba(236, 247, 253, 0.14);
+      border: 1px solid rgba(236, 247, 253, 0.42);
+      box-shadow:
+        0 26px 56px -18px rgba(4, 18, 27, 0.55),
+        0 0 28px -8px rgba(236, 247, 253, 0.24);
+    }
+
+    /* Mode 2: Invisalign — Clear Glass Frost optical texture */
+    .optical-frame[data-mode="invisalign"] {
+      background-color: rgba(223, 241, 250, 0.08);
+      backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(52, 211, 153, 0.58);
+      box-shadow:
+        0 28px 60px -16px rgba(4, 18, 27, 0.52),
+        0 0 36px -6px rgba(16, 185, 129, 0.32),
+        inset 0 0 28px rgba(223, 241, 250, 0.18);
+    }
+
+    /* Mode 3: Early & Interceptive — Gentle sky-emerald sanctuary frame */
+    .optical-frame[data-mode="early"] {
+      background-color: rgba(14, 52, 72, 0.85);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      box-shadow:
+        0 26px 56px -18px rgba(4, 18, 27, 0.55),
+        0 14px 32px -12px rgba(16, 185, 129, 0.24);
+    }
+
+    .console-text-pane {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.55s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+    }
+
+    .console-text-pane.is-active {
+      position: relative;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .console-img-pane {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.05);
+      transition: opacity 0.75s var(--ease-out-expo), transform 0.95s var(--ease-out-expo);
+      pointer-events: none;
+    }
+
+    .console-img-pane.is-active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    .invisalign-glass-sheen {
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      background: linear-gradient(
+        125deg,
+        rgba(223, 241, 250, 0.24) 0%,
+        transparent 38%,
+        rgba(52, 211, 153, 0.14) 72%,
+        rgba(223, 241, 250, 0.18) 100%
+      );
+    }
+
+    .optical-frame[data-mode="invisalign"] .invisalign-glass-sheen {
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       4. SECTION 3: WHY CHOOSE SDOC — "STICKY MANIFESTO + 7 MAGNETIC BRACKETS"
+       ========================================================================== */
+    .bracket-row {
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(11, 44, 61, 0.13);
+      transition: border-color 0.45s ease;
+    }
+
+    /* Magnetic cursor spotlight following mouse smoothly across the row */
+    .bracket-row::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        260px circle at var(--mx) var(--my),
+        rgba(5, 150, 105, 0.14) 0%,
+        rgba(16, 185, 129, 0.04) 45%,
+        transparent 75%
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .bracket-row:hover::before {
+      opacity: 1;
+    }
+
+    .bracket-row:hover {
+      border-bottom-color: rgba(5, 150, 105, 0.45);
+    }
+
+    /* Orthodontic Architectural Bracket [ 01 ] that closes inward & lights emerald */
+    .ortho-bracket-badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      color: rgba(11, 44, 61, 0.48);
+      transition: color 0.35s ease;
+    }
+
+    .ortho-bracket-l,
+    .ortho-bracket-r {
+      display: inline-block;
+      transition: transform 0.45s var(--ease-out-expo), color 0.35s ease;
+    }
+
+    .ortho-bracket-l { transform: translateX(-3px); }
+    .ortho-bracket-r { transform: translateX(3px); }
+
+    .bracket-row:hover .ortho-bracket-badge {
+      color: #059669;
+    }
+
+    .bracket-row:hover .ortho-bracket-l,
+    .bracket-row:hover .ortho-bracket-r {
+      transform: translateX(0px);
+      color: #059669;
+    }
+
+    /* ==========================================================================
+       5. SECTION 4: TREATMENT PROCESS — "THE STACKED CLINICAL FOLIO"
+       ========================================================================== */
+    .folio-stack-wrapper {
+      position: relative;
+    }
+
+    .folio-card {
+      position: sticky;
+      top: calc(92px + var(--card-idx) * 20px);
+      background-color: #0E3448;
+      border: 1px solid rgba(223, 241, 250, 0.14);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      transform-origin: center top;
+      box-shadow: 0 28px 64px -18px rgba(4, 18, 27, 0.65);
+      will-change: transform, opacity;
+      transition: border-color 0.5s ease;
+    }
+
+    .folio-card.is-current-folio {
+      border-color: rgba(52, 211, 153, 0.42);
+    }
+
+    /* Side Vertical Archwire Indicator (01 -> 05) */
+    .folio-wire-track {
+      position: relative;
+      width: 2px;
+      height: 260px;
+      background-color: rgba(223, 241, 250, 0.14);
+      border-radius: 9999px;
+    }
+
+    .folio-wire-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      background-color: #10B981;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.85);
+      border-radius: 9999px;
+      transition: height 0.45s var(--ease-out-expo);
+    }
+
+    .folio-wire-dot {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .folio-wire-dot-circle {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background-color: #0B2C3D;
+      border: 1.5px solid rgba(223, 241, 250, 0.3);
+      transition: all 0.45s var(--ease-out-expo);
+    }
+
+    .folio-wire-dot.is-lit .folio-wire-dot-circle {
+      background-color: #34D399;
+      border-color: #34D399;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.9);
+      transform: scale(1.2);
+    }
+
+    .folio-wire-dot.is-lit .folio-wire-dot-label {
+      color: #34D399;
+    }
+
+    /* ==========================================================================
+       6. SECTION 5: WHO CAN BENEFIT — "THE STRAIGHTENING TILES"
+       ========================================================================== */
+    .straighten-tile {
+      position: relative;
+      background-color: #DFF1FA;
+      border: 1px solid rgba(11, 44, 61, 0.13);
+      color: #0B2C3D;
+      transform: rotate(var(--tilt-deg));
+      transition:
+        transform 0.65s var(--ease-out-expo),
+        background-color 0.5s var(--ease-out-expo),
+        border-color 0.5s ease,
+        color 0.45s ease,
+        box-shadow 0.6s var(--ease-out-expo);
+      will-change: transform;
+    }
+
+    .straighten-tile:hover {
+      border-color: rgba(5, 150, 105, 0.48);
+      transform: rotate(0deg) translateY(-3px);
+    }
+
+    .straighten-tile.is-straightened {
+      background-color: #0B2C3D;
+      border-color: #10B981;
+      color: #DFF1FA;
+      transform: rotate(0deg) translateY(-2px);
+      box-shadow:
+        0 20px 40px -16px rgba(11, 44, 61, 0.42),
+        0 12px 26px -10px rgba(16, 185, 129, 0.38);
+    }
+
+    .tile-indicator-bar {
+      height: 2px;
+      width: 24px;
+      border-radius: 9999px;
+      background-color: rgba(11, 44, 61, 0.22);
+      transition: width 0.55s var(--ease-out-expo), background-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    .straighten-tile.is-straightened .tile-indicator-bar {
+      width: 48px;
+      background-color: #34D399;
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
+    }
+
+    .alignment-bar-fill {
+      width: 0%;
+      transition: width 0.65s var(--ease-out-expo);
+    }
+
+    #benefit-cta {
+      --cta-glow: 0;
+      box-shadow:
+        0 10px 24px -8px rgba(5, 150, 105, calc(0.22 + var(--cta-glow) * 0.45)),
+        0 0 calc(var(--cta-glow) * 26px) rgba(16, 185, 129, calc(var(--cta-glow) * 0.48));
+      transition: background-color 0.35s ease, box-shadow 0.65s var(--ease-out-expo);
+    }
+
+    /* ==========================================================================
+       7. SECTION 6: FAQ — "THE PRECISION BRACKET ACCORDION"
+       ========================================================================== */
+    .faq-item {
+      border-bottom: 1px solid rgba(11, 44, 61, 0.14);
+      transition: border-color 0.45s ease;
+    }
+
+    .faq-item.is-open {
+      border-bottom-color: rgba(5, 150, 105, 0.42);
+    }
+
+    .faq-answer-grid {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.55s var(--ease-out-expo);
+    }
+
+    .faq-item.is-open .faq-answer-grid {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-answer-inner {
+      overflow: hidden;
+    }
+
+    .faq-bracket-toggle {
+      font-family: 'JetBrains Mono', monospace;
+      color: rgba(11, 44, 61, 0.55);
+      transition: color 0.35s ease;
+    }
+
+    .faq-item.is-open .faq-bracket-toggle {
+      color: #059669;
+    }
+
+    .faq-plus-v {
+      transform-origin: center;
+      transition: transform 0.45s var(--ease-out-expo), opacity 0.35s ease;
+    }
+
+    .faq-item.is-open .faq-plus-v {
+      transform: rotate(90deg) scaleY(0);
+      opacity: 0;
+    }
+
+    /* ==========================================================================
+       8. SECTION 7: FINAL CTA — "THE UNIFIED CONSULTATION CONSOLE + AGE SWITCHER"
+       ========================================================================== */
+    .finale-align-lines {
+      background-image: linear-gradient(
+        90deg,
+        transparent calc(50% - 160px),
+        rgba(223, 241, 250, 0.06) calc(50% - 160px),
+        rgba(223, 241, 250, 0.06) calc(50% - 159px),
+        transparent calc(50% - 159px),
+        transparent calc(50% + 159px),
+        rgba(223, 241, 250, 0.06) calc(50% + 159px),
+        rgba(223, 241, 250, 0.06) calc(50% + 160px),
+        transparent calc(50% + 160px)
+      );
+    }
+
+    .age-switcher-shell {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 4px;
+      border-radius: 0.85rem;
+      background-color: #0B2C3D;
+      border: 1px solid rgba(223, 241, 250, 0.15);
+    }
+
+    .age-slider-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 3);
+      border-radius: 0.62rem;
+      background-color: #10B981;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.34);
+      transition: transform 0.45s var(--ease-out-expo);
+      pointer-events: none;
+    }
+
+    .age-option-btn {
+      position: relative;
+      z-index: 2;
+      padding: 10px 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(223, 241, 250, 0.72);
+      transition: color 0.35s ease;
+    }
+
+    .age-option-btn.is-selected {
+      color: #0B2C3D;
+      font-weight: 600;
+    }
+
+    .copy-pill {
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.3s ease, transform 0.3s var(--ease-out-expo);
+      pointer-events: none;
+    }
+
+    .copy-pill.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .form-view-panel {
+      transition: opacity 0.55s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+    }
+
+    .form-view-panel.is-hidden-morph {
+      opacity: 0;
+      transform: translateY(-12px) scale(0.98);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      visibility: hidden;
+    }
+
+    .confirm-check-circle {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      transition: stroke-dashoffset 0.9s var(--ease-out-expo) 0.12s;
+    }
+
+    .confirm-check-mark {
+      stroke-dasharray: 64;
+      stroke-dashoffset: 64;
+      transition: stroke-dashoffset 0.65s var(--ease-out-expo) 0.55s;
+    }
+
+    .is-confirmed .confirm-check-circle,
+    .is-confirmed .confirm-check-mark {
+      stroke-dashoffset: 0;
+    }
+
+    /* Shared Scroll Reveal */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body class="is-loading">
+  <!-- =========================================================================
+       0. PRELOADER — "THE ALIGNMENT SHIFT"
+       5 Irregular Tooth Shapes Snapping Straight Under an Emerald Archwire
+       ========================================================================= -->
+  <div id="preloader" aria-label="Loading SDOC Orthodontics">
+    <div class="flex flex-col items-center gap-5">
+      <svg
+        width="210"
+        height="76"
+        viewBox="0 0 210 76"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <!-- 5 Architectural Tooth Outlines -->
+        <rect class="preloader-tooth tooth-1" x="18"  y="20" width="24" height="36" rx="8" stroke="rgba(223,241,250,0.45)" stroke-width="1.8" />
+        <rect class="preloader-tooth tooth-2" x="55"  y="20" width="24" height="36" rx="8" stroke="rgba(223,241,250,0.45)" stroke-width="1.8" />
+        <rect class="preloader-tooth tooth-3" x="93"  y="20" width="24" height="36" rx="8" stroke="rgba(223,241,250,0.45)" stroke-width="1.8" />
+        <rect class="preloader-tooth tooth-4" x="131" y="20" width="24" height="36" rx="8" stroke="rgba(223,241,250,0.45)" stroke-width="1.8" />
+        <rect class="preloader-tooth tooth-5" x="168" y="20" width="24" height="36" rx="8" stroke="rgba(223,241,250,0.45)" stroke-width="1.8" />
+
+        <!-- Sweeping Emerald Orthodontic Archwire -->
+        <path
+          class="preloader-archwire"
+          d="M8 38H202"
+          stroke="#10B981"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+
+        <!-- Center Alignment Bracket Dots -->
+        <rect class="preloader-bracket-dot" x="27"  y="35" width="6" height="6" rx="1.5" fill="#34D399" />
+        <rect class="preloader-bracket-dot" x="64"  y="35" width="6" height="6" rx="1.5" fill="#34D399" />
+        <rect class="preloader-bracket-dot" x="102" y="35" width="6" height="6" rx="1.5" fill="#34D399" />
+        <rect class="preloader-bracket-dot" x="140" y="35" width="6" height="6" rx="1.5" fill="#34D399" />
+        <rect class="preloader-bracket-dot" x="177" y="35" width="6" height="6" rx="1.5" fill="#34D399" />
+      </svg>
+
+      <div class="text-center">
+        <p class="font-mono text-[11px] tracking-[0.26em] uppercase text-[#DFF1FA]/80">
+          SDOC · ORTHODONTICS
+        </p>
+        <div class="mt-3 w-36 h-[2px] rounded-full bg-[#DFF1FA]/15 overflow-hidden mx-auto">
+          <div class="preloader-bar-fill h-full bg-[#10B981] rounded-full"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       FIXED ADAPTIVE NAVBAR
+       ========================================================================= -->
+  <header id="site-nav" class="nav-light fixed top-0 left-0 right-0 z-50 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-3" title="Back to SDO Center Main Site">
+        <div class="w-9 h-9 rounded-lg border border-current/25 flex items-center justify-center font-display font-semibold text-xs tracking-wider">
+          SD
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-semibold text-sm tracking-wide">SDOC</div>
+          <div class="font-mono text-[9px] tracking-[0.16em] uppercase opacity-65">
+            AL MUSHRIF · ABU DHABI
+          </div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 font-mono text-[11px] tracking-[0.12em] uppercase">
+        <a href="/" class="opacity-75 hover:opacity-100 transition-opacity">Home</a>
+        <a href="#section-what" class="opacity-75 hover:opacity-100 transition-opacity">Orthodontics</a>
+        <a href="#section-options" class="opacity-75 hover:opacity-100 transition-opacity">Options</a>
+        <a href="#section-sdoc" class="opacity-75 hover:opacity-100 transition-opacity">Why SDOC</a>
+        <a href="#section-process" class="opacity-75 hover:opacity-100 transition-opacity">Process</a>
+        <a href="#section-benefit" class="opacity-75 hover:opacity-100 transition-opacity">Candidates</a>
+        <a href="#section-faq" class="opacity-75 hover:opacity-100 transition-opacity">FAQ</a>
+        <a href="/dental-implants" class="opacity-75 hover:opacity-100 transition-opacity">Implants</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a
+          id="nav-cta"
+          href="#section-contact"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg font-display font-medium text-xs sm:text-sm bg-[#059669] text-[#ECF7FD] hover:opacity-90 transition-all"
+        >
+          <span class="w-2 h-2 rounded-full bg-[#34D399]"></span>
+          Free Consultation
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle Menu"
+          class="lg:hidden w-9 h-9 rounded-lg border border-current/20 flex items-center justify-center"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-current/10 px-6 py-4">
+      <div class="flex flex-col gap-3 font-mono text-xs tracking-[0.12em] uppercase">
+        <a href="/" class="mobile-nav-link py-1.5 opacity-85">Main Site (Home)</a>
+        <a href="#section-what" class="mobile-nav-link py-1.5 opacity-85">What Is Orthodontics?</a>
+        <a href="#section-options" class="mobile-nav-link py-1.5 opacity-85">Our Treatment Options</a>
+        <a href="#section-sdoc" class="mobile-nav-link py-1.5 opacity-85">Why Choose SDO Center?</a>
+        <a href="#section-process" class="mobile-nav-link py-1.5 opacity-85">Treatment Process</a>
+        <a href="#section-benefit" class="mobile-nav-link py-1.5 opacity-85">Who Can Benefit?</a>
+        <a href="#section-faq" class="mobile-nav-link py-1.5 opacity-85">FAQ</a>
+        <a href="/dental-implants" class="mobile-nav-link py-1.5 opacity-85">Dental Implants Page</a>
+        <a href="#section-contact" class="mobile-nav-link py-1.5 text-[#10B981] font-semibold">Book Free Consultation</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =======================================================================
+         1. HERO SECTION — "THE INTERACTIVE BEFORE / AFTER ALIGNMENT CURTAIN"
+         ======================================================================= -->
+    <section
+      id="section-hero"
+      data-theme="light"
+      class="matte-grain relative min-h-screen bg-[#DFF1FA] text-[#0B2C3D] pt-24 pb-10 flex flex-col justify-between overflow-hidden"
+    >
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 my-auto py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Side: Straightening Headline + Exact Subheadline + 3 CTAs -->
+          <div class="lg:col-span-6">
+            <h1 class="font-display font-semibold text-4xl sm:text-5xl lg:text-[3.45rem] leading-[1.1] tracking-tight text-[#0B2C3D]">
+              <span class="align-line-mask">
+                <span class="align-line-inner align-tilt-1">
+                  <span class="text-[#059669]">Straighten Your Smile</span>
+                </span>
+              </span>
+              <span class="align-line-mask">
+                <span class="align-line-inner align-tilt-2">with Expert Orthodontic</span>
+              </span>
+              <span class="align-line-mask">
+                <span class="align-line-inner align-tilt-3">Care in Abu Dhabi</span>
+              </span>
+            </h1>
+
+            <p class="hero-fade-up hero-delay-sub mt-6 text-base sm:text-lg leading-relaxed text-[#0B2C3D]/82 max-w-xl">
+              From traditional braces to Invisalign clear aligners,
+              <strong class="font-semibold text-[#0B2C3D]">
+                Specialized Dental &amp; Orthodontics Center in Al Mushrif
+              </strong>
+              helps patients of all ages achieve healthier, more confident smiles.
+            </p>
+
+            <div class="hero-fade-up hero-delay-ctas mt-8 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#section-contact"
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#059669] text-[#ECF7FD] font-display font-medium text-sm sm:text-base shadow-[0_14px_30px_rgba(5,150,105,0.28)] hover:bg-[#0B2C3D] transition-colors"
+              >
+                <span class="w-2.5 h-2.5 rounded-full bg-[#34D399] shadow-[0_0_8px_rgba(52,211,153,0.9)]"></span>
+                Book Your Free Orthodontic Consultation
+              </a>
+
+              <a
+                href="tel:+971024439688"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#ECF7FD] border border-[#0B2C3D]/15 text-[#0B2C3D] font-display font-medium text-sm hover:border-[#059669] transition-colors"
+              >
+                <svg class="w-4 h-4 text-[#059669]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                Call Now: +971 02 443 9688
+              </a>
+
+              <a
+                href="https://wa.me/971501556260"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-transparent border border-[#0B2C3D]/22 text-[#0B2C3D] font-display font-medium text-sm hover:bg-[#ECF7FD] hover:border-[#059669] transition-colors"
+              >
+                <svg class="w-4 h-4 text-[#059669]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+                WhatsApp Us
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Side: Interactive Draggable Before / After Alignment Curtain -->
+          <div class="lg:col-span-6 hero-fade-up hero-delay-curtain">
+            <div
+              id="alignment-curtain"
+              class="curtain-stage"
+              role="slider"
+              tabindex="0"
+              aria-label="Before and after orthodontic smile comparison slider"
+              aria-valuemin="5"
+              aria-valuemax="95"
+              aria-valuenow="52"
+            >
+              <!-- Base Layer: After (Aligned Smile) -->
+              <div class="curtain-layer">
+                <img
+                  src="assets/sdo/split-ortho-2-after.webp"
+                  alt="Aligned confident smile after orthodontic treatment"
+                  onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0B2C3D]/45 via-transparent to-transparent"></div>
+                <span class="curtain-pill right-5">After</span>
+              </div>
+
+              <!-- Clipped Layer: Before (During / Before Orthodontic Care) -->
+              <div class="curtain-layer curtain-before-clip">
+                <img
+                  src="assets/sdo/split-ortho-2-before.webp"
+                  alt="Orthodontic assessment and alignment preparation"
+                  onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                />
+                <div class="absolute inset-0 bg-[#0B2C3D]/15"></div>
+                <span class="curtain-pill left-5">Before</span>
+              </div>
+
+              <!-- Luminous Emerald Divider Line & Drag Handle -->
+              <div class="curtain-divider-line" aria-hidden="true"></div>
+              <div class="curtain-handle" aria-hidden="true">
+                <svg class="w-5 h-5 text-[#34D399]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3M16 9l3 3-3 3" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Bar: Calm Architectural Strip with Crisp 1px Vertical Dividers -->
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pt-6 hero-fade-up hero-delay-trust">
+        <div class="trust-bar-architectural grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
+          <div class="trust-bar-cell py-4 lg:px-4 first:lg:pl-0 flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#0B2C3D]">
+            <svg class="w-4 h-4 text-[#059669] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Specialist Orthodontic Team</span>
+          </div>
+          <div class="trust-bar-cell py-4 lg:px-4 flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#0B2C3D]">
+            <svg class="w-4 h-4 text-[#059669] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Braces for Kids, Teens &amp; Adults</span>
+          </div>
+          <div class="trust-bar-cell py-4 lg:px-4 flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#0B2C3D]">
+            <svg class="w-4 h-4 text-[#059669] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Invisalign Certified</span>
+          </div>
+          <div class="trust-bar-cell py-4 lg:px-4 flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#0B2C3D]">
+            <svg class="w-4 h-4 text-[#059669] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Located in Al Mushrif</span>
+          </div>
+          <div class="trust-bar-cell py-4 lg:px-4 last:lg:pr-0 flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#0B2C3D]">
+            <svg class="w-4 h-4 text-[#059669] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Bilingual Care (EN/AR)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         2. SECTION 1: WHAT IS ORTHODONTICS? — "THE CENTRAL ALIGNMENT AXIS"
+         ======================================================================= -->
+    <section
+      id="section-what"
+      data-theme="light"
+      class="matte-grain relative bg-[#ECF7FD] text-[#0B2C3D] py-28 sm:py-36 border-t border-[#0B2C3D]/10"
+    >
+      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="text-left lg:text-center max-w-2xl lg:mx-auto reveal-up">
+          <h2 class="font-display font-semibold text-3xl sm:text-4xl lg:text-[2.75rem] leading-tight tracking-tight text-[#0B2C3D]">
+            What Is <span class="text-[#059669]">Orthodontics?</span>
+          </h2>
+        </div>
+
+        <!-- Central Alignment Axis with 3 Exact Paragraphs Snapping Flush on Scroll -->
+        <div id="alignment-axis" class="axis-container mt-16 sm:mt-24 py-4">
+          <div class="axis-rail-track" aria-hidden="true"></div>
+          <div id="axis-rail-fill" class="axis-rail-fill" aria-hidden="true"></div>
+
+          <div class="space-y-16 sm:space-y-24">
+            <!-- Paragraph 01 (Snaps from Left) -->
+            <div class="axis-row grid grid-cols-[32px_1fr] lg:grid-cols-[1fr_56px_1fr] items-center gap-4 lg:gap-0" data-offset="left">
+              <div class="order-2 lg:order-1 lg:pr-10">
+                <div class="axis-card rounded-2xl bg-[#DFF1FA] border border-[#0B2C3D]/12 p-7 sm:p-8">
+                  <span class="font-mono text-xs tracking-[0.16em] text-[#059669]">01</span>
+                  <p class="mt-3 font-display font-medium text-lg sm:text-xl leading-relaxed text-[#0B2C3D]">
+                    Orthodontics is a specialized field of dentistry focused on diagnosing, preventing,
+                    and treating dental and facial irregularities — including crooked teeth,
+                    overcrowding, gaps, and bite problems.
+                  </p>
+                </div>
+              </div>
+              <div class="order-1 lg:order-2 flex justify-center">
+                <div class="axis-node"></div>
+              </div>
+              <div class="hidden lg:block lg:order-3"></div>
+            </div>
+
+            <!-- Paragraph 02 (Snaps from Right) -->
+            <div class="axis-row grid grid-cols-[32px_1fr] lg:grid-cols-[1fr_56px_1fr] items-center gap-4 lg:gap-0" data-offset="right">
+              <div class="hidden lg:block lg:order-1"></div>
+              <div class="order-1 lg:order-2 flex justify-center">
+                <div class="axis-node"></div>
+              </div>
+              <div class="order-2 lg:order-3 lg:pl-10">
+                <div class="axis-card rounded-2xl bg-[#DFF1FA] border border-[#0B2C3D]/12 p-7 sm:p-8">
+                  <span class="font-mono text-xs tracking-[0.16em] text-[#059669]">02</span>
+                  <p class="mt-3 font-display font-medium text-lg sm:text-xl leading-relaxed text-[#0B2C3D]">
+                    Using braces, clear aligners, and other corrective appliances, orthodontic treatment
+                    doesn't just create a more attractive smile — it improves oral function, makes teeth
+                    easier to clean, and reduces the risk of tooth decay and gum disease.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Paragraph 03 (Snaps from Left) -->
+            <div class="axis-row grid grid-cols-[32px_1fr] lg:grid-cols-[1fr_56px_1fr] items-center gap-4 lg:gap-0" data-offset="left">
+              <div class="order-2 lg:order-1 lg:pr-10">
+                <div class="axis-card rounded-2xl bg-[#DFF1FA] border border-[#0B2C3D]/12 p-7 sm:p-8">
+                  <span class="font-mono text-xs tracking-[0.16em] text-[#059669]">03</span>
+                  <p class="mt-3 font-display font-medium text-lg sm:text-xl leading-relaxed text-[#0B2C3D]">
+                    At SDO Center, modern orthodontic solutions are more comfortable, discreet, and
+                    efficient than ever — making them accessible to patients of all ages, from young
+                    children to adults.
+                  </p>
+                </div>
+              </div>
+              <div class="order-1 lg:order-2 flex justify-center">
+                <div class="axis-node"></div>
+              </div>
+              <div class="hidden lg:block lg:order-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         3. SECTION 2: OUR ORTHODONTIC TREATMENT OPTIONS
+            "THE PRECISION OPTICAL CONSOLE" (SLIDING PILL + MATERIAL MORPH)
+         ======================================================================= -->
+    <section
+      id="section-options"
+      data-theme="dark"
+      class="matte-grain relative bg-[#0B2C3D] text-[#DFF1FA] py-28 sm:py-36 border-t border-[#DFF1FA]/10"
+    >
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="reveal-up">
+          <h2 class="font-display font-semibold text-3xl sm:text-4xl lg:text-[2.75rem] leading-tight tracking-tight text-[#DFF1FA]">
+            Our Orthodontic <span class="text-[#10B981]">Treatment Options</span>
+          </h2>
+        </div>
+
+        <!-- Architectural 4-Tab Bar with Fluid Sliding Emerald Pill Indicator -->
+        <div class="mt-10 reveal-up" style="transition-delay: 80ms;">
+          <div id="console-tab-bar" class="console-tab-bar rounded-2xl p-1.5 grid grid-cols-2 lg:grid-cols-4 gap-1">
+            <div id="console-sliding-pill" class="console-sliding-pill hidden lg:block" aria-hidden="true"></div>
+
+            <button
+              type="button"
+              class="console-tab-btn is-active rounded-xl px-4 py-3.5 text-center font-display font-medium text-xs sm:text-sm"
+              data-option-idx="0"
+              data-mode="metal"
+              aria-selected="true"
+            >
+              Traditional &amp; Metal Braces
+            </button>
+
+            <button
+              type="button"
+              class="console-tab-btn rounded-xl px-4 py-3.5 text-center font-display font-medium text-xs sm:text-sm"
+              data-option-idx="1"
+              data-mode="ceramic"
+              aria-selected="false"
+            >
+              Ceramic Braces
+            </button>
+
+            <button
+              type="button"
+              class="console-tab-btn rounded-xl px-4 py-3.5 text-center font-display font-medium text-xs sm:text-sm"
+              data-option-idx="2"
+              data-mode="invisalign"
+              aria-selected="false"
+            >
+              Invisible Aligners (Invisalign)
+            </button>
+
+            <button
+              type="button"
+              class="console-tab-btn rounded-xl px-4 py-3.5 text-center font-display font-medium text-xs sm:text-sm"
+              data-option-idx="3"
+              data-mode="early"
+              aria-selected="false"
+            >
+              Early &amp; Interceptive Orthodontics
+            </button>
+          </div>
+        </div>
+
+        <!-- Spacious Split Display Console -->
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center reveal-up" style="transition-delay: 140ms;">
+          <!-- Left: Active Treatment Title & Exact Description -->
+          <div class="lg:col-span-6 relative min-h-[240px] flex items-center">
+            <!-- Option 0: Traditional & Metal Braces -->
+            <div class="console-text-pane is-active" data-option-text="0">
+              <span class="font-mono text-xs tracking-[0.18em] text-[#34D399]">01 / 04</span>
+              <h3 class="mt-4 font-display font-semibold text-3xl sm:text-[2.15rem] text-[#DFF1FA] leading-snug">
+                Traditional &amp; Metal Braces
+              </h3>
+              <p class="mt-5 text-base sm:text-lg leading-relaxed text-[#DFF1FA]/80">
+                The most common and proven orthodontic treatment. Metal brackets and wires gradually
+                move teeth into the ideal position — effective for misalignment, overcrowding, and
+                bite issues at any age. Modern advancements make today's metal braces more comfortable
+                and less noticeable than ever.
+              </p>
+            </div>
+
+            <!-- Option 1: Ceramic Braces -->
+            <div class="console-text-pane" data-option-text="1">
+              <span class="font-mono text-xs tracking-[0.18em] text-[#34D399]">02 / 04</span>
+              <h3 class="mt-4 font-display font-semibold text-3xl sm:text-[2.15rem] text-[#DFF1FA] leading-snug">
+                Ceramic Braces
+              </h3>
+              <p class="mt-5 text-base sm:text-lg leading-relaxed text-[#DFF1FA]/80">
+                A more discreet alternative to metal braces, using tooth-colored brackets that blend
+                naturally with your teeth while delivering the same reliable results.
+              </p>
+            </div>
+
+            <!-- Option 2: Invisible Aligners (Invisalign) -->
+            <div class="console-text-pane" data-option-text="2">
+              <span class="font-mono text-xs tracking-[0.18em] text-[#34D399]">03 / 04</span>
+              <h3 class="mt-4 font-display font-semibold text-3xl sm:text-[2.15rem] text-[#DFF1FA] leading-snug">
+                Invisible Aligners (Invisalign)
+              </h3>
+              <p class="mt-5 text-base sm:text-lg leading-relaxed text-[#DFF1FA]/80">
+                A series of clear, removable aligners that gradually straighten teeth — without metal
+                brackets or wires. Ideal for teens and adults who want an effective, virtually
+                invisible treatment that fits seamlessly into daily life.
+              </p>
+            </div>
+
+            <!-- Option 3: Early & Interceptive Orthodontics -->
+            <div class="console-text-pane" data-option-text="3">
+              <span class="font-mono text-xs tracking-[0.18em] text-[#34D399]">04 / 04</span>
+              <h3 class="mt-4 font-display font-semibold text-3xl sm:text-[2.15rem] text-[#DFF1FA] leading-snug">
+                Early &amp; Interceptive Orthodontics
+              </h3>
+              <p class="mt-5 text-base sm:text-lg leading-relaxed text-[#DFF1FA]/80">
+                Specialized treatment for children to guide jaw development and tooth positioning early
+                — helping to prevent more complex issues later on.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Material-Morphing Optical Image Stage -->
+          <div class="lg:col-span-6">
+            <div id="optical-frame" class="optical-frame" data-mode="metal">
+              <div class="relative aspect-[16/11] rounded-[1.05rem] overflow-hidden bg-[#0B2C3D]">
+                <!-- Image 0: Metal Braces -->
+                <div class="console-img-pane is-active" data-option-img="0">
+                  <img
+                    src="assets/Orthodontics & Dentofacial Alignment.jpg"
+                    alt="Traditional and Metal Braces"
+                    class="w-full h-full object-cover"
+                    onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                  />
+                </div>
+
+                <!-- Image 1: Ceramic Braces -->
+                <div class="console-img-pane" data-option-img="1">
+                  <img
+                    src="assets/Cosmetic Dentistry & Hollywood Smile.jpg"
+                    alt="Ceramic Braces"
+                    class="w-full h-full object-cover"
+                    onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                  />
+                </div>
+
+                <!-- Image 2: Invisible Aligners (Invisalign) -->
+                <div class="console-img-pane" data-option-img="2">
+                  <img
+                    src="assets/Clear Aligners Studio.jpg"
+                    alt="Invisible Aligners Invisalign"
+                    class="w-full h-full object-cover"
+                    onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                  />
+                </div>
+
+                <!-- Image 3: Early & Interceptive Orthodontics -->
+                <div class="console-img-pane" data-option-img="3">
+                  <img
+                    src="assets/Pediatric Dentistry & Gentle Youth Care.jpg"
+                    alt="Early and Interceptive Orthodontics for Children"
+                    class="w-full h-full object-cover"
+                    onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                  />
+                </div>
+
+                <!-- Translucent Glass Sheen active on Invisalign mode -->
+                <div class="invisalign-glass-sheen absolute inset-0 pointer-events-none z-10"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. SECTION 3: WHY CHOOSE SDO CENTER FOR ORTHODONTICS?
+            "STICKY MANIFESTO + 7 MAGNETIC BRACKET ROWS"
+         ======================================================================= -->
+    <section
+      id="section-sdoc"
+      data-theme="light"
+      class="matte-grain relative bg-[#DFF1FA] text-[#0B2C3D] py-28 sm:py-36 border-t border-[#0B2C3D]/10"
+    >
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Left Sticky Manifesto -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28 reveal-up">
+          <h2 class="font-display font-semibold text-3xl sm:text-4xl lg:text-[2.7rem] leading-tight tracking-tight text-[#0B2C3D]">
+            Why Choose <span class="text-[#059669]">SDO Center</span> for Orthodontics?
+          </h2>
+
+          <div class="mt-8 pl-6 border-l-2 border-[#059669]">
+            <p class="font-display font-medium text-lg sm:text-xl leading-relaxed text-[#0B2C3D]/88">
+              At Specialized Dental &amp; Orthodontics Center, orthodontics isn't just one of many
+              services — it's central to who we are. The name says it all.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: 7 Clean Architectural Bracket Rows with Magnetic Cursor Spotlight -->
+        <div class="lg:col-span-7 border-t border-[#0B2C3D]/13 reveal-up" style="transition-delay: 100ms;">
+          <!-- 01 -->
+          <div class="bracket-row py-6 px-3 sm:px-5">
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-7">
+              <span class="ortho-bracket-badge shrink-0">
+                <span class="ortho-bracket-l">[</span>
+                <span class="px-1.5">01</span>
+                <span class="ortho-bracket-r">]</span>
+              </span>
+              <div>
+                <h3 class="font-display font-semibold text-xl text-[#0B2C3D]">
+                  Genuine Orthodontic Specialists
+                </h3>
+                <p class="mt-1.5 text-sm sm:text-base leading-relaxed text-[#0B2C3D]/78">
+                  Not general dentists offering occasional braces.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 -->
+          <div class="bracket-row py-6 px-3 sm:px-5">
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-7">
+              <span class="ortho-bracket-badge shrink-0">
+                <span class="ortho-bracket-l">[</span>
+                <span class="px-1.5">02</span>
+                <span class="ortho-bracket-r">]</span>
+              </span>
+              <div>
+                <h3 class="font-display font-semibold text-xl text-[#0B2C3D]">
+                  Modern Techniques
+                </h3>
+                <p class="mt-1.5 text-sm sm:text-base leading-relaxed text-[#0B2C3D]/78">
+                  Comfortable, efficient treatment with shorter timelines.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 -->
+          <div class="bracket-row py-6 px-3 sm:px-5">
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-7">
+              <span class="ortho-bracket-badge shrink-0">
+                <span class="ortho-bracket-l">[</span>
+                <span class="px-1.5">03</span>
+                <span class="ortho-bracket-r">]</span>
+              </span>
+              <div>
+                <h3 class="font-display font-semibold text-xl text-[#0B2C3D]">
+                  Care for Every Age
+                </h3>
+                <p class="mt-1.5 text-sm sm:text-base leading-relaxed text-[#0B2C3D]/78">
+                  From a child's first orthodontic check-up to adult Invisalign.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04 -->
+          <div class="bracket-row py-6 px-3 sm:px-5">
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-7">
+              <span class="ortho-bracket-badge shrink-0">
+                <span class="ortho-bracket-l">[</span>
+                <span class="px-1.5">04</span>
+                <span class="ortho-bracket-r">]</span>
+              </span>
+              <div>
+                <h3 class="font-display font-semibold text-xl text-[#0B2C3D]">
+                  Patient-Centered Approach
+                </h3>
+                <p class="mt-1.5 text-sm sm:text-base leading-relaxed text-[#0B2C3D]/78">
+                  Every treatment plan is tailored, transparent, and explained in full.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 05 -->
+          <div class="bracket-row py-6 px-3 sm:px-5">
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-7">
+              <span class="ortho-bracket-badge shrink-0">
+                <span class="ortho-bracket-l">[</span>
+                <span class="px-1.5">05</span>
+                <span class="ortho-bracket-r">]</span>
+              </span>
+              <div>
+                <h3 class="font-display font-semibold text-xl text-[#0B2C3D]">
+                  Convenient Location
+                </h3>
+                <p class="mt-1.5 text-sm sm:text-base leading-relaxed text-[#0B2C3D]/78">
+                  Easily accessible in Al Mushrif, Abu Dhabi.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 06 -->
+          <div class="bracket-row py-6 px-3 sm:px-5">
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-7">
+              <span class="ortho-bracket-badge shrink-0">
+                <span class="ortho-bracket-l">[</span>
+                <span class="px-1.5">06</span>
+                <span class="ortho-bracket-r">]</span>
+              </span>
+              <div>
+                <h3 class="font-display font-semibold text-xl text-[#0B2C3D]">
+                  Bilingual Team
+                </h3>
+                <p class="mt-1.5 text-sm sm:text-base leading-relaxed text-[#0B2C3D]/78">
+                  Comfortable communication in English and Arabic.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 07 -->
+          <div class="bracket-row py-6 px-3 sm:px-5">
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-7">
+              <span class="ortho-bracket-badge shrink-0">
+                <span class="ortho-bracket-l">[</span>
+                <span class="px-1.5">07</span>
+                <span class="ortho-bracket-r">]</span>
+              </span>
+              <div>
+                <h3 class="font-display font-semibold text-xl text-[#0B2C3D]">
+                  Easy Booking
+                </h3>
+                <p class="mt-1.5 text-sm sm:text-base leading-relaxed text-[#0B2C3D]/78">
+                  Online, phone, or WhatsApp appointments.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. SECTION 4: THE ORTHODONTIC TREATMENT PROCESS
+            "THE STACKED CLINICAL FOLIO" + VERTICAL ARCHWIRE INDICATOR
+         ======================================================================= -->
+    <section
+      id="section-process"
+      data-theme="dark"
+      class="matte-grain relative bg-[#0B2C3D] text-[#DFF1FA] py-28 sm:py-36 border-t border-[#DFF1FA]/10"
+    >
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="reveal-up">
+          <h2 class="font-display font-semibold text-3xl sm:text-4xl lg:text-[2.75rem] leading-tight tracking-tight text-[#DFF1FA]">
+            The Orthodontic <span class="text-[#10B981]">Treatment Process</span>
+          </h2>
+        </div>
+
+        <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left Sticky Vertical Archwire Progress Rail (Desktop) -->
+          <div class="hidden lg:flex lg:col-span-2 sticky top-32 flex-col items-start">
+            <div class="relative pl-6">
+              <div class="folio-wire-track absolute left-[4px] top-2 bottom-2" style="height: auto;">
+                <div id="folio-wire-fill" class="folio-wire-fill"></div>
+              </div>
+              <div class="space-y-12">
+                <button type="button" class="folio-wire-dot is-lit" data-folio-jump="0">
+                  <span class="folio-wire-dot-circle -ml-6"></span>
+                  <span class="folio-wire-dot-label font-mono text-xs tracking-[0.16em] text-[#DFF1FA]/55">01</span>
+                </button>
+                <button type="button" class="folio-wire-dot" data-folio-jump="1">
+                  <span class="folio-wire-dot-circle -ml-6"></span>
+                  <span class="folio-wire-dot-label font-mono text-xs tracking-[0.16em] text-[#DFF1FA]/55">02</span>
+                </button>
+                <button type="button" class="folio-wire-dot" data-folio-jump="2">
+                  <span class="folio-wire-dot-circle -ml-6"></span>
+                  <span class="folio-wire-dot-label font-mono text-xs tracking-[0.16em] text-[#DFF1FA]/55">03</span>
+                </button>
+                <button type="button" class="folio-wire-dot" data-folio-jump="3">
+                  <span class="folio-wire-dot-circle -ml-6"></span>
+                  <span class="folio-wire-dot-label font-mono text-xs tracking-[0.16em] text-[#DFF1FA]/55">04</span>
+                </button>
+                <button type="button" class="folio-wire-dot" data-folio-jump="4">
+                  <span class="folio-wire-dot-circle -ml-6"></span>
+                  <span class="folio-wire-dot-label font-mono text-xs tracking-[0.16em] text-[#DFF1FA]/55">05</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Stacked Clinical Folio Cards (01 -> 05) -->
+          <div id="folio-stack" class="lg:col-span-10 folio-stack-wrapper space-y-10 sm:space-y-14 pb-8">
+            <!-- Step 01 -->
+            <article class="folio-card is-current-folio" style="--card-idx: 0;">
+              <div class="grid grid-cols-1 md:grid-cols-12 items-stretch">
+                <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
+                  <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/35 font-mono text-[11px] tracking-[0.16em] text-[#34D399]">
+                      01 / 05
+                    </span>
+                    <h3 class="mt-5 font-display font-semibold text-2xl sm:text-3xl text-[#DFF1FA] leading-snug">
+                      Free Consultation &amp; Assessment
+                    </h3>
+                    <p class="mt-4 text-sm sm:text-base leading-relaxed text-[#DFF1FA]/78 max-w-lg">
+                      A full evaluation of your teeth, bite, and jaw alignment, including digital
+                      imaging.
+                    </p>
+                  </div>
+                </div>
+                <div class="md:col-span-5 relative min-h-[220px] sm:min-h-[290px] bg-[#0B2C3D]">
+                  <img
+                    src="assets/implant-studio/process-01-cbct.webp"
+                    alt="Free Consultation and Assessment"
+                    class="w-full h-full object-cover"
+                    onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                  />
+                </div>
+              </div>
+            </article>
+
+            <!-- Step 02 -->
+            <article class="folio-card" style="--card-idx: 1;">
+              <div class="grid grid-cols-1 md:grid-cols-12 items-stretch">
+                <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
+                  <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/35 font-mono text-[11px] tracking-[0.16em] text-[#34D399]">
+                      02 / 05
+                    </span>
+                    <h3 class="mt-5 font-display font-semibold text-2xl sm:text-3xl text-[#DFF1FA] leading-snug">
+                      Personalized Treatment Plan
+                    </h3>
+                    <p class="mt-4 text-sm sm:text-base leading-relaxed text-[#DFF1FA]/78 max-w-lg">
+                      Your orthodontist recommends the best option — braces, ceramic, or Invisalign —
+                      based on your goals and lifestyle.
+                    </p>
+                  </div>
+                </div>
+                <div class="md:col-span-5 relative min-h-[220px] sm:min-h-[290px] bg-gradient-to-b from-[#13425A] to-[#0B2C3D]">
+                  <img
+                    src="assets/doctor-abhishek-600.webp"
+                    alt="Personalized Treatment Plan"
+                    class="w-full h-full object-contain object-bottom pt-3"
+                    onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                  />
+                </div>
+              </div>
+            </article>
+
+            <!-- Step 03 -->
+            <article class="folio-card" style="--card-idx: 2;">
+              <div class="grid grid-cols-1 md:grid-cols-12 items-stretch">
+                <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
+                  <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/35 font-mono text-[11px] tracking-[0.16em] text-[#34D399]">
+                      03 / 05
+                    </span>
+                    <h3 class="mt-5 font-display font-semibold text-2xl sm:text-3xl text-[#DFF1FA] leading-snug">
+                      Treatment Begins
+                    </h3>
+                    <p class="mt-4 text-sm sm:text-base leading-relaxed text-[#DFF1FA]/78 max-w-lg">
+                      Braces are fitted or your first set of aligners is provided.
+                    </p>
+                  </div>
+                </div>
+                <div class="md:col-span-5 relative min-h-[220px] sm:min-h-[290px] bg-[#0B2C3D]">
+                  <img
+                    src="assets/Orthodontics & Dentofacial Alignment.jpg"
+                    alt="Treatment Begins"
+                    class="w-full h-full object-cover"
+                    onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                  />
+                </div>
+              </div>
+            </article>
+
+            <!-- Step 04 -->
+            <article class="folio-card" style="--card-idx: 3;">
+              <div class="grid grid-cols-1 md:grid-cols-12 items-stretch">
+                <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
+                  <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/35 font-mono text-[11px] tracking-[0.16em] text-[#34D399]">
+                      04 / 05
+                    </span>
+                    <h3 class="mt-5 font-display font-semibold text-2xl sm:text-3xl text-[#DFF1FA] leading-snug">
+                      Regular Adjustments &amp; Monitoring
+                    </h3>
+                    <p class="mt-4 text-sm sm:text-base leading-relaxed text-[#DFF1FA]/78 max-w-lg">
+                      Periodic visits to track progress and make adjustments as needed.
+                    </p>
+                  </div>
+                </div>
+                <div class="md:col-span-5 relative min-h-[220px] sm:min-h-[290px] bg-[#0B2C3D]">
+                  <img
+                    src="assets/Clear Aligners Studio.jpg"
+                    alt="Regular Adjustments and Monitoring"
+                    class="w-full h-full object-cover"
+                    onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                  />
+                </div>
+              </div>
+            </article>
+
+            <!-- Step 05 -->
+            <article class="folio-card" style="--card-idx: 4;">
+              <div class="grid grid-cols-1 md:grid-cols-12 items-stretch">
+                <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
+                  <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/35 font-mono text-[11px] tracking-[0.16em] text-[#34D399]">
+                      05 / 05
+                    </span>
+                    <h3 class="mt-5 font-display font-semibold text-2xl sm:text-3xl text-[#DFF1FA] leading-snug">
+                      Retention Phase
+                    </h3>
+                    <p class="mt-4 text-sm sm:text-base leading-relaxed text-[#DFF1FA]/78 max-w-lg">
+                      Once treatment is complete, a retainer helps maintain your new, beautifully
+                      aligned smile.
+                    </p>
+                  </div>
+                </div>
+                <div class="md:col-span-5 relative min-h-[220px] sm:min-h-[290px] bg-[#0B2C3D]">
+                  <img
+                    src="assets/sdo/split-ortho-2-after.webp"
+                    alt="Retention Phase"
+                    class="w-full h-full object-cover"
+                    onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
+                  />
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. SECTION 5: WHO CAN BENEFIT FROM ORTHODONTIC TREATMENT?
+            "THE STRAIGHTENING TILES" + HORIZONTAL ALIGNMENT BAR
+         ======================================================================= -->
+    <section
+      id="section-benefit"
+      data-theme="light"
+      class="matte-grain relative bg-[#ECF7FD] text-[#0B2C3D] py-28 sm:py-36 border-t border-[#0B2C3D]/10"
+    >
+      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl reveal-up">
+          <h2 class="font-display font-semibold text-3xl sm:text-4xl lg:text-[2.7rem] leading-tight tracking-tight text-[#0B2C3D]">
+            Who Can Benefit from <span class="text-[#059669]">Orthodontic Treatment?</span>
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-[#0B2C3D]/80">
+            Orthodontic treatment may be right for you or your child if you experience:
+          </p>
+        </div>
+
+        <!-- 5 Straightening Tiles (3 Top, 2 Centered Bottom on Desktop) -->
+        <div class="mt-12 space-y-5 reveal-up" style="transition-delay: 80ms;">
+          <!-- Row 1: 3 Tiles -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <button
+              type="button"
+              class="straighten-tile rounded-2xl p-6 sm:p-7 text-left flex flex-col justify-between min-h-[148px]"
+              style="--tilt-deg: -1.25deg;"
+              aria-pressed="false"
+            >
+              <div class="flex items-center justify-between w-full">
+                <span class="font-mono text-xs tracking-[0.16em] opacity-60">01</span>
+                <span class="tile-indicator-bar" aria-hidden="true"></span>
+              </div>
+              <span class="mt-5 font-display font-medium text-base sm:text-lg leading-snug">
+                Crowded, crooked, or gapped teeth
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="straighten-tile rounded-2xl p-6 sm:p-7 text-left flex flex-col justify-between min-h-[148px]"
+              style="--tilt-deg: 1.15deg;"
+              aria-pressed="false"
+            >
+              <div class="flex items-center justify-between w-full">
+                <span class="font-mono text-xs tracking-[0.16em] opacity-60">02</span>
+                <span class="tile-indicator-bar" aria-hidden="true"></span>
+              </div>
+              <span class="mt-5 font-display font-medium text-base sm:text-lg leading-snug">
+                Overbite, underbite, or crossbite
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="straighten-tile rounded-2xl p-6 sm:p-7 text-left flex flex-col justify-between min-h-[148px]"
+              style="--tilt-deg: -1.05deg;"
+              aria-pressed="false"
+            >
+              <div class="flex items-center justify-between w-full">
+                <span class="font-mono text-xs tracking-[0.16em] opacity-60">03</span>
+                <span class="tile-indicator-bar" aria-hidden="true"></span>
+              </div>
+              <span class="mt-5 font-display font-medium text-base sm:text-lg leading-snug">
+                Difficulty cleaning certain areas due to misalignment
+              </span>
+            </button>
+          </div>
+
+          <!-- Row 2: 2 Balanced Centered Tiles -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:max-w-4xl md:mx-auto">
+            <button
+              type="button"
+              class="straighten-tile rounded-2xl p-6 sm:p-7 text-left flex flex-col justify-between min-h-[148px]"
+              style="--tilt-deg: 1.2deg;"
+              aria-pressed="false"
+            >
+              <div class="flex items-center justify-between w-full">
+                <span class="font-mono text-xs tracking-[0.16em] opacity-60">04</span>
+                <span class="tile-indicator-bar" aria-hidden="true"></span>
+              </div>
+              <span class="mt-5 font-display font-medium text-base sm:text-lg leading-snug">
+                Jaw pain or discomfort related to bite issues
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="straighten-tile rounded-2xl p-6 sm:p-7 text-left flex flex-col justify-between min-h-[148px]"
+              style="--tilt-deg: -1.15deg;"
+              aria-pressed="false"
+            >
+              <div class="flex items-center justify-between w-full">
+                <span class="font-mono text-xs tracking-[0.16em] opacity-60">05</span>
+                <span class="tile-indicator-bar" aria-hidden="true"></span>
+              </div>
+              <span class="mt-5 font-display font-medium text-base sm:text-lg leading-snug">
+                A desire for a straighter, more confident smile — at any age
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Alignment Progress Bar + Closing Prompt & CTA -->
+        <div class="mt-12 pt-8 border-t border-[#0B2C3D]/12 reveal-up" style="transition-delay: 140ms;">
+          <div class="flex items-center justify-between text-xs font-mono tracking-[0.14em] text-[#0B2C3D]/65 mb-2.5">
+            <span id="benefit-counter">0 / 5</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-[#0B2C3D]/10 overflow-hidden">
+            <div id="alignment-bar-fill" class="alignment-bar-fill h-full bg-[#059669] rounded-full"></div>
+          </div>
+
+          <div class="mt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <p class="text-sm sm:text-base leading-relaxed text-[#0B2C3D]/82 max-w-2xl">
+              Not sure which treatment is right for you? Book a free consultation and our specialists
+              will assess your smile and recommend the best path forward.
+            </p>
+            <a
+              id="benefit-cta"
+              href="#section-contact"
+              class="shrink-0 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#059669] text-[#ECF7FD] font-display font-medium text-sm sm:text-base hover:bg-[#0B2C3D]"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-[#34D399]"></span>
+              Book Your Free Consultation
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         7. SECTION 6: FREQUENTLY ASKED QUESTIONS
+            "THE PRECISION BRACKET ACCORDION" (EXACT 6 QUESTIONS)
+         ======================================================================= -->
+    <section
+      id="section-faq"
+      data-theme="light"
+      class="matte-grain relative bg-[#DFF1FA] text-[#0B2C3D] py-28 sm:py-36 border-t border-[#0B2C3D]/10"
+    >
+      <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="reveal-up">
+          <h2 class="font-display font-semibold text-3xl sm:text-4xl lg:text-[2.7rem] leading-tight tracking-tight text-[#0B2C3D]">
+            Frequently Asked <span class="text-[#059669]">Questions</span>
+          </h2>
+        </div>
+
+        <div id="bracket-accordion" class="mt-14 border-t border-[#0B2C3D]/14 reveal-up" style="transition-delay: 80ms;">
+          <!-- Q01 -->
+          <div class="faq-item is-open">
+            <button
+              type="button"
+              class="faq-trigger w-full py-7 flex items-center justify-between gap-6 text-left"
+              aria-expanded="true"
+            >
+              <div class="flex items-baseline gap-5 sm:gap-7">
+                <span class="font-mono text-xs tracking-[0.16em] text-[#059669] shrink-0">01</span>
+                <span class="font-display font-semibold text-lg sm:text-xl text-[#0B2C3D] leading-snug">
+                  At what age should my child see an orthodontist?
+                </span>
+              </div>
+              <span class="faq-bracket-toggle shrink-0 inline-flex items-center gap-1.5 text-sm">
+                <span>[</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <line x1="2" y1="7" x2="12" y2="7" stroke-linecap="round" />
+                  <line class="faq-plus-v" x1="7" y1="2" x2="7" y2="12" stroke-linecap="round" />
+                </svg>
+                <span>]</span>
+              </span>
+            </button>
+            <div class="faq-answer-grid">
+              <div class="faq-answer-inner">
+                <div class="pb-7 pl-9 sm:pl-12">
+                  <p class="pl-5 border-l-2 border-[#059669] text-sm sm:text-base leading-relaxed text-[#0B2C3D]/80 max-w-3xl">
+                    Most orthodontic specialists recommend an initial evaluation around age 7, even if
+                    treatment isn't needed yet — early assessment allows for timely intervention if
+                    issues are developing.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q02 -->
+          <div class="faq-item">
+            <button
+              type="button"
+              class="faq-trigger w-full py-7 flex items-center justify-between gap-6 text-left"
+              aria-expanded="false"
+            >
+              <div class="flex items-baseline gap-5 sm:gap-7">
+                <span class="font-mono text-xs tracking-[0.16em] text-[#059669] shrink-0">02</span>
+                <span class="font-display font-semibold text-lg sm:text-xl text-[#0B2C3D] leading-snug">
+                  Is Invisalign as effective as traditional braces?
+                </span>
+              </div>
+              <span class="faq-bracket-toggle shrink-0 inline-flex items-center gap-1.5 text-sm">
+                <span>[</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <line x1="2" y1="7" x2="12" y2="7" stroke-linecap="round" />
+                  <line class="faq-plus-v" x1="7" y1="2" x2="7" y2="12" stroke-linecap="round" />
+                </svg>
+                <span>]</span>
+              </span>
+            </button>
+            <div class="faq-answer-grid">
+              <div class="faq-answer-inner">
+                <div class="pb-7 pl-9 sm:pl-12">
+                  <p class="pl-5 border-l-2 border-[#059669] text-sm sm:text-base leading-relaxed text-[#0B2C3D]/80 max-w-3xl">
+                    For many cases of misalignment, crowding, and spacing, Invisalign can be just as
+                    effective as traditional braces — your orthodontist will confirm if it's the right
+                    fit for your specific case.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q03 -->
+          <div class="faq-item">
+            <button
+              type="button"
+              class="faq-trigger w-full py-7 flex items-center justify-between gap-6 text-left"
+              aria-expanded="false"
+            >
+              <div class="flex items-baseline gap-5 sm:gap-7">
+                <span class="font-mono text-xs tracking-[0.16em] text-[#059669] shrink-0">03</span>
+                <span class="font-display font-semibold text-lg sm:text-xl text-[#0B2C3D] leading-snug">
+                  How long does orthodontic treatment take?
+                </span>
+              </div>
+              <span class="faq-bracket-toggle shrink-0 inline-flex items-center gap-1.5 text-sm">
+                <span>[</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <line x1="2" y1="7" x2="12" y2="7" stroke-linecap="round" />
+                  <line class="faq-plus-v" x1="7" y1="2" x2="7" y2="12" stroke-linecap="round" />
+                </svg>
+                <span>]</span>
+              </span>
+            </button>
+            <div class="faq-answer-grid">
+              <div class="faq-answer-inner">
+                <div class="pb-7 pl-9 sm:pl-12">
+                  <p class="pl-5 border-l-2 border-[#059669] text-sm sm:text-base leading-relaxed text-[#0B2C3D]/80 max-w-3xl">
+                    Treatment time varies based on the complexity of your case and the type of
+                    treatment chosen, typically ranging from several months to a couple of years.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q04 -->
+          <div class="faq-item">
+            <button
+              type="button"
+              class="faq-trigger w-full py-7 flex items-center justify-between gap-6 text-left"
+              aria-expanded="false"
+            >
+              <div class="flex items-baseline gap-5 sm:gap-7">
+                <span class="font-mono text-xs tracking-[0.16em] text-[#059669] shrink-0">04</span>
+                <span class="font-display font-semibold text-lg sm:text-xl text-[#0B2C3D] leading-snug">
+                  Are braces uncomfortable?
+                </span>
+              </div>
+              <span class="faq-bracket-toggle shrink-0 inline-flex items-center gap-1.5 text-sm">
+                <span>[</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <line x1="2" y1="7" x2="12" y2="7" stroke-linecap="round" />
+                  <line class="faq-plus-v" x1="7" y1="2" x2="7" y2="12" stroke-linecap="round" />
+                </svg>
+                <span>]</span>
+              </span>
+            </button>
+            <div class="faq-answer-grid">
+              <div class="faq-answer-inner">
+                <div class="pb-7 pl-9 sm:pl-12">
+                  <p class="pl-5 border-l-2 border-[#059669] text-sm sm:text-base leading-relaxed text-[#0B2C3D]/80 max-w-3xl">
+                    Modern braces are designed for comfort. Some mild soreness is normal for the first
+                    few days after adjustments, but it typically subsides quickly.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q05 -->
+          <div class="faq-item">
+            <button
+              type="button"
+              class="faq-trigger w-full py-7 flex items-center justify-between gap-6 text-left"
+              aria-expanded="false"
+            >
+              <div class="flex items-baseline gap-5 sm:gap-7">
+                <span class="font-mono text-xs tracking-[0.16em] text-[#059669] shrink-0">05</span>
+                <span class="font-display font-semibold text-lg sm:text-xl text-[#0B2C3D] leading-snug">
+                  Does SDOC treat adults too?
+                </span>
+              </div>
+              <span class="faq-bracket-toggle shrink-0 inline-flex items-center gap-1.5 text-sm">
+                <span>[</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <line x1="2" y1="7" x2="12" y2="7" stroke-linecap="round" />
+                  <line class="faq-plus-v" x1="7" y1="2" x2="7" y2="12" stroke-linecap="round" />
+                </svg>
+                <span>]</span>
+              </span>
+            </button>
+            <div class="faq-answer-grid">
+              <div class="faq-answer-inner">
+                <div class="pb-7 pl-9 sm:pl-12">
+                  <p class="pl-5 border-l-2 border-[#059669] text-sm sm:text-base leading-relaxed text-[#0B2C3D]/80 max-w-3xl">
+                    Yes — orthodontic treatment is effective and increasingly popular among adults.
+                    It's never too late to achieve a straighter smile.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q06 -->
+          <div class="faq-item">
+            <button
+              type="button"
+              class="faq-trigger w-full py-7 flex items-center justify-between gap-6 text-left"
+              aria-expanded="false"
+            >
+              <div class="flex items-baseline gap-5 sm:gap-7">
+                <span class="font-mono text-xs tracking-[0.16em] text-[#059669] shrink-0">06</span>
+                <span class="font-display font-semibold text-lg sm:text-xl text-[#0B2C3D] leading-snug">
+                  Does SDOC offer payment plans?
+                </span>
+              </div>
+              <span class="faq-bracket-toggle shrink-0 inline-flex items-center gap-1.5 text-sm">
+                <span>[</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <line x1="2" y1="7" x2="12" y2="7" stroke-linecap="round" />
+                  <line class="faq-plus-v" x1="7" y1="2" x2="7" y2="12" stroke-linecap="round" />
+                </svg>
+                <span>]</span>
+              </span>
+            </button>
+            <div class="faq-answer-grid">
+              <div class="faq-answer-inner">
+                <div class="pb-7 pl-9 sm:pl-12">
+                  <p class="pl-5 border-l-2 border-[#059669] text-sm sm:text-base leading-relaxed text-[#0B2C3D]/80 max-w-3xl">
+                    Yes, flexible payment options are available to make orthodontic treatment more
+                    accessible. Contact our team for details.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         8. SECTION 7: FINAL CTA + LEAD CAPTURE FORM
+            "THE UNIFIED CONSULTATION CONSOLE + INTERACTIVE AGE SWITCHER"
+         ======================================================================= -->
+    <section
+      id="section-contact"
+      data-theme="dark"
+      class="matte-grain finale-align-lines relative bg-[#0B2C3D] text-[#DFF1FA] pt-28 pb-16 border-t border-[#DFF1FA]/10"
+    >
+      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Top Centered Final Call-to-Action -->
+        <div class="text-center max-w-2xl mx-auto reveal-up">
+          <h2 class="font-display font-semibold text-3xl sm:text-4xl lg:text-[2.85rem] leading-tight tracking-tight text-[#DFF1FA]">
+            Ready for a <span class="text-[#10B981]">Straighter, Healthier Smile?</span>
+          </h2>
+          <p class="mt-5 text-base sm:text-lg leading-relaxed text-[#DFF1FA]/80">
+            Whether it's your child's first orthodontic visit or you're an adult considering
+            Invisalign, the specialist team at SDO Center is here to guide you every step of the way.
+          </p>
+          <div class="mt-8">
+            <a
+              href="#orthodontic-form"
+              class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#10B981] text-[#0B2C3D] font-display font-semibold text-sm sm:text-base hover:bg-[#34D399] transition-colors shadow-[0_14px_30px_rgba(16,185,129,0.28)]"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-[#0B2C3D]"></span>
+              Book Your Free Orthodontic Consultation Today
+            </a>
+          </div>
+        </div>
+
+        <!-- Unified Consultation Console (Left 65% Form + Right 35% Contact Details) -->
+        <div class="mt-16 rounded-3xl bg-[#0E3448] border border-[#DFF1FA]/12 shadow-[0_32px_70px_-20px_rgba(4,18,27,0.65)] overflow-hidden reveal-up" style="transition-delay: 100ms;">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Left 65% (8 of 12 cols on desktop): Lead Capture Form -->
+            <div class="lg:col-span-8 p-7 sm:p-10 lg:border-r border-[#DFF1FA]/12 relative min-h-[520px] flex flex-col justify-center">
+              <!-- Input Panel -->
+              <div id="form-input-panel" class="form-view-panel">
+                <h3 class="font-display font-semibold text-2xl text-[#DFF1FA]">
+                  Book Your Free Orthodontic Consultation
+                </h3>
+
+                <form id="orthodontic-form" class="mt-7 space-y-5" novalidate>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="full-name" class="block text-xs font-mono uppercase tracking-[0.14em] text-[#DFF1FA]/70 mb-2">
+                        Full Name
+                      </label>
+                      <input
+                        id="full-name"
+                        name="fullName"
+                        type="text"
+                        required
+                        class="w-full rounded-xl bg-[#0B2C3D] border border-[#DFF1FA]/15 px-4 py-3 text-sm text-[#DFF1FA] focus:outline-none focus:border-[#10B981] transition-colors"
+                      />
+                    </div>
+
+                    <div>
+                      <label for="phone-number" class="block text-xs font-mono uppercase tracking-[0.14em] text-[#DFF1FA]/70 mb-2">
+                        Phone Number
+                      </label>
+                      <input
+                        id="phone-number"
+                        name="phone"
+                        type="tel"
+                        required
+                        class="w-full rounded-xl bg-[#0B2C3D] border border-[#DFF1FA]/15 px-4 py-3 text-sm text-[#DFF1FA] focus:outline-none focus:border-[#10B981] transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Interactive 3-Button Patient Age Switcher (Child / Teen / Adult) -->
+                  <div>
+                    <span class="block text-xs font-mono uppercase tracking-[0.14em] text-[#DFF1FA]/70 mb-2">
+                      Patient Age
+                    </span>
+                    <input id="patient-age-value" name="patientAge" type="hidden" value="Adult" />
+                    <div id="age-switcher" class="age-switcher-shell" role="radiogroup" aria-label="Patient Age">
+                      <div id="age-slider-pill" class="age-slider-pill" aria-hidden="true"></div>
+                      <button type="button" class="age-option-btn" data-age-idx="0" data-age-val="Child" role="radio" aria-checked="false">
+                        Child
+                      </button>
+                      <button type="button" class="age-option-btn" data-age-idx="1" data-age-val="Teen" role="radio" aria-checked="false">
+                        Teen
+                      </button>
+                      <button type="button" class="age-option-btn is-selected" data-age-idx="2" data-age-val="Adult" role="radio" aria-checked="true">
+                        Adult
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="preferred-datetime" class="block text-xs font-mono uppercase tracking-[0.14em] text-[#DFF1FA]/70 mb-2">
+                      Preferred Date/Time
+                    </label>
+                    <input
+                      id="preferred-datetime"
+                      name="preferredDateTime"
+                      type="text"
+                      class="w-full rounded-xl bg-[#0B2C3D] border border-[#DFF1FA]/15 px-4 py-3 text-sm text-[#DFF1FA] focus:outline-none focus:border-[#10B981] transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="patient-message" class="block text-xs font-mono uppercase tracking-[0.14em] text-[#DFF1FA]/70 mb-2">
+                      Message (optional)
+                    </label>
+                    <textarea
+                      id="patient-message"
+                      name="message"
+                      rows="3"
+                      class="w-full rounded-xl bg-[#0B2C3D] border border-[#DFF1FA]/15 px-4 py-3 text-sm text-[#DFF1FA] focus:outline-none focus:border-[#10B981] transition-colors resize-none"
+                    ></textarea>
+                  </div>
+
+                  <div
+                    id="form-error-msg"
+                    class="hidden rounded-xl px-4 py-3 text-sm bg-red-500/15 border border-red-400/40 text-red-200"
+                    role="alert"
+                  ></div>
+
+                  <button
+                    type="submit"
+                    class="w-full py-3.5 px-6 rounded-xl bg-[#10B981] text-[#0B2C3D] font-display font-semibold text-base hover:bg-[#34D399] transition-colors shadow-[0_12px_28px_rgba(16,185,129,0.28)]"
+                  >
+                    Request Appointment
+                  </button>
+
+                  <p class="text-center text-xs text-[#DFF1FA]/65 pt-1">
+                    Our team will contact you within 24 hours to confirm your appointment.
+                  </p>
+                </form>
+              </div>
+
+              <!-- Confirmation Morph Panel -->
+              <div
+                id="form-confirm-panel"
+                class="form-view-panel is-hidden-morph py-10 px-4 flex flex-col items-center text-center"
+                aria-live="polite"
+              >
+                <svg
+                  width="76"
+                  height="76"
+                  viewBox="0 0 80 80"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <circle class="confirm-check-circle" cx="40" cy="40" r="34" stroke="#10B981" stroke-width="2" />
+                  <path
+                    class="confirm-check-mark"
+                    d="M25 41L35.5 51.5L56 30"
+                    stroke="#34D399"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+
+                <h3 class="mt-7 font-display font-semibold text-2xl text-[#DFF1FA]">
+                  Book Your Free Orthodontic Consultation
+                </h3>
+                <p class="mt-4 max-w-md text-base leading-relaxed text-[#DFF1FA]/82">
+                  Our team will contact you within 24 hours to confirm your appointment.
+                </p>
+
+                <button
+                  id="reset-form-btn"
+                  type="button"
+                  class="mt-8 px-5 py-2.5 rounded-xl border border-[#DFF1FA]/20 text-xs font-mono tracking-[0.14em] uppercase text-[#DFF1FA]/75 hover:border-[#34D399] hover:text-[#34D399] transition-colors"
+                >
+                  Request Appointment
+                </button>
+              </div>
+            </div>
+
+            <!-- Right 35% (4 of 12 cols on desktop): Exact SDOC Contact Details -->
+            <div class="lg:col-span-4 p-7 sm:p-10 bg-[#0B2C3D]/45 border-t lg:border-t-0 border-[#DFF1FA]/12 flex flex-col justify-between gap-8">
+              <div class="space-y-6 text-sm">
+                <!-- Location -->
+                <div class="pb-5 border-b border-[#DFF1FA]/10">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                      <svg class="w-4 h-4 text-[#34D399] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                      </svg>
+                      <span class="text-[#DFF1FA] leading-relaxed">Al Mushrif, W24-01, Abu Dhabi, UAE</span>
+                    </div>
+                    <button
+                      type="button"
+                      class="copy-trigger shrink-0 inline-flex items-center gap-1 text-[#DFF1FA]/50 hover:text-[#34D399] transition-colors"
+                      data-copy="Al Mushrif, W24-01, Abu Dhabi, UAE"
+                      aria-label="Copy address"
+                    >
+                      <span class="copy-pill font-mono text-[9px] tracking-wider uppercase text-[#34D399]">Copied</span>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Phones -->
+                <div class="pb-5 border-b border-[#DFF1FA]/10">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                      <svg class="w-4 h-4 text-[#34D399] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                      </svg>
+                      <div class="flex flex-col gap-1 text-[#DFF1FA]">
+                        <a href="tel:+971024439688" class="hover:text-[#34D399] transition-colors">+971 02 443 9688</a>
+                        <a href="tel:+971501556260" class="hover:text-[#34D399] transition-colors">+971 50 155 6260</a>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      class="copy-trigger shrink-0 inline-flex items-center gap-1 text-[#DFF1FA]/50 hover:text-[#34D399] transition-colors"
+                      data-copy="+971 02 443 9688"
+                      aria-label="Copy phone"
+                    >
+                      <span class="copy-pill font-mono text-[9px] tracking-wider uppercase text-[#34D399]">Copied</span>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- WhatsApp -->
+                <div class="pb-5 border-b border-[#DFF1FA]/10">
+                  <a
+                    href="https://wa.me/971501556260"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center justify-between gap-3 text-[#DFF1FA] hover:text-[#34D399] transition-colors"
+                  >
+                    <div class="flex items-center gap-3">
+                      <svg class="w-4 h-4 text-[#34D399] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                      </svg>
+                      <span>WhatsApp: +971 50 155 6260</span>
+                    </div>
+                    <span class="font-mono text-xs text-[#34D399]">↗</span>
+                  </a>
+                </div>
+
+                <!-- Email -->
+                <div class="pb-5 border-b border-[#DFF1FA]/10">
+                  <div class="flex items-center justify-between gap-3">
+                    <a href="mailto:info@sdocenter.com" class="flex items-center gap-3 text-[#DFF1FA] hover:text-[#34D399] transition-colors min-w-0">
+                      <svg class="w-4 h-4 text-[#34D399] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                      </svg>
+                      <span class="truncate">info@sdocenter.com</span>
+                    </a>
+                    <button
+                      type="button"
+                      class="copy-trigger shrink-0 inline-flex items-center gap-1 text-[#DFF1FA]/50 hover:text-[#34D399] transition-colors"
+                      data-copy="info@sdocenter.com"
+                      aria-label="Copy email"
+                    >
+                      <span class="copy-pill font-mono text-[9px] tracking-wider uppercase text-[#34D399]">Copied</span>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Website -->
+                <div>
+                  <a
+                    href="https://sdocenter.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center justify-between gap-3 text-[#DFF1FA] hover:text-[#34D399] transition-colors"
+                  >
+                    <div class="flex items-center gap-3">
+                      <svg class="w-4 h-4 text-[#34D399] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                      </svg>
+                      <span>sdocenter.com</span>
+                    </div>
+                    <span class="font-mono text-xs text-[#34D399]">↗</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Quick Action Links inside Console -->
+              <div class="grid grid-cols-2 gap-3 pt-4 border-t border-[#DFF1FA]/10">
+                <a
+                  href="tel:+971024439688"
+                  class="py-2.5 px-3 rounded-xl bg-[#0B2C3D] border border-[#DFF1FA]/15 text-center font-display font-medium text-xs text-[#DFF1FA] hover:border-[#34D399] hover:text-[#34D399] transition-colors"
+                >
+                  Call Now
+                </a>
+                <a
+                  href="https://wa.me/971501556260"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="py-2.5 px-3 rounded-xl bg-[#10B981]/15 border border-[#10B981]/40 text-center font-display font-medium text-xs text-[#34D399] hover:bg-[#10B981] hover:text-[#0B2C3D] transition-colors"
+                >
+                  WhatsApp Us
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-16 pt-8 border-t border-[#DFF1FA]/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#DFF1FA]/55">
+          <p>© Specialized Dental &amp; Orthodontics Center (SDOC) — Al Mushrif, Abu Dhabi, UAE.</p>
+          <div class="flex flex-wrap items-center gap-5 font-mono text-[11px] uppercase tracking-[0.1em]">
+            <a href="/" class="hover:text-[#34D399] transition-colors">Main Site</a>
+            <a href="/dental-implants" class="hover:text-[#34D399] transition-colors">Dental Implants</a>
+            <a href="/orthodontics" class="text-[#34D399]">Orthodontics</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       INTERACTIVE ALIGNMENT ENGINE
+       ========================================================================= -->
+  <script>
+    /**
+     * 0. Preloader "The Alignment Shift":
+     *    Sweeps the emerald archwire, snaps the 5 teeth into exact alignment, then reveals the Hero.
+     */
+    function initAlignmentPreloader() {
+      const preloader = document.getElementById('preloader');
+
+      // Snap the 5 teeth into alignment right as the archwire sweeps across
+      setTimeout(() => {
+        if (preloader) preloader.classList.add('is-aligned');
+      }, 420);
+
+      // Dismiss preloader and trigger Hero straightening reveal
+      setTimeout(() => {
+        if (preloader) preloader.classList.add('is-done');
+        document.body.classList.remove('is-loading');
+        requestAnimationFrame(() => {
+          document.body.classList.add('hero-ready');
+        });
+      }, 1480);
+    }
+
+    /**
+     * Adaptive Navbar polarity & Mobile Drawer
+     */
+    function initAdaptiveNavbar() {
+      const nav = document.getElementById('site-nav');
+      const navCta = document.getElementById('nav-cta');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+      const sections = Array.from(document.querySelectorAll('section[data-theme]'));
+
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileLinks.forEach((link) => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      if (!nav || !sections.length) return;
+      let ticking = false;
+
+      const updateNavTheme = () => {
+        ticking = false;
+        const probeY = 72;
+        let activeTheme = 'light';
+
+        for (const sec of sections) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= probeY && rect.bottom > probeY) {
+            activeTheme = sec.getAttribute('data-theme') || 'light';
+            break;
+          }
+        }
+
+        if (activeTheme === 'dark') {
+          nav.classList.remove('nav-light');
+          nav.classList.add('nav-dark');
+          if (navCta) {
+            navCta.classList.remove('bg-[#059669]', 'text-[#ECF7FD]');
+            navCta.classList.add('bg-[#10B981]', 'text-[#0B2C3D]');
+          }
+        } else {
+          nav.classList.remove('nav-dark');
+          nav.classList.add('nav-light');
+          if (navCta) {
+            navCta.classList.remove('bg-[#10B981]', 'text-[#0B2C3D]');
+            navCta.classList.add('bg-[#059669]', 'text-[#ECF7FD]');
+          }
+        }
+      };
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateNavTheme);
+          }
+        },
+        { passive: true }
+      );
+      updateNavTheme();
+    }
+
+    /**
+     * 1. Hero: Interactive Before / After Alignment Curtain (Mouse, Touch & Keyboard)
+     */
+    function initAlignmentCurtain() {
+      const stage = document.getElementById('alignment-curtain');
+      if (!stage) return;
+
+      let dragging = false;
+      let currentPercent = 52;
+
+      const setPercent = (pct) => {
+        currentPercent = Math.max(6, Math.min(94, pct));
+        stage.style.setProperty('--split', `${currentPercent.toFixed(2)}%`);
+        stage.setAttribute('aria-valuenow', Math.round(currentPercent));
+      };
+
+      const updateFromClientX = (clientX) => {
+        const rect = stage.getBoundingClientRect();
+        if (!rect.width) return;
+        const pct = ((clientX - rect.left) / rect.width) * 100;
+        setPercent(pct);
+      };
+
+      stage.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        stage.classList.add('is-dragging');
+        if (stage.setPointerCapture) stage.setPointerCapture(e.pointerId);
+        updateFromClientX(e.clientX);
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        updateFromClientX(e.clientX);
+      });
+
+      const stopDrag = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        stage.classList.remove('is-dragging');
+        if (e && stage.releasePointerCapture && stage.hasPointerCapture(e.pointerId)) {
+          stage.releasePointerCapture(e.pointerId);
+        }
+      };
+
+      stage.addEventListener('pointerup', stopDrag);
+      stage.addEventListener('pointercancel', stopDrag);
+
+      stage.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          setPercent(currentPercent - 4);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          setPercent(currentPercent + 4);
+        }
+      });
+
+      // Gentle intro hint glide after Hero opens so user sees the handle is interactive
+      setTimeout(() => {
+        let step = 0;
+        const introFrames = 46;
+        function nudge() {
+          if (dragging) return;
+          step++;
+          const t = step / introFrames;
+          const wave = Math.sin(t * Math.PI * 2) * 7;
+          setPercent(52 + wave);
+          if (step < introFrames) requestAnimationFrame(nudge);
+          else setPercent(52);
+        }
+        requestAnimationFrame(nudge);
+      }, 2150);
+    }
+
+    /**
+     * 2. Section 1 ("The Central Alignment Axis"):
+     *    Vertical Emerald Axis Fills with Scroll & Offset Paragraphs Lock Flush onto Center Line
+     */
+    function initCentralAlignmentAxis() {
+      const axis = document.getElementById('alignment-axis');
+      const fillLine = document.getElementById('axis-rail-fill');
+      const rows = Array.from(document.querySelectorAll('#alignment-axis .axis-row'));
+      if (!axis || !fillLine || !rows.length) return;
+
+      let ticking = false;
+
+      const updateAxis = () => {
+        ticking = false;
+        const rect = axis.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const triggerY = vh * 0.65;
+
+        const progress = Math.max(0, Math.min(1, (triggerY - rect.top) / Math.max(1, rect.height)));
+        fillLine.style.height = `${(progress * 100).toFixed(2)}%`;
+
+        rows.forEach((row) => {
+          const rowRect = row.getBoundingClientRect();
+          const rowCenter = rowRect.top + rowRect.height * 0.5;
+          row.classList.toggle('is-aligned', rowCenter <= vh * 0.72);
+        });
+      };
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateAxis);
+          }
+        },
+        { passive: true }
+      );
+      window.addEventListener('resize', updateAxis);
+      updateAxis();
+    }
+
+    /**
+     * 3. Section 2 ("The Precision Optical Console"):
+     *    Sliding Emerald Tab Pill + Material Morph (Metal / Ceramic / Invisalign Clear Glass / Early)
+     */
+    function initOpticalConsole() {
+      const tabBar = document.getElementById('console-tab-bar');
+      const pill = document.getElementById('console-sliding-pill');
+      const tabs = Array.from(document.querySelectorAll('#console-tab-bar .console-tab-btn'));
+      const textPanes = Array.from(document.querySelectorAll('#section-options .console-text-pane'));
+      const imgPanes = Array.from(document.querySelectorAll('#section-options .console-img-pane'));
+      const opticalFrame = document.getElementById('optical-frame');
+
+      if (!tabBar || !tabs.length) return;
+      let activeIdx = 0;
+
+      const positionPill = (btn) => {
+        if (!pill || !btn) return;
+        if (window.innerWidth < 1024) {
+          // Mobile fallback highlight via inline background on active tab
+          tabs.forEach((t, i) => {
+            if (i === activeIdx) {
+              t.style.backgroundColor = '#10B981';
+            } else {
+              t.style.backgroundColor = 'transparent';
+            }
+          });
+          return;
+        }
+        tabs.forEach((t) => {
+          t.style.backgroundColor = 'transparent';
+        });
+        pill.style.width = `${btn.offsetWidth}px`;
+        pill.style.transform = `translateX(${btn.offsetLeft}px)`;
+      };
+
+      const selectOption = (idx) => {
+        activeIdx = idx;
+        const targetBtn = tabs[idx];
+        const mode = targetBtn.getAttribute('data-mode') || 'metal';
+
+        tabs.forEach((btn, i) => {
+          const isCurrent = i === idx;
+          btn.classList.toggle('is-active', isCurrent);
+          btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+        });
+
+        textPanes.forEach((pane, i) => pane.classList.toggle('is-active', i === idx));
+        imgPanes.forEach((pane, i) => pane.classList.toggle('is-active', i === idx));
+
+        if (opticalFrame) {
+          opticalFrame.setAttribute('data-mode', mode);
+        }
+
+        positionPill(targetBtn);
+      };
+
+      tabs.forEach((btn, i) => {
+        btn.addEventListener('click', () => selectOption(i));
+      });
+
+      window.addEventListener('resize', () => positionPill(tabs[activeIdx]));
+      // Initial layout pass after fonts settle
+      setTimeout(() => selectOption(0), 60);
+    }
+
+    /**
+     * 4. Section 3 ("7 Magnetic Bracket Rows"):
+     *    Tracks mouse coordinates per row for soft radial spotlight
+     */
+    function initMagneticBrackets() {
+      const rows = Array.from(document.querySelectorAll('#section-sdoc .bracket-row'));
+      rows.forEach((row) => {
+        row.addEventListener('mousemove', (e) => {
+          const rect = row.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          row.style.setProperty('--mx', `${x.toFixed(1)}px`);
+          row.style.setProperty('--my', `${y.toFixed(1)}px`);
+        });
+      });
+    }
+
+    /**
+     * 5. Section 4 ("The Stacked Clinical Folio"):
+     *    Subtle Scale/Dim Depth on Underlying Sticky Cards + Vertical Archwire Progress Sync
+     */
+    function initStackedClinicalFolio() {
+      const cards = Array.from(document.querySelectorAll('#folio-stack .folio-card'));
+      const wireFill = document.getElementById('folio-wire-fill');
+      const wireDots = Array.from(document.querySelectorAll('.folio-wire-dot'));
+      if (!cards.length) return;
+
+      let ticking = false;
+
+      const updateStack = () => {
+        ticking = false;
+        let activeIdx = 0;
+
+        cards.forEach((card, i) => {
+          const rect = card.getBoundingClientRect();
+          const stickyTop = 92 + i * 20;
+
+          if (rect.top <= stickyTop + 120) {
+            activeIdx = i;
+          }
+
+          // When the next card glides up over this card, gently scale & soften it
+          const nextCard = cards[i + 1];
+          if (nextCard) {
+            const nextRect = nextCard.getBoundingClientRect();
+            const overlapStart = window.innerHeight * 0.85;
+            const overlapEnd = stickyTop + 20;
+            const progress = Math.max(
+              0,
+              Math.min(1, (overlapStart - nextRect.top) / Math.max(1, overlapStart - overlapEnd))
+            );
+            const scale = 1 - progress * 0.045;
+            const opacity = 1 - progress * 0.34;
+            card.style.transform = `scale(${scale.toFixed(4)})`;
+            card.style.opacity = opacity.toFixed(3);
+          } else {
+            card.style.transform = 'scale(1)';
+            card.style.opacity = '1';
+          }
+        });
+
+        cards.forEach((c, i) => c.classList.toggle('is-current-folio', i === activeIdx));
+
+        if (wireFill) {
+          const pct = (activeIdx / Math.max(1, cards.length - 1)) * 100;
+          wireFill.style.height = `${pct.toFixed(1)}%`;
+        }
+
+        wireDots.forEach((dot, i) => {
+          dot.classList.toggle('is-lit', i <= activeIdx);
+        });
+      };
+
+      wireDots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+          const targetCard = cards[i];
+          if (!targetCard) return;
+          const y = targetCard.getBoundingClientRect().top + window.scrollY - 104;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        });
+      });
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateStack);
+          }
+        },
+        { passive: true }
+      );
+      updateStack();
+    }
+
+    /**
+     * 6. Section 5 ("The Straightening Tiles"):
+     *    Clicking tilted criteria tiles straightens them to 0deg and fills horizontal alignment bar
+     */
+    function initStraighteningTiles() {
+      const tiles = Array.from(document.querySelectorAll('#section-benefit .straighten-tile'));
+      const barFill = document.getElementById('alignment-bar-fill');
+      const counterEl = document.getElementById('benefit-counter');
+      const ctaBtn = document.getElementById('benefit-cta');
+      if (!tiles.length) return;
+
+      const updateAlignmentBar = () => {
+        const selected = tiles.filter((t) => t.classList.contains('is-straightened')).length;
+        const ratio = selected / tiles.length;
+        if (barFill) barFill.style.width = `${(ratio * 100).toFixed(1)}%`;
+        if (counterEl) counterEl.textContent = `${selected} / ${tiles.length}`;
+        if (ctaBtn) ctaBtn.style.setProperty('--cta-glow', ratio.toFixed(2));
+      };
+
+      tiles.forEach((tile) => {
+        tile.addEventListener('click', () => {
+          const active = tile.classList.toggle('is-straightened');
+          tile.setAttribute('aria-pressed', active ? 'true' : 'false');
+          updateAlignmentBar();
+        });
+      });
+
+      updateAlignmentBar();
+    }
+
+    /**
+     * 7. Section 6 ("The Precision Bracket Accordion"):
+     *    Single-open editorial accordion with [ + ] -> [ — ] orthodontic bracket icon
+     */
+    function initPrecisionBracketAccordion() {
+      const items = Array.from(document.querySelectorAll('#bracket-accordion .faq-item'));
+      if (!items.length) return;
+
+      items.forEach((item) => {
+        const btn = item.querySelector('.faq-trigger');
+        if (!btn) return;
+
+        btn.addEventListener('click', () => {
+          const isOpen = item.classList.contains('is-open');
+
+          items.forEach((other) => {
+            other.classList.remove('is-open');
+            const otherBtn = other.querySelector('.faq-trigger');
+            if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+          });
+
+          if (!isOpen) {
+            item.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    }
+
+    /**
+     * 8. Section 7 ("The Unified Consultation Console + Interactive Age Switcher"):
+     *    Sliding Child/Teen/Adult selector, clipboard copy, inline validation, confirmation morph
+     */
+    function initUnifiedConsultationConsole() {
+      const ageButtons = Array.from(document.querySelectorAll('#age-switcher .age-option-btn'));
+      const ageSlider = document.getElementById('age-slider-pill');
+      const ageHidden = document.getElementById('patient-age-value');
+      const form = document.getElementById('orthodontic-form');
+      const errorBox = document.getElementById('form-error-msg');
+      const inputPanel = document.getElementById('form-input-panel');
+      const confirmPanel = document.getElementById('form-confirm-panel');
+      const resetBtn = document.getElementById('reset-form-btn');
+      const copyTriggers = Array.from(document.querySelectorAll('.copy-trigger'));
+
+      // Segmented Patient Age Switcher (Child / Teen / Adult)
+      const selectAge = (idx) => {
+        ageButtons.forEach((btn, i) => {
+          const selected = i === idx;
+          btn.classList.toggle('is-selected', selected);
+          btn.setAttribute('aria-checked', selected ? 'true' : 'false');
+          if (selected && ageHidden) {
+            ageHidden.value = btn.getAttribute('data-age-val') || 'Adult';
+          }
+        });
+        if (ageSlider) {
+          ageSlider.style.transform = `translateX(${idx * 100}%)`;
+        }
+      };
+
+      ageButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => selectAge(idx));
+      });
+      // Default Adult (index 2)
+      selectAge(2);
+
+      // Copy buttons using iframe-safe document.execCommand('copy')
+      copyTriggers.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const text = btn.getAttribute('data-copy');
+          if (!text) return;
+          try {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            const pill = btn.querySelector('.copy-pill');
+            if (pill) {
+              pill.classList.add('is-shown');
+              setTimeout(() => pill.classList.remove('is-shown'), 1600);
+            }
+          } catch (err) {
+            console.error('Copy error:', err);
+          }
+        });
+      });
+
+      if (!form || !inputPanel || !confirmPanel) return;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('full-name');
+        const phoneInput = document.getElementById('phone-number');
+        const fullName = nameInput ? nameInput.value.trim() : '';
+        const phone = phoneInput ? phoneInput.value.trim() : '';
+
+        if (!fullName || !phone) {
+          if (errorBox) {
+            errorBox.textContent = 'Please enter your Full Name and Phone Number.';
+            errorBox.classList.remove('hidden');
+          }
+          return;
+        }
+
+        if (errorBox) errorBox.classList.add('hidden');
+        inputPanel.classList.add('is-hidden-morph');
+        confirmPanel.classList.remove('is-hidden-morph');
+        requestAnimationFrame(() => {
+          confirmPanel.classList.add('is-confirmed');
+        });
+        form.reset();
+        selectAge(2);
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          confirmPanel.classList.remove('is-confirmed');
+          confirmPanel.classList.add('is-hidden-morph');
+          inputPanel.classList.remove('is-hidden-morph');
+        });
+      }
+    }
+
+    /**
+     * Global Scroll Reveal Observer
+     */
+    function initScrollReveals() {
+      const elements = document.querySelectorAll('.reveal-up');
+      if (!elements.length) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      elements.forEach((el) => observer.observe(el));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initAlignmentPreloader();
+      initAdaptiveNavbar();
+      initAlignmentCurtain();
+      initCentralAlignmentAxis();
+      initOpticalConsole();
+      initMagneticBrackets();
+      initStackedClinicalFolio();
+      initStraighteningTiles();
+      initPrecisionBracketAccordion();
+      initUnifiedConsultationConsole();
+      initScrollReveals();
+    });
+  </script>
+</body>
+</html>
