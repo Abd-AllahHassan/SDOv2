@@ -200,12 +200,20 @@
     }
 
     /* ==========================================================================
-       1. HERO SECTION — "THE INTERACTIVE BEFORE / AFTER ALIGNMENT CURTAIN"
+       1. HERO SECTION — "THE ARCHITECTURAL STUDIO SHOWCASE"
+          Refined Editorial Split + Seamless 3D Studio Frame + Subtle Tilt & Pedestal
        ========================================================================== */
+    .hero-ambient-grid {
+      background-image:
+        linear-gradient(90deg, rgba(11, 44, 61, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at 74% 46%, rgba(16, 185, 129, 0.12) 0%, rgba(236, 247, 253, 0.45) 38%, transparent 68%);
+      background-size: 25% 100%, 100% 100%;
+    }
+
     .align-line-mask {
       display: block;
       overflow: hidden;
-      padding-bottom: 0.1em;
+      padding-bottom: 0.12em;
       margin-bottom: -0.08em;
     }
 
@@ -227,6 +235,29 @@
       transform: translateY(0%) rotate(0deg);
     }
 
+    .hero-straighten-accent {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-straighten-rule {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0.04em;
+      height: 2.5px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #059669 0%, #10B981 60%, #34D399 100%);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.55);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.9s var(--ease-out-expo) 0.58s;
+    }
+
+    body.hero-ready .hero-straighten-rule {
+      transform: scaleX(1);
+    }
+
     .hero-fade-up {
       opacity: 0;
       transform: translateY(18px);
@@ -238,114 +269,277 @@
       transform: translateY(0);
     }
 
-    .hero-delay-sub     { transition-delay: 0.36s; }
-    .hero-delay-ctas    { transition-delay: 0.46s; }
-    .hero-delay-curtain { transition-delay: 0.20s; }
-    .hero-delay-trust   { transition-delay: 0.56s; }
+    .hero-delay-sub      { transition-delay: 0.34s; }
+    .hero-delay-ctas     { transition-delay: 0.44s; }
+    .hero-delay-showcase { transition-delay: 0.18s; }
+    .hero-delay-trust    { transition-delay: 0.54s; }
 
-    /* Interactive Before / After Draggable Alignment Curtain */
-    .curtain-stage {
-      --split: 52%;
+    /* Architectural Studio Showcase Stage (Right Column) */
+    .hero-studio-perspective {
+      perspective: 1200px;
+    }
+
+    .hero-studio-frame {
+      --rx: 0deg;
+      --ry: 0deg;
+      --gx: 50%;
+      --gy: 50%;
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 4.6;
-      max-height: 540px;
-      border-radius: 1.5rem;
-      overflow: hidden;
-      user-select: none;
-      touch-action: none;
-      cursor: ew-resize;
-      background-color: #0B2C3D;
-      border: 1px solid rgba(11, 44, 61, 0.14);
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 10px;
+      border-radius: 1.85rem;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(236, 247, 253, 0.55) 48%,
+        rgba(11, 44, 61, 0.08) 100%
+      );
+      border: 1px solid rgba(11, 44, 61, 0.11);
       box-shadow:
-        0 30px 64px -24px rgba(11, 44, 61, 0.28),
-        0 14px 28px -12px rgba(5, 150, 105, 0.18);
+        0 34px 70px -26px rgba(11, 44, 61, 0.24),
+        0 16px 34px -16px rgba(5, 150, 105, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: box-shadow 0.45s ease, border-color 0.45s ease;
+    }
+
+    .hero-studio-frame:hover {
+      border-color: rgba(5, 150, 105, 0.36);
+      box-shadow:
+        0 38px 78px -24px rgba(11, 44, 61, 0.28),
+        0 18px 40px -14px rgba(16, 185, 129, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    .hero-studio-frame.is-dragover {
+      border-color: #10B981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25), 0 32px 64px -20px rgba(11, 44, 61, 0.3);
+    }
+
+    .hero-studio-inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.85;
+      max-height: 550px;
+      border-radius: 1.3rem;
+      overflow: hidden;
+      background: linear-gradient(180deg, #CFE3EF 0%, #DFEEF7 65%, #D3E6F1 100%);
       contain: layout paint;
     }
 
-    .curtain-layer {
-      position: absolute;
-      inset: 0;
-    }
-
-    .curtain-layer img {
+    .hero-studio-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      pointer-events: none;
+      object-position: center;
+      display: block;
+      transform: scale(1.015);
+      transition: transform 1.1s var(--ease-out-expo);
     }
 
-    .curtain-before-clip {
-      clip-path: inset(0 calc(100% - var(--split)) 0 0);
-      will-change: clip-path;
+    .hero-studio-frame:hover .hero-studio-inner img {
+      transform: scale(1.035);
     }
 
-    .curtain-divider-line {
+    /* Subtle luminous calibration line synchronized with the image's 50% BEFORE/AFTER split */
+    .hero-calibration-beam {
       position: absolute;
       top: 0;
       bottom: 0;
-      left: var(--split);
-      width: 2px;
+      left: 50%;
+      width: 1.5px;
       transform: translateX(-50%);
-      background-color: #10B981;
-      box-shadow: 0 0 18px rgba(16, 185, 129, 0.92), 0 0 4px #34D399;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(16, 185, 129, 0.55) 18%,
+        rgba(52, 211, 153, 0.85) 50%,
+        rgba(16, 185, 129, 0.45) 82%,
+        transparent 100%
+      );
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.55);
+      opacity: 0.55;
       pointer-events: none;
-      z-index: 10;
+      z-index: 6;
+      transition: opacity 0.4s ease;
     }
 
-    .curtain-handle {
+    .hero-studio-frame:hover .hero-calibration-beam {
+      opacity: 0.92;
+    }
+
+    /* Subtle traveling pulse dot gliding gently along the center split axis */
+    .hero-calibration-pulse {
       position: absolute;
-      top: 50%;
-      left: var(--split);
+      left: 50%;
+      top: 22%;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
       transform: translate(-50%, -50%);
-      width: 48px;
-      height: 48px;
-      border-radius: 9999px;
-      background-color: #0B2C3D;
-      border: 2px solid #34D399;
-      color: #DFF1FA;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow:
-        0 0 0 6px rgba(16, 185, 129, 0.18),
-        0 12px 28px rgba(11, 44, 61, 0.45);
-      z-index: 12;
-      transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease;
+      background-color: #34D399;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.95), 0 0 0 4px rgba(16, 185, 129, 0.22);
+      pointer-events: none;
+      z-index: 7;
+      animation: calibrateGlide 4.8s ease-in-out infinite;
     }
 
-    .curtain-stage.is-dragging .curtain-handle {
-      transform: translate(-50%, -50%) scale(1.08);
-      box-shadow:
-        0 0 0 10px rgba(16, 185, 129, 0.28),
-        0 14px 32px rgba(11, 44, 61, 0.52);
+    @keyframes calibrateGlide {
+      0%, 100% { top: 24%; opacity: 0.45; }
+      50%      { top: 72%; opacity: 1; }
     }
 
-    .curtain-pill {
+    /* Subtle glass specular highlight following cursor */
+    .hero-studio-sheen {
       position: absolute;
-      bottom: 18px;
-      padding: 6px 12px;
-      border-radius: 9999px;
-      background-color: rgba(11, 44, 61, 0.80);
-      border: 1px solid rgba(223, 241, 250, 0.18);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #DFF1FA;
+      inset: 0;
       pointer-events: none;
       z-index: 8;
+      opacity: 0;
+      background: radial-gradient(
+        340px circle at var(--gx) var(--gy),
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(52, 211, 153, 0.08) 38%,
+        transparent 72%
+      );
+      transition: opacity 0.4s ease;
     }
 
-    /* Architectural Trust Bar with crisp 1px vertical dividers */
-    .trust-bar-architectural {
-      border-top: 1px solid rgba(11, 44, 61, 0.13);
-      border-bottom: 1px solid rgba(11, 44, 61, 0.13);
+    .hero-studio-frame:hover .hero-studio-sheen {
+      opacity: 1;
+    }
+
+    /* Minimal architectural corner brackets on the outer bezel */
+    .studio-corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      z-index: 9;
+      border-color: rgba(5, 150, 105, 0.42);
+      transition: border-color 0.4s ease, transform 0.45s var(--ease-out-expo);
+    }
+
+    .studio-corner-tl { top: -3px; left: -3px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: 6px; }
+    .studio-corner-tr { top: -3px; right: -3px; border-top: 2px solid; border-right: 2px solid; border-top-right-radius: 6px; }
+    .studio-corner-bl { bottom: -3px; left: -3px; border-bottom: 2px solid; border-left: 2px solid; border-bottom-left-radius: 6px; }
+    .studio-corner-br { bottom: -3px; right: -3px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 6px; }
+
+    .hero-studio-frame:hover .studio-corner {
+      border-color: #10B981;
+    }
+
+    /* Discreet hover-only image picker so user can drop/preview their saved image immediately */
+    .studio-swap-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 15;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.3s ease, transform 0.3s var(--ease-out-expo), background-color 0.25s ease;
+    }
+
+    .hero-studio-frame:hover .studio-swap-btn,
+    .studio-swap-btn:focus-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Grounding Architectural Pedestal Base under Hero Studio Showcase */
+    .hero-pedestal-base {
+      position: relative;
+      width: 78%;
+      max-width: 390px;
+      margin: 14px auto 0;
+      height: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .hero-pedestal-glow {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      height: 36px;
+      border-radius: 9999px;
+      background: radial-gradient(
+        ellipse at 50% 80%,
+        rgba(5, 150, 105, 0.32) 0%,
+        rgba(16, 185, 129, 0.12) 52%,
+        transparent 78%
+      );
+      filter: blur(10px);
+    }
+
+    .hero-pedestal-beam {
+      width: 84%;
+      height: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(5, 150, 105, 0.55) 20%,
+        #10B981 50%,
+        rgba(5, 150, 105, 0.55) 80%,
+        transparent 100%
+      );
+      box-shadow: 0 0 12px rgba(5, 150, 105, 0.55);
+    }
+
+    .hero-pedestal-plate {
+      width: 100%;
+      height: 7px;
+      margin-top: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 44, 61, 0.15) 0%,
+        rgba(11, 44, 61, 0.05) 100%
+      );
+      border: 1px solid rgba(5, 150, 105, 0.24);
+    }
+
+    /* Upgraded Floating Architectural Trust Bar */
+    .trust-bar-dock {
+      background-color: rgba(236, 247, 253, 0.82);
+      border: 1px solid rgba(11, 44, 61, 0.10);
+      box-shadow:
+        0 18px 40px -22px rgba(11, 44, 61, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .trust-check-pill {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(5, 150, 105, 0.10);
+      border: 1px solid rgba(5, 150, 105, 0.24);
+      color: #059669;
+      transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .trust-bar-cell:hover .trust-check-pill {
+      background-color: #059669;
+      color: #ECF7FD;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.55);
     }
 
     @media (min-width: 1024px) {
       .trust-bar-cell + .trust-bar-cell {
-        border-left: 1px solid rgba(11, 44, 61, 0.13);
+        border-left: 1px solid rgba(11, 44, 61, 0.10);
       }
     }
 
@@ -432,12 +626,12 @@
     @media (max-width: 1023px) {
       .axis-rail-track {
         left: 16px;
-        transform: none;
+        transform: translateX(-50%);
       }
 
       .axis-rail-fill {
         left: 16px;
-        transform: scaleY(var(--axis-progress));
+        transform: translateX(-50%) scaleY(var(--axis-progress));
       }
 
       .axis-row[data-offset="left"] .axis-card,
@@ -655,35 +849,69 @@
 
     /* ==========================================================================
        5. SECTION 4: TREATMENT PROCESS — "THE STACKED CLINICAL FOLIO"
-          PERFORMANCE FIX: GPU scaleY wire + viewport-gated batched transforms
+          FIXED: Opaque Solid Deck (No Ghost Text Bleed) + Uniform Height + Exact Archwire Sync
        ========================================================================== */
     .folio-stack-wrapper {
       position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .folio-stack-wrapper {
+        gap: 3.5rem;
+      }
     }
 
     .folio-card {
+      --folio-dim: 0;
       position: sticky;
-      top: calc(92px + var(--card-idx) * 20px);
+      top: calc(92px + var(--card-idx) * 18px);
+      z-index: calc(10 + var(--card-idx));
       background-color: #0E3448;
       border: 1px solid rgba(223, 241, 250, 0.14);
       border-radius: 1.5rem;
       overflow: hidden;
       transform-origin: center top;
       box-shadow: 0 28px 64px -18px rgba(4, 18, 27, 0.65);
-      will-change: transform, opacity;
+      will-change: transform;
       transition: border-color 0.4s ease;
     }
 
-    .folio-card.is-current-folio {
-      border-color: rgba(52, 211, 153, 0.42);
+    /* Opaque dimming veil dims stacked cards cleanly without letting underlying text bleed through */
+    .folio-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: #071D29;
+      opacity: var(--folio-dim);
+      pointer-events: none;
+      z-index: 5;
     }
 
-    /* Side Vertical Archwire Indicator (01 -> 05) using GPU scaleY */
-    .folio-wire-track {
+    .folio-card.is-current-folio {
+      border-color: rgba(52, 211, 153, 0.48);
+    }
+
+    /* Side Vertical Archwire Indicator (01 -> 05) — Pixel-centered through every dot */
+    .folio-wire-rail {
       position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .folio-wire-track {
+      position: absolute;
+      left: 5px;
+      top: 8px;
+      bottom: 8px;
       width: 2px;
-      background-color: rgba(223, 241, 250, 0.14);
+      transform: translateX(-50%);
+      background-color: rgba(223, 241, 250, 0.16);
       border-radius: 9999px;
+      z-index: 1;
     }
 
     .folio-wire-fill {
@@ -696,32 +924,38 @@
       background-color: #10B981;
       box-shadow: 0 0 12px rgba(16, 185, 129, 0.85);
       border-radius: 9999px;
-      transition: transform 0.35s var(--ease-out-expo);
       will-change: transform;
     }
 
     .folio-wire-dot {
       position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
+      height: 16px;
       cursor: pointer;
     }
 
     .folio-wire-dot-circle {
       width: 10px;
       height: 10px;
+      flex-shrink: 0;
       border-radius: 9999px;
       background-color: #0B2C3D;
-      border: 1.5px solid rgba(223, 241, 250, 0.3);
-      transition: all 0.38s var(--ease-out-expo);
+      border: 1.5px solid rgba(223, 241, 250, 0.35);
+      transition:
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        transform 0.38s var(--ease-out-expo);
     }
 
     .folio-wire-dot.is-lit .folio-wire-dot-circle {
       background-color: #34D399;
       border-color: #34D399;
       box-shadow: 0 0 12px rgba(52, 211, 153, 0.9);
-      transform: scale(1.2);
+      transform: scale(1.22);
     }
 
     .folio-wire-dot.is-lit .folio-wire-dot-label {
@@ -1067,21 +1301,24 @@
 
   <main>
     <!-- =======================================================================
-         1. HERO SECTION — "THE INTERACTIVE BEFORE / AFTER ALIGNMENT CURTAIN"
+         1. HERO SECTION — "THE ARCHITECTURAL STUDIO SHOWCASE"
          ======================================================================= -->
     <section
       id="section-hero"
       data-theme="light"
-      class="matte-grain relative min-h-screen bg-[#DFF1FA] text-[#0B2C3D] pt-24 pb-10 flex flex-col justify-between overflow-hidden"
+      class="matte-grain hero-ambient-grid relative min-h-screen bg-[#DFF1FA] text-[#0B2C3D] pt-24 pb-10 flex flex-col justify-between overflow-hidden"
     >
-      <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 my-auto py-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <!-- Left Side: Straightening Headline + Exact Subheadline + 3 CTAs -->
-          <div class="lg:col-span-6">
-            <h1 class="font-display font-semibold text-4xl sm:text-5xl lg:text-[3.45rem] leading-[1.1] tracking-tight text-[#0B2C3D]">
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 my-auto py-8 lg:py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Left Side: Balanced Editorial Headline + Exact Subheadline + Harmonized CTAs -->
+          <div class="lg:col-span-6 xl:col-span-6">
+            <h1 class="font-display font-semibold text-4xl sm:text-5xl lg:text-[3.55rem] leading-[1.08] tracking-[-0.02em] text-[#0B2C3D]">
               <span class="align-line-mask">
                 <span class="align-line-inner align-tilt-1">
-                  <span class="text-[#059669]">Straighten Your Smile</span>
+                  <span class="hero-straighten-accent text-[#059669]">
+                    Straighten Your Smile
+                    <span class="hero-straighten-rule" aria-hidden="true"></span>
+                  </span>
                 </span>
               </span>
               <span class="align-line-mask">
@@ -1092,7 +1329,7 @@
               </span>
             </h1>
 
-            <p class="hero-fade-up hero-delay-sub mt-6 text-base sm:text-lg leading-relaxed text-[#0B2C3D]/82 max-w-xl">
+            <p class="hero-fade-up hero-delay-sub mt-7 text-base sm:text-lg leading-relaxed text-[#0B2C3D]/82 max-w-xl">
               From traditional braces to Invisalign clear aligners,
               <strong class="font-semibold text-[#0B2C3D]">
                 Specialized Dental &amp; Orthodontics Center in Al Mushrif
@@ -1100,122 +1337,244 @@
               helps patients of all ages achieve healthier, more confident smiles.
             </p>
 
-            <div class="hero-fade-up hero-delay-ctas mt-8 flex flex-wrap items-center gap-3.5">
+            <!-- Primary CTA + Harmonized Secondary Contact Row -->
+            <div class="hero-fade-up hero-delay-ctas mt-9 flex flex-col items-start gap-3.5">
               <a
                 href="#section-contact"
-                class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#059669] text-[#ECF7FD] font-display font-medium text-sm sm:text-base shadow-[0_14px_30px_rgba(5,150,105,0.28)] hover:bg-[#0B2C3D] transition-colors"
+                class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-[#059669] text-[#ECF7FD] font-display font-medium text-sm sm:text-base shadow-[0_16px_34px_-8px_rgba(5,150,105,0.42)] hover:bg-[#0B2C3D] transition-colors"
               >
-                <span class="w-2.5 h-2.5 rounded-full bg-[#34D399] shadow-[0_0_8px_rgba(52,211,153,0.9)]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#34D399] shadow-[0_0_10px_rgba(52,211,153,0.95)]"></span>
                 Book Your Free Orthodontic Consultation
               </a>
 
-              <a
-                href="tel:+971024439688"
-                class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#ECF7FD] border border-[#0B2C3D]/15 text-[#0B2C3D] font-display font-medium text-sm hover:border-[#059669] transition-colors"
-              >
-                <svg class="w-4 h-4 text-[#059669]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-                Call Now: +971 02 443 9688
-              </a>
+              <div class="flex flex-wrap items-center gap-3">
+                <a
+                  href="tel:+971024439688"
+                  class="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-[#ECF7FD]/95 border border-[#0B2C3D]/14 text-[#0B2C3D] font-display font-medium text-sm hover:border-[#059669] transition-colors shadow-[0_8px_20px_-12px_rgba(11,44,61,0.18)]"
+                >
+                  <svg class="w-4 h-4 text-[#059669]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                  Call Now: +971 02 443 9688
+                </a>
 
-              <a
-                href="https://wa.me/971501556260"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-transparent border border-[#0B2C3D]/22 text-[#0B2C3D] font-display font-medium text-sm hover:bg-[#ECF7FD] hover:border-[#059669] transition-colors"
-              >
-                <svg class="w-4 h-4 text-[#059669]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                </svg>
-                WhatsApp Us
-              </a>
+                <a
+                  href="https://wa.me/971501556260"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-[#ECF7FD]/55 border border-[#0B2C3D]/18 text-[#0B2C3D] font-display font-medium text-sm hover:bg-[#ECF7FD] hover:border-[#059669] transition-colors"
+                >
+                  <svg class="w-4 h-4 text-[#059669]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                  </svg>
+                  WhatsApp Us
+                </a>
+              </div>
             </div>
           </div>
 
-          <!-- Right Side: Interactive Draggable Before / After Alignment Curtain -->
-          <div class="lg:col-span-6 hero-fade-up hero-delay-curtain">
-            <div
-              id="alignment-curtain"
-              class="curtain-stage"
-              role="slider"
-              tabindex="0"
-              aria-label="Before and after orthodontic smile comparison slider"
-              aria-valuemin="5"
-              aria-valuemax="95"
-              aria-valuenow="52"
-            >
-              <!-- Base Layer: After (Aligned Smile) -->
-              <div class="curtain-layer">
-                <img
-                  src="assets/sdo/split-ortho-2-after.webp"
-                  alt="Aligned confident smile after orthodontic treatment"
-                  loading="eager"
-                  fetchpriority="high"
-                  decoding="async"
-                  onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0B2C3D]/45 via-transparent to-transparent"></div>
-                <span class="curtain-pill right-5">After</span>
-              </div>
+          <!-- Right Side: Architectural 3D Before / After Studio Showcase + Pedestal -->
+          <div class="lg:col-span-6 xl:col-span-6 hero-fade-up hero-delay-showcase hero-studio-perspective">
+            <div id="hero-studio-frame" class="hero-studio-frame">
+              <!-- Minimal Architectural Corner Brackets -->
+              <span class="studio-corner studio-corner-tl" aria-hidden="true"></span>
+              <span class="studio-corner studio-corner-tr" aria-hidden="true"></span>
+              <span class="studio-corner studio-corner-bl" aria-hidden="true"></span>
+              <span class="studio-corner studio-corner-br" aria-hidden="true"></span>
 
-              <!-- Clipped Layer: Before (During / Before Orthodontic Care) -->
-              <div class="curtain-layer curtain-before-clip">
-                <img
-                  src="assets/sdo/split-ortho-2-before.webp"
-                  alt="Orthodontic assessment and alignment preparation"
-                  loading="eager"
-                  fetchpriority="high"
-                  decoding="async"
-                  onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
-                />
-                <div class="absolute inset-0 bg-[#0B2C3D]/15"></div>
-                <span class="curtain-pill left-5">Before</span>
-              </div>
-
-              <!-- Luminous Emerald Divider Line & Drag Handle -->
-              <div class="curtain-divider-line" aria-hidden="true"></div>
-              <div class="curtain-handle" aria-hidden="true">
-                <svg class="w-5 h-5 text-[#34D399]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3M16 9l3 3-3 3" />
+              <!-- Discreet Hover-Only Image Upload/Preview Trigger (for instant local testing) -->
+              <label
+                class="studio-swap-btn cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0B2C3D]/78 text-[#DFF1FA] border border-[#34D399]/35 font-mono text-[10px] tracking-[0.12em] uppercase hover:bg-[#0B2C3D]"
+                title="Drop or select ortho-hero-studio.jpg to preview"
+              >
+                <svg class="w-3.5 h-3.5 text-[#34D399]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
+                <span>Swap Image</span>
+                <input id="hero-studio-upload" type="file" accept="image/*" class="hidden" />
+              </label>
+
+              <div class="hero-studio-inner">
+                <!-- Local Studio Render: Save the generated image to assets/sdo/ortho-hero-studio.jpg -->
+                <img
+                  id="hero-studio-img"
+                  src="assets/sdo/ortho-hero-studio.jpg"
+                  alt="Before and After 3D architectural orthodontic alignment showcase at SDO Center"
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+
+                <!-- Seamless Architectural SVG Fallback (Displayed automatically if local image is not yet placed) -->
+                <svg
+                  id="hero-studio-svg-fallback"
+                  class="hidden w-full h-full block"
+                  viewBox="0 0 480 580"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  role="img"
+                  aria-label="Before and After orthodontic alignment studio sculpture"
+                >
+                  <defs>
+                    <linearGradient id="studioBg" x1="240" y1="0" x2="240" y2="580" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#D4E6F2" />
+                      <stop offset="68%" stop-color="#E5F2FA" />
+                      <stop offset="100%" stop-color="#C9DFEE" />
+                    </linearGradient>
+                    <linearGradient id="archDepth" x1="240" y1="70" x2="240" y2="410" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#0B2C3D" stop-opacity="0.22" />
+                      <stop offset="60%" stop-color="#0B2C3D" stop-opacity="0.62" />
+                      <stop offset="100%" stop-color="#0E3448" stop-opacity="0.85" />
+                    </linearGradient>
+                    <linearGradient id="pedestalTop" x1="56" y1="418" x2="424" y2="418" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#A8C4D6" />
+                      <stop offset="48%" stop-color="#ECF7FD" />
+                      <stop offset="100%" stop-color="#CFE4F2" />
+                    </linearGradient>
+                    <linearGradient id="glassTooth" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.68" />
+                      <stop offset="50%" stop-color="#9CBAD0" stop-opacity="0.32" />
+                      <stop offset="100%" stop-color="#0B2C3D" stop-opacity="0.22" />
+                    </linearGradient>
+                    <linearGradient id="pearlTooth" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FFFFFF" />
+                      <stop offset="62%" stop-color="#ECF7FD" />
+                      <stop offset="100%" stop-color="#BAE6FD" />
+                    </linearGradient>
+                    <radialGradient id="afterAura" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#34D399" stop-opacity="0.34" />
+                      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.16" />
+                      <stop offset="100%" stop-color="#DFF1FA" stop-opacity="0" />
+                    </radialGradient>
+                    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+                      <feGaussianBlur stdDeviation="7" result="b" />
+                      <feMerge>
+                        <feMergeNode in="b" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <!-- Studio Backdrop -->
+                  <rect width="480" height="580" fill="url(#studioBg)" />
+
+                  <!-- Architectural Arched Niche -->
+                  <path d="M138 412V196C138 118 184 72 240 72C296 72 342 118 342 196V412H138Z" fill="#EDF7FC" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2" />
+                  <path d="M172 412V208C172 148 202 112 240 112C278 112 308 148 308 208V412H172Z" fill="url(#archDepth)" />
+                  <path d="M196 412V226C196 184 215 156 240 156C265 156 284 184 284 226V412H196Z" fill="#0B2C3D" fill-opacity="0.78" />
+
+                  <!-- Soft Luminous Halo Behind Aligned Right Side -->
+                  <ellipse cx="330" cy="300" rx="130" ry="120" fill="url(#afterAura)" />
+
+                  <!-- Circular Architectural Pedestal -->
+                  <ellipse cx="240" cy="434" rx="188" ry="44" fill="#0B2C3D" />
+                  <ellipse cx="240" cy="426" rx="188" ry="42" fill="url(#pedestalTop)" stroke="#059669" stroke-opacity="0.35" stroke-width="1.5" />
+                  <ellipse cx="240" cy="424" rx="170" ry="35" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.2" />
+
+                  <!-- Calibration Orbits -->
+                  <ellipse cx="240" cy="316" rx="194" ry="52" transform="rotate(-11 240 316)" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.2" />
+                  <ellipse cx="240" cy="306" rx="164" ry="44" transform="rotate(9 240 306)" stroke="#0B2C3D" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="4 6" />
+
+                  <!-- LEFT HALF (BEFORE): Sculptural Translucent Misaligned Teeth -->
+                  <g opacity="0.92">
+                    <path d="M84 256C84 236 106 232 120 242C132 234 150 240 148 262C146 288 140 318 134 368C132 380 122 382 119 368L114 334L107 372C104 384 94 382 92 368C88 326 84 284 84 256Z" fill="url(#glassTooth)" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="1.4" transform="rotate(-8 116 300)" />
+                    <path d="M138 248C138 230 162 228 174 238C186 232 198 242 195 264C192 292 186 334 180 374C178 384 168 384 166 372L161 334L154 374C152 384 143 382 142 370C140 330 138 282 138 248Z" fill="url(#glassTooth)" stroke="#FFFFFF" stroke-opacity="0.86" stroke-width="1.4" transform="rotate(7 166 300)" />
+                    <path d="M190 258C190 242 214 238 228 248C238 256 238 282 234 304C230 326 226 356 220 370C216 380 206 378 203 366L194 316C190 294 190 272 190 258Z" fill="url(#glassTooth)" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="1.4" transform="rotate(-6 212 308)" />
+                  </g>
+
+                  <!-- RIGHT HALF (AFTER): Luminous Aligned Pearlescent Teeth + Emerald Brackets & Archwire -->
+                  <g filter="url(#softGlow)">
+                    <path d="M245 256C245 238 260 232 273 232C286 232 299 240 299 258V300C299 316 293 348 288 370C285 380 276 380 274 368L271 332L265 368C262 380 253 378 251 366C247 340 245 312 245 256Z" fill="url(#pearlTooth)" stroke="#FFFFFF" stroke-width="1.4" />
+                    <path d="M303 254C303 236 318 232 330 232C343 232 356 240 356 258V298C356 314 350 344 345 366C342 376 334 376 331 364L328 330L322 364C320 376 311 374 309 362C305 338 303 310 303 254Z" fill="url(#pearlTooth)" stroke="#FFFFFF" stroke-width="1.4" />
+                    <path d="M360 258C360 242 373 236 384 238C396 240 406 248 406 264V298C406 314 400 340 395 360C392 370 384 370 382 358L378 328L372 358C370 368 362 366 361 356C360 334 360 308 360 258Z" fill="url(#pearlTooth)" stroke="#FFFFFF" stroke-width="1.4" />
+                  </g>
+
+                  <!-- Precision Silver Archwire & Emerald Orthodontic Brackets -->
+                  <path d="M240 282C296 282 358 278 416 268" stroke="#0B2C3D" stroke-opacity="0.45" stroke-width="3.2" stroke-linecap="round" />
+                  <path d="M240 282C296 282 358 278 416 268" stroke="#ECF7FD" stroke-width="1.6" stroke-linecap="round" />
+                  <rect x="262" y="272" width="18" height="18" rx="4" fill="#059669" stroke="#34D399" stroke-width="1.5" />
+                  <rect x="268" y="278" width="6" height="6" rx="1.5" fill="#ECF7FD" />
+                  <rect x="320" y="271" width="18" height="18" rx="4" fill="#059669" stroke="#34D399" stroke-width="1.5" />
+                  <rect x="326" y="277" width="6" height="6" rx="1.5" fill="#ECF7FD" />
+                  <rect x="374" y="267" width="17" height="17" rx="4" fill="#059669" stroke="#34D399" stroke-width="1.5" />
+                  <rect x="380" y="273" width="5.5" height="5.5" rx="1.5" fill="#ECF7FD" />
+
+                  <!-- Right Side Minimal Calibration Scale Ticks -->
+                  <g stroke="#0B2C3D" stroke-opacity="0.28" stroke-width="1">
+                    <line x1="448" y1="210" x2="448" y2="360" />
+                    <line x1="438" y1="210" x2="448" y2="210" />
+                    <line x1="442" y1="240" x2="448" y2="240" />
+                    <line x1="438" y1="270" x2="448" y2="270" />
+                    <line x1="442" y1="300" x2="448" y2="300" />
+                    <line x1="438" y1="330" x2="448" y2="330" />
+                    <line x1="442" y1="360" x2="448" y2="360" />
+                  </g>
+
+                  <!-- Clean Studio Labels matching the 3D Render -->
+                  <text x="128" y="536" text-anchor="middle" fill="#0B2C3D" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="18" letter-spacing="0.16em">BEFORE</text>
+                  <text x="352" y="536" text-anchor="middle" fill="#059669" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="18" letter-spacing="0.16em">AFTER</text>
+                </svg>
+
+                <!-- Luminous Emerald Center Split Calibration Beam + Gentle Pulse -->
+                <div class="hero-calibration-beam" aria-hidden="true"></div>
+                <div class="hero-calibration-pulse" aria-hidden="true"></div>
+
+                <!-- Cursor-Reactive Glass Specular Sheen -->
+                <div class="hero-studio-sheen" aria-hidden="true"></div>
               </div>
+            </div>
+
+            <!-- Illuminated Architectural Pedestal Base Grounding the Showcase -->
+            <div class="hero-pedestal-base" aria-hidden="true">
+              <div class="hero-pedestal-glow"></div>
+              <div class="hero-pedestal-beam"></div>
+              <div class="hero-pedestal-plate"></div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Trust Bar: Calm Architectural Strip with Crisp 1px Vertical Dividers -->
+      <!-- Trust Bar: Upgraded Floating Architectural Glass Strip with Crisp 1px Dividers -->
       <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pt-6 hero-fade-up hero-delay-trust">
-        <div class="trust-bar-architectural grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
-          <div class="trust-bar-cell py-4 lg:px-4 first:lg:pl-0 flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#0B2C3D]">
-            <svg class="w-4 h-4 text-[#059669] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
+        <div class="trust-bar-dock rounded-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 overflow-hidden">
+          <div class="trust-bar-cell px-5 py-4 flex items-center gap-3 text-xs sm:text-sm font-medium text-[#0B2C3D]">
+            <span class="trust-check-pill shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
             <span>Specialist Orthodontic Team</span>
           </div>
-          <div class="trust-bar-cell py-4 lg:px-4 flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#0B2C3D]">
-            <svg class="w-4 h-4 text-[#059669] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
+          <div class="trust-bar-cell px-5 py-4 flex items-center gap-3 text-xs sm:text-sm font-medium text-[#0B2C3D]">
+            <span class="trust-check-pill shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
             <span>Braces for Kids, Teens &amp; Adults</span>
           </div>
-          <div class="trust-bar-cell py-4 lg:px-4 flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#0B2C3D]">
-            <svg class="w-4 h-4 text-[#059669] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
+          <div class="trust-bar-cell px-5 py-4 flex items-center gap-3 text-xs sm:text-sm font-medium text-[#0B2C3D]">
+            <span class="trust-check-pill shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
             <span>Invisalign Certified</span>
           </div>
-          <div class="trust-bar-cell py-4 lg:px-4 flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#0B2C3D]">
-            <svg class="w-4 h-4 text-[#059669] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
+          <div class="trust-bar-cell px-5 py-4 flex items-center gap-3 text-xs sm:text-sm font-medium text-[#0B2C3D]">
+            <span class="trust-check-pill shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
             <span>Located in Al Mushrif</span>
           </div>
-          <div class="trust-bar-cell py-4 lg:px-4 last:lg:pr-0 flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#0B2C3D]">
-            <svg class="w-4 h-4 text-[#059669] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
+          <div class="trust-bar-cell px-5 py-4 flex items-center gap-3 text-xs sm:text-sm font-medium text-[#0B2C3D]">
+            <span class="trust-check-pill shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
             <span>Bilingual Care (EN/AR)</span>
           </div>
         </div>
@@ -1661,41 +2020,39 @@
         <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <!-- Left Sticky Vertical Archwire Progress Rail (Desktop) -->
           <div class="hidden lg:flex lg:col-span-2 sticky top-32 flex-col items-start">
-            <div class="relative pl-6">
-              <div class="folio-wire-track absolute left-[4px] top-2 bottom-2">
+            <div class="folio-wire-rail">
+              <div class="folio-wire-track" aria-hidden="true">
                 <div id="folio-wire-fill" class="folio-wire-fill"></div>
               </div>
-              <div class="space-y-12">
-                <button type="button" class="folio-wire-dot is-lit" data-folio-jump="0">
-                  <span class="folio-wire-dot-circle -ml-6"></span>
-                  <span class="folio-wire-dot-label font-mono text-xs tracking-[0.16em] text-[#DFF1FA]/55">01</span>
-                </button>
-                <button type="button" class="folio-wire-dot" data-folio-jump="1">
-                  <span class="folio-wire-dot-circle -ml-6"></span>
-                  <span class="folio-wire-dot-label font-mono text-xs tracking-[0.16em] text-[#DFF1FA]/55">02</span>
-                </button>
-                <button type="button" class="folio-wire-dot" data-folio-jump="2">
-                  <span class="folio-wire-dot-circle -ml-6"></span>
-                  <span class="folio-wire-dot-label font-mono text-xs tracking-[0.16em] text-[#DFF1FA]/55">03</span>
-                </button>
-                <button type="button" class="folio-wire-dot" data-folio-jump="3">
-                  <span class="folio-wire-dot-circle -ml-6"></span>
-                  <span class="folio-wire-dot-label font-mono text-xs tracking-[0.16em] text-[#DFF1FA]/55">04</span>
-                </button>
-                <button type="button" class="folio-wire-dot" data-folio-jump="4">
-                  <span class="folio-wire-dot-circle -ml-6"></span>
-                  <span class="folio-wire-dot-label font-mono text-xs tracking-[0.16em] text-[#DFF1FA]/55">05</span>
-                </button>
-              </div>
+              <button type="button" class="folio-wire-dot is-lit" data-folio-jump="0">
+                <span class="folio-wire-dot-circle"></span>
+                <span class="folio-wire-dot-label font-mono text-xs tracking-[0.16em] text-[#DFF1FA]/55">01</span>
+              </button>
+              <button type="button" class="folio-wire-dot" data-folio-jump="1">
+                <span class="folio-wire-dot-circle"></span>
+                <span class="folio-wire-dot-label font-mono text-xs tracking-[0.16em] text-[#DFF1FA]/55">02</span>
+              </button>
+              <button type="button" class="folio-wire-dot" data-folio-jump="2">
+                <span class="folio-wire-dot-circle"></span>
+                <span class="folio-wire-dot-label font-mono text-xs tracking-[0.16em] text-[#DFF1FA]/55">03</span>
+              </button>
+              <button type="button" class="folio-wire-dot" data-folio-jump="3">
+                <span class="folio-wire-dot-circle"></span>
+                <span class="folio-wire-dot-label font-mono text-xs tracking-[0.16em] text-[#DFF1FA]/55">04</span>
+              </button>
+              <button type="button" class="folio-wire-dot" data-folio-jump="4">
+                <span class="folio-wire-dot-circle"></span>
+                <span class="folio-wire-dot-label font-mono text-xs tracking-[0.16em] text-[#DFF1FA]/55">05</span>
+              </button>
             </div>
           </div>
 
-          <!-- Main Stacked Clinical Folio Cards (01 -> 05) -->
-          <div id="folio-stack" class="lg:col-span-10 folio-stack-wrapper space-y-10 sm:space-y-14 pb-8">
+          <!-- Main Stacked Clinical Folio Cards (Uniform Height 01 -> 05) -->
+          <div id="folio-stack" class="lg:col-span-10 folio-stack-wrapper pb-8">
             <!-- Step 01 -->
-            <article class="folio-card is-current-folio" style="--card-idx: 0;">
-              <div class="grid grid-cols-1 md:grid-cols-12 items-stretch">
-                <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
+            <article class="folio-card is-current-folio md:h-[310px]" style="--card-idx: 0;">
+              <div class="grid grid-cols-1 md:grid-cols-12 h-full items-stretch">
+                <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-center">
                   <div>
                     <span class="inline-block px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/35 font-mono text-[11px] tracking-[0.16em] text-[#34D399]">
                       01 / 05
@@ -1709,7 +2066,7 @@
                     </p>
                   </div>
                 </div>
-                <div class="md:col-span-5 relative min-h-[220px] sm:min-h-[290px] bg-[#0B2C3D]">
+                <div class="md:col-span-5 relative h-[220px] md:h-full overflow-hidden bg-[#0B2C3D]">
                   <img
                     src="assets/implant-studio/process-01-cbct.webp"
                     alt="Free Consultation and Assessment"
@@ -1723,9 +2080,9 @@
             </article>
 
             <!-- Step 02 -->
-            <article class="folio-card" style="--card-idx: 1;">
-              <div class="grid grid-cols-1 md:grid-cols-12 items-stretch">
-                <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
+            <article class="folio-card md:h-[310px]" style="--card-idx: 1;">
+              <div class="grid grid-cols-1 md:grid-cols-12 h-full items-stretch">
+                <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-center">
                   <div>
                     <span class="inline-block px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/35 font-mono text-[11px] tracking-[0.16em] text-[#34D399]">
                       02 / 05
@@ -1739,7 +2096,7 @@
                     </p>
                   </div>
                 </div>
-                <div class="md:col-span-5 relative min-h-[220px] sm:min-h-[290px] bg-gradient-to-b from-[#13425A] to-[#0B2C3D]">
+                <div class="md:col-span-5 relative h-[220px] md:h-full overflow-hidden bg-gradient-to-b from-[#13425A] to-[#0B2C3D]">
                   <img
                     src="assets/doctor-abhishek-600.webp"
                     alt="Personalized Treatment Plan"
@@ -1753,9 +2110,9 @@
             </article>
 
             <!-- Step 03 -->
-            <article class="folio-card" style="--card-idx: 2;">
-              <div class="grid grid-cols-1 md:grid-cols-12 items-stretch">
-                <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
+            <article class="folio-card md:h-[310px]" style="--card-idx: 2;">
+              <div class="grid grid-cols-1 md:grid-cols-12 h-full items-stretch">
+                <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-center">
                   <div>
                     <span class="inline-block px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/35 font-mono text-[11px] tracking-[0.16em] text-[#34D399]">
                       03 / 05
@@ -1768,7 +2125,7 @@
                     </p>
                   </div>
                 </div>
-                <div class="md:col-span-5 relative min-h-[220px] sm:min-h-[290px] bg-[#0B2C3D]">
+                <div class="md:col-span-5 relative h-[220px] md:h-full overflow-hidden bg-[#0B2C3D]">
                   <img
                     src="assets/Orthodontics & Dentofacial Alignment.jpg"
                     alt="Treatment Begins"
@@ -1782,9 +2139,9 @@
             </article>
 
             <!-- Step 04 -->
-            <article class="folio-card" style="--card-idx: 3;">
-              <div class="grid grid-cols-1 md:grid-cols-12 items-stretch">
-                <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
+            <article class="folio-card md:h-[310px]" style="--card-idx: 3;">
+              <div class="grid grid-cols-1 md:grid-cols-12 h-full items-stretch">
+                <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-center">
                   <div>
                     <span class="inline-block px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/35 font-mono text-[11px] tracking-[0.16em] text-[#34D399]">
                       04 / 05
@@ -1797,7 +2154,7 @@
                     </p>
                   </div>
                 </div>
-                <div class="md:col-span-5 relative min-h-[220px] sm:min-h-[290px] bg-[#0B2C3D]">
+                <div class="md:col-span-5 relative h-[220px] md:h-full overflow-hidden bg-[#0B2C3D]">
                   <img
                     src="assets/Clear Aligners Studio.jpg"
                     alt="Regular Adjustments and Monitoring"
@@ -1811,9 +2168,9 @@
             </article>
 
             <!-- Step 05 -->
-            <article class="folio-card" style="--card-idx: 4;">
-              <div class="grid grid-cols-1 md:grid-cols-12 items-stretch">
-                <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
+            <article class="folio-card md:h-[310px]" style="--card-idx: 4;">
+              <div class="grid grid-cols-1 md:grid-cols-12 h-full items-stretch">
+                <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-center">
                   <div>
                     <span class="inline-block px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/35 font-mono text-[11px] tracking-[0.16em] text-[#34D399]">
                       05 / 05
@@ -1827,10 +2184,10 @@
                     </p>
                   </div>
                 </div>
-                <div class="md:col-span-5 relative min-h-[220px] sm:min-h-[290px] bg-[#0B2C3D]">
+                <div class="md:col-span-5 relative h-[220px] md:h-full overflow-hidden bg-[#0B2C3D]">
                   <img
-                    src="assets/sdo/split-ortho-2-after.webp"
-                    alt="Retention Phase"
+                    src="assets/Cosmetic Dentistry & Hollywood Smile.jpg"
+                    alt="Retention Phase — Beautifully Aligned Smile"
                     class="w-full h-full object-cover"
                     loading="lazy"
                     decoding="async"
@@ -2579,18 +2936,22 @@
 
       // Section 4: Stacked Clinical Folio refs
       const processSection = document.getElementById('section-process');
+      const folioStack = document.getElementById('folio-stack');
       const folioCards = Array.from(document.querySelectorAll('#folio-stack .folio-card'));
       const wireFill = document.getElementById('folio-wire-fill');
       const wireDots = Array.from(document.querySelectorAll('.folio-wire-dot'));
       let lastActiveFolio = 0;
 
-      // Wire dot jump handlers
+      // Accurate dot jump handler (computes un-stuck flow offset from #folio-stack top)
       wireDots.forEach((dot, i) => {
         dot.addEventListener('click', () => {
-          const targetCard = folioCards[i];
-          if (!targetCard) return;
-          const y = targetCard.getBoundingClientRect().top + window.scrollY - 104;
-          window.scrollTo({ top: y, behavior: 'smooth' });
+          if (!folioStack || !folioCards.length) return;
+          const stackTop = folioStack.getBoundingClientRect().top + window.scrollY;
+          const cardH = folioCards[0].offsetHeight;
+          const rowGap = parseFloat(window.getComputedStyle(folioStack).rowGap) || 56;
+          const stickyTop = 92 + i * 18;
+          const targetY = stackTop + i * (cardH + rowGap) - stickyTop;
+          window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
         });
       });
 
@@ -2641,6 +3002,7 @@
         let folioVisible = false;
         let folioTransforms = null;
         let activeFolioIdx = lastActiveFolio;
+        let wireProgress = 0;
         if (processSection && folioCards.length) {
           const procRect = processSection.getBoundingClientRect();
           if (procRect.bottom >= -120 && procRect.top <= vh + 120) {
@@ -2649,26 +3011,45 @@
             activeFolioIdx = 0;
             folioTransforms = [];
 
+            const enterY = vh * 0.86;
+            const focusY = vh * 0.46;
+            let segSum = 0;
+
             for (let i = 0; i < cardRects.length; i++) {
-              const stickyTop = 92 + i * 20;
-              if (cardRects[i].top <= stickyTop + 120) {
+              const stickyTop = 92 + i * 18;
+
+              // Activate step dot as soon as the card reaches main focus stage
+              if (cardRects[i].top <= focusY) {
                 activeFolioIdx = i;
               }
+
+              // Accumulate continuous segment progress locked to each dot's activation threshold
+              if (i > 0) {
+                const seg = Math.max(
+                  0,
+                  Math.min(1, (enterY - cardRects[i].top) / Math.max(1, enterY - focusY))
+                );
+                segSum += seg;
+              }
+
+              // Dim & subtly scale underlying card via opaque scrim as the next card rises over it
               if (i < cardRects.length - 1) {
-                const overlapStart = vh * 0.85;
-                const overlapEnd = stickyTop + 20;
+                const overlapStart = vh * 0.78;
+                const overlapEnd = stickyTop + 18;
                 const progress = Math.max(
                   0,
                   Math.min(1, (overlapStart - cardRects[i + 1].top) / Math.max(1, overlapStart - overlapEnd))
                 );
                 folioTransforms.push({
-                  scale: 1 - progress * 0.045,
-                  opacity: 1 - progress * 0.34,
+                  scale: 1 - progress * 0.04,
+                  dim: progress * 0.52,
                 });
               } else {
-                folioTransforms.push({ scale: 1, opacity: 1 });
+                folioTransforms.push({ scale: 1, dim: 0 });
               }
             }
+
+            wireProgress = segSum / Math.max(1, cardRects.length - 1);
           }
         }
 
@@ -2711,17 +3092,17 @@
           for (let i = 0; i < folioCards.length; i++) {
             const t = folioTransforms[i];
             folioCards[i].style.transform = `translate3d(0, 0, 0) scale(${t.scale.toFixed(4)})`;
-            folioCards[i].style.opacity = t.opacity.toFixed(3);
+            folioCards[i].style.setProperty('--folio-dim', t.dim.toFixed(3));
+          }
+
+          if (wireFill) {
+            wireFill.style.transform = `scaleY(${wireProgress.toFixed(4)})`;
           }
 
           if (activeFolioIdx !== lastActiveFolio) {
             lastActiveFolio = activeFolioIdx;
             for (let i = 0; i < folioCards.length; i++) {
               folioCards[i].classList.toggle('is-current-folio', i === activeFolioIdx);
-            }
-            if (wireFill) {
-              const ratio = activeFolioIdx / Math.max(1, folioCards.length - 1);
-              wireFill.style.transform = `scaleY(${ratio.toFixed(4)})`;
             }
             for (let i = 0; i < wireDots.length; i++) {
               wireDots[i].classList.toggle('is-lit', i <= activeFolioIdx);
@@ -2743,80 +3124,123 @@
     }
 
     /**
-     * 1. Hero: Interactive Before / After Alignment Curtain (Mouse, Touch & Keyboard)
+     * 1. Hero: Architectural Studio Showcase
+     *    Smooth GPU 3D Mouse-Tilt + Local Asset Fallback + Drag/Drop Instant Preview
      */
-    function initAlignmentCurtain() {
-      const stage = document.getElementById('alignment-curtain');
-      if (!stage) return;
+    function initHeroStudioShowcase() {
+      const frame = document.getElementById('hero-studio-frame');
+      const img = document.getElementById('hero-studio-img');
+      const svgFallback = document.getElementById('hero-studio-svg-fallback');
+      const uploadInput = document.getElementById('hero-studio-upload');
+      if (!frame) return;
 
-      let dragging = false;
-      let currentPercent = 52;
+      // Graceful local image resolution: tries assets/sdo/ -> ./public/assets/sdo/ -> bespoke architectural SVG
+      if (img && svgFallback) {
+        let triedPublic = false;
+        const handleImgError = () => {
+          if (!triedPublic) {
+            triedPublic = true;
+            img.src = './public/' + img.getAttribute('src');
+          } else {
+            img.classList.add('hidden');
+            svgFallback.classList.remove('hidden');
+          }
+        };
+        img.addEventListener('error', handleImgError);
+        if (img.complete && img.naturalWidth === 0) {
+          handleImgError();
+        }
+      }
+
+      // Allow instant drag-and-drop or file-pick preview of the saved 3D studio image
+      const loadPreviewFile = (file) => {
+        if (!file || !file.type.startsWith('image/') || !img) return;
+        try {
+          const objectUrl = URL.createObjectURL(file);
+          img.src = objectUrl;
+          img.classList.remove('hidden');
+          if (svgFallback) svgFallback.classList.add('hidden');
+        } catch (err) {
+          console.error('Image preview error:', err);
+        }
+      };
+
+      if (uploadInput) {
+        uploadInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) loadPreviewFile(file);
+        });
+      }
+
+      frame.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        frame.classList.add('is-dragover');
+      });
+
+      frame.addEventListener('dragleave', () => {
+        frame.classList.remove('is-dragover');
+      });
+
+      frame.addEventListener('drop', (e) => {
+        e.preventDefault();
+        frame.classList.remove('is-dragover');
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) loadPreviewFile(file);
+      });
+
+      // Silky rAF-interpolated 3D perspective tilt & glass sheen on desktop
+      let targetRx = 0;
+      let targetRy = 0;
+      let currentRx = 0;
+      let currentRy = 0;
       let cachedRect = null;
+      let tiltAnimating = false;
 
-      const setPercent = (pct) => {
-        currentPercent = Math.max(6, Math.min(94, pct));
-        stage.style.setProperty('--split', `${currentPercent.toFixed(2)}%`);
-        stage.setAttribute('aria-valuenow', Math.round(currentPercent));
+      const tickTilt = () => {
+        currentRx += (targetRx - currentRx) * 0.1;
+        currentRy += (targetRy - currentRy) * 0.1;
+
+        frame.style.setProperty('--rx', `${currentRx.toFixed(2)}deg`);
+        frame.style.setProperty('--ry', `${currentRy.toFixed(2)}deg`);
+
+        if (Math.abs(targetRx - currentRx) > 0.02 || Math.abs(targetRy - currentRy) > 0.02) {
+          requestAnimationFrame(tickTilt);
+        } else {
+          tiltAnimating = false;
+        }
       };
 
-      const updateFromClientX = (clientX) => {
-        const rect = cachedRect || stage.getBoundingClientRect();
-        if (!rect.width) return;
-        const pct = ((clientX - rect.left) / rect.width) * 100;
-        setPercent(pct);
+      const startTilt = () => {
+        if (!tiltAnimating) {
+          tiltAnimating = true;
+          requestAnimationFrame(tickTilt);
+        }
       };
 
-      stage.addEventListener('pointerdown', (e) => {
-        dragging = true;
-        cachedRect = stage.getBoundingClientRect();
-        stage.classList.add('is-dragging');
-        if (stage.setPointerCapture) stage.setPointerCapture(e.pointerId);
-        updateFromClientX(e.clientX);
+      frame.addEventListener('mouseenter', () => {
+        if (window.innerWidth >= 1024) {
+          cachedRect = frame.getBoundingClientRect();
+        }
       });
 
-      stage.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
-        updateFromClientX(e.clientX);
+      frame.addEventListener('mousemove', (e) => {
+        if (window.innerWidth < 1024) return;
+        const rect = cachedRect || frame.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width;
+        const ny = (e.clientY - rect.top) / rect.height;
+        targetRy = (nx - 0.5) * 8;
+        targetRx = (0.5 - ny) * 8;
+        frame.style.setProperty('--gx', `${(nx * 100).toFixed(1)}%`);
+        frame.style.setProperty('--gy', `${(ny * 100).toFixed(1)}%`);
+        startTilt();
       });
 
-      const stopDrag = (e) => {
-        if (!dragging) return;
-        dragging = false;
+      frame.addEventListener('mouseleave', () => {
         cachedRect = null;
-        stage.classList.remove('is-dragging');
-        if (e && stage.releasePointerCapture && stage.hasPointerCapture(e.pointerId)) {
-          stage.releasePointerCapture(e.pointerId);
-        }
-      };
-
-      stage.addEventListener('pointerup', stopDrag);
-      stage.addEventListener('pointercancel', stopDrag);
-
-      stage.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          setPercent(currentPercent - 4);
-        } else if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          setPercent(currentPercent + 4);
-        }
+        targetRx = 0;
+        targetRy = 0;
+        startTilt();
       });
-
-      // Gentle intro hint glide after Hero opens so user sees the handle is interactive
-      setTimeout(() => {
-        let step = 0;
-        const introFrames = 44;
-        function nudge() {
-          if (dragging) return;
-          step++;
-          const t = step / introFrames;
-          const wave = Math.sin(t * Math.PI * 2) * 7;
-          setPercent(52 + wave);
-          if (step < introFrames) requestAnimationFrame(nudge);
-          else setPercent(52);
-        }
-        requestAnimationFrame(nudge);
-      }, 2050);
     }
 
     /**
@@ -3095,7 +3519,7 @@
       initAlignmentPreloader();
       initMobileDrawer();
       initUnifiedScrollEngine();
-      initAlignmentCurtain();
+      initHeroStudioShowcase();
       initOpticalConsole();
       initMagneticBrackets();
       initStraighteningTiles();

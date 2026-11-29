@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dental Implants in Al Mushrif, Abu Dhabi | Permanent Smile Solutions – SDOC</title>
+  <meta
+    name="description"
+    content="Get natural-looking, permanent dental implants at SDO Center, Al Mushrif. Expert specialists, modern technology & free consultations. Book your appointment today."
+  />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Editorial Display), Inter (Body), JetBrains Mono (Indices) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Strict 3-Color Design System: Sky Blue Light Primary + Deep Clinical Navy Dark Primary + Luminous Sky Accent
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            skybase: '#DFF1FA',
+            'skybase-surface': '#EDF7FD',
+            'ink-dark': '#0B2C3D',
+            'ink-muted': '#3C6073',
+            navy: '#0B2C3D',
+            'navy-surface': '#10374B',
+            'ink-light': '#DFF1FA',
+            'ink-light-muted': '#96BDD0',
+            'accent-light': '#0077B6',
+            'accent-light-hover': '#006296',
+            'accent-dark': '#38BDF8',
+            'accent-dark-hover': '#67CEFA',
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          transitionTimingFunction: {
+            silent: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       SILENT LUXURY STUDIO SYSTEM — 3-COLOR PALETTE & SMOOTH SECTION SCROLLING
+       ========================================================================== */
+    :root {
+      --skybase: #DFF1FA;
+      --skybase-surface: #EDF7FD;
+      --hairline-light: rgba(11, 44, 61, 0.11);
+      --ink-dark: #0B2C3D;
+      --ink-muted: #3C6073;
+
+      --navy: #0B2C3D;
+      --navy-surface: #10374B;
+      --hairline-dark: rgba(223, 241, 250, 0.13);
+      --ink-light: #DFF1FA;
+      --ink-light-muted: #96BDD0;
+
+      --accent-light: #0077B6;
+      --accent-dark: #38BDF8;
+      --ease-silent: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--skybase);
+      color: var(--ink-dark);
+    }
+
+    /* Smooth section-by-section snapping on desktop */
+    @media (min-width: 1024px) {
+      html {
+        scroll-snap-type: y proximity;
+      }
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--skybase);
+      color: var(--ink-dark);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .snap-section {
+      scroll-snap-align: start;
+      scroll-margin-top: 0px;
+      position: relative;
+    }
+
+    .line-light { border-color: var(--hairline-light); }
+    .line-dark { border-color: var(--hairline-dark); }
+
+    /* Ultra-subtle Matte Paper Grain Overlay */
+    .paper-grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.022;
+      mix-blend-mode: multiply;
+    }
+
+    /* ==========================================================================
+       SCROLL-TRIGGERED REVEALS & SCULPTURAL STUDIO ANIMATIONS
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity 0.9s var(--ease-silent),
+        transform 0.9s var(--ease-silent);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-75  { transition-delay: 75ms; }
+    .delay-150 { transition-delay: 150ms; }
+    .delay-225 { transition-delay: 225ms; }
+    .delay-300 { transition-delay: 300ms; }
+
+    /* Gentle Floating Motion for Sculptural Studio Centerpieces */
+    @keyframes studioFloat {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-9px); }
+    }
+
+    @keyframes haloPulse {
+      0%, 100% { opacity: 0.65; transform: scale(1); }
+      50%      { opacity: 0.95; transform: scale(1.025); }
+    }
+
+    @keyframes slowOrbit {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .animate-studio-float {
+      animation: studioFloat 6.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .animate-halo-pulse {
+      animation: haloPulse 5.4s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .animate-slow-orbit {
+      animation: slowOrbit 28s linear infinite;
+      transform-origin: center;
+    }
+
+    /* Hero 3D Perspective Tilt Wrapper */
+    #hero-stage-tilt {
+      transition: transform 0.65s var(--ease-silent);
+      will-change: transform;
+    }
+
+    /* ==========================================================================
+       CROSS-FADE VISUAL STACKS (SECTION 02 ANATOMY & SECTION 05 PROCESS)
+       ========================================================================== */
+    .studio-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(1.045) translateY(10px);
+      filter: blur(3px);
+      transition:
+        opacity 0.85s var(--ease-silent),
+        transform 0.85s var(--ease-silent),
+        filter 0.85s var(--ease-silent);
+      will-change: opacity, transform, filter;
+      pointer-events: none;
+    }
+
+    .studio-layer.is-active {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0px);
+      z-index: 2;
+    }
+
+    .custom-photo-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 5;
+      display: none;
+    }
+
+    .custom-photo-overlay.has-photo {
+      display: block;
+    }
+
+    /* Section 05: Responsive 2-Column Sticky Process Stage (>= 960px) */
+    .process-layout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .process-sticky-col {
+      display: none;
+    }
+
+    .process-mobile-media {
+      display: block;
+    }
+
+    @media (min-width: 960px) {
+      .process-layout-grid {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 4rem;
+      }
+
+      .process-sticky-col {
+        display: block;
+        position: sticky;
+        top: 13vh;
+      }
+
+      .process-mobile-media {
+        display: none;
+      }
+
+      .process-step-card {
+        min-height: 44vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+    }
+
+    /* Minimalist Caption Cross-Fade */
+    .caption-fade {
+      transition: opacity 0.38s var(--ease-silent), transform 0.38s var(--ease-silent);
+    }
+
+    .caption-fade.is-fading {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    /* Active vs Inactive Process Card State */
+    .process-step-card {
+      transition:
+        background-color 0.55s var(--ease-silent),
+        border-color 0.55s var(--ease-silent),
+        opacity 0.55s var(--ease-silent);
+    }
+
+    .process-step-card[data-active="false"] { opacity: 0.66; }
+    .process-step-card[data-active="true"]  { opacity: 1; }
+
+    /* ==========================================================================
+       ADAPTIVE RIGHT-SIDE SECTION RAIL (01 – 08)
+       ========================================================================== */
+    #section-rail[data-theme="light"] .rail-num { color: rgba(11, 44, 61, 0.38); }
+    #section-rail[data-theme="light"] .rail-tick { background-color: rgba(11, 44, 61, 0.22); }
+    #section-rail[data-theme="light"] .rail-btn[data-active="true"] .rail-num { color: var(--accent-light); }
+    #section-rail[data-theme="light"] .rail-btn[data-active="true"] .rail-tick { background-color: var(--accent-light); }
+    #section-rail[data-theme="light"] .rail-nav-btns { color: rgba(11, 44, 61, 0.48); border-color: var(--hairline-light); }
+
+    #section-rail[data-theme="dark"] .rail-num { color: rgba(223, 241, 250, 0.38); }
+    #section-rail[data-theme="dark"] .rail-tick { background-color: rgba(223, 241, 250, 0.22); }
+    #section-rail[data-theme="dark"] .rail-btn[data-active="true"] .rail-num { color: var(--accent-dark); }
+    #section-rail[data-theme="dark"] .rail-btn[data-active="true"] .rail-tick { background-color: var(--accent-dark); }
+    #section-rail[data-theme="dark"] .rail-nav-btns { color: rgba(223, 241, 250, 0.5); border-color: var(--hairline-dark); }
+
+    /* ==========================================================================
+       QUIET EXPANDING ACCORDIONS & CHECKMARK ANIMATION
+       ========================================================================== */
+    .silent-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.48s var(--ease-silent);
+    }
+
+    [data-open="true"] > .silent-collapse,
+    [aria-expanded="true"] + .silent-collapse {
+      grid-template-rows: 1fr;
+    }
+
+    .silent-collapse-inner {
+      overflow: hidden;
+    }
+
+    .plus-line-v {
+      transition: transform 0.4s var(--ease-silent), opacity 0.3s ease;
+      transform-origin: center;
+    }
+
+    [data-open="true"] .plus-line-v {
+      transform: rotate(90deg);
+      opacity: 0;
+    }
+
+    .check-path {
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      transition: stroke-dashoffset 0.38s var(--ease-silent);
+    }
+
+    .candidate-row[aria-checked="true"] .check-path {
+      stroke-dashoffset: 0;
+    }
+
+    .photo-frame.is-dragover {
+      outline: 1.5px solid var(--accent-light);
+      outline-offset: 4px;
+    }
+
+    .photo-frame-dark.is-dragover {
+      outline: 1.5px solid var(--accent-dark);
+      outline-offset: 4px;
+    }
+
+    :focus-visible {
+      outline: 1.5px solid var(--accent-dark);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; scroll-snap-type: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .animate-studio-float, .animate-halo-pulse, .animate-slow-orbit { animation: none; }
+      .studio-layer, .caption-fade { transition: none; transform: none; filter: none; }
+    }
+  </style>
+</head>
+
+<body class="bg-skybase text-ink-dark selection:bg-accent-light selection:text-skybase-surface">
+
+  <!-- Ultra-Subtle Matte Paper Grain Overlay -->
+  <svg class="paper-grain-overlay" aria-hidden="true">
+    <filter id="sdocMatteGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#sdocMatteGrain)" />
+  </svg>
+
+  <!-- ========================================================================
+       FIXED ADAPTIVE TOP NAVIGATION BAR
+       ======================================================================== -->
+  <header
+    id="top-navbar"
+    data-theme="light"
+    class="fixed top-0 left-0 right-0 z-50 transition-colors duration-500 bg-skybase/95 text-ink-dark border-b line-light backdrop-blur-sm"
+  >
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 h-20 flex items-center justify-between gap-6">
+      <!-- Minimalist Monogram Brand -->
+      <a href="#section-01" class="flex items-center gap-3.5 group" aria-label="SDOC Home">
+        <span
+          id="nav-monogram"
+          class="w-9 h-9 rounded-md border line-light flex items-center justify-center font-mono text-[11px] font-medium tracking-[0.12em] transition-colors duration-500"
+        >
+          SD
+        </span>
+        <span class="leading-tight">
+          <span class="block font-display text-sm font-semibold tracking-[0.14em] uppercase">
+            SDOC
+          </span>
+          <span class="hidden sm:block font-mono text-[10px] tracking-[0.12em] uppercase opacity-60">
+            Al Mushrif &middot; Abu Dhabi
+          </span>
+        </span>
+      </a>
+
+      <!-- Clean Section Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 text-[13px] font-normal tracking-wide">
+        <a href="#section-02" data-nav-link="section-02" class="nav-link opacity-75 hover:opacity-100 transition-opacity py-1">Overview</a>
+        <a href="#section-03" data-nav-link="section-03" class="nav-link opacity-75 hover:opacity-100 transition-opacity py-1">Advantages</a>
+        <a href="#section-04" data-nav-link="section-04" class="nav-link opacity-75 hover:opacity-100 transition-opacity py-1">Why SDOC</a>
+        <a href="#section-05" data-nav-link="section-05" class="nav-link opacity-75 hover:opacity-100 transition-opacity py-1">Process</a>
+        <a href="#section-07" data-nav-link="section-07" class="nav-link opacity-75 hover:opacity-100 transition-opacity py-1">FAQ</a>
+      </nav>
+
+      <!-- Action CTA + Mobile Drawer Trigger -->
+      <div class="flex items-center gap-3">
+        <a
+          id="nav-cta-btn"
+          href="#consultation"
+          class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-md bg-accent-light hover:bg-accent-light-hover text-skybase-surface text-xs font-medium tracking-wide transition-colors duration-300"
+        >
+          <span>Free Consultation</span>
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          class="md:hidden p-2.5 rounded-md border border-current/15 cursor-pointer"
+        >
+          <svg id="menu-open-icon" class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+            <line x1="3" y1="6.5" x2="17" y2="6.5" />
+            <line x1="3" y1="13.5" x2="17" y2="13.5" />
+          </svg>
+          <svg id="menu-close-icon" class="w-4 h-4 hidden" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+            <line x1="4.5" y1="4.5" x2="15.5" y2="15.5" />
+            <line x1="15.5" y1="4.5" x2="4.5" y2="15.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden border-t line-light bg-skybase-surface text-ink-dark px-6 py-6">
+      <div class="flex flex-col divide-y line-light">
+        <a href="#section-02" class="mobile-nav-link py-3.5 text-sm flex items-center justify-between">
+          <span>What Are Dental Implants?</span>
+          <span class="font-mono text-[11px] opacity-50">02</span>
+        </a>
+        <a href="#section-03" class="mobile-nav-link py-3.5 text-sm flex items-center justify-between">
+          <span>Why Choose Dental Implants</span>
+          <span class="font-mono text-[11px] opacity-50">03</span>
+        </a>
+        <a href="#section-04" class="mobile-nav-link py-3.5 text-sm flex items-center justify-between">
+          <span>Why Choose SDO Center</span>
+          <span class="font-mono text-[11px] opacity-50">04</span>
+        </a>
+        <a href="#section-05" class="mobile-nav-link py-3.5 text-sm flex items-center justify-between">
+          <span>The Dental Implant Process</span>
+          <span class="font-mono text-[11px] opacity-50">05</span>
+        </a>
+        <a href="#section-06" class="mobile-nav-link py-3.5 text-sm flex items-center justify-between">
+          <span>Who Is a Candidate?</span>
+          <span class="font-mono text-[11px] opacity-50">06</span>
+        </a>
+        <a href="#section-07" class="mobile-nav-link py-3.5 text-sm flex items-center justify-between">
+          <span>Frequently Asked Questions</span>
+          <span class="font-mono text-[11px] opacity-50">07</span>
+        </a>
+      </div>
+      <div class="pt-5 mt-2 flex items-center gap-3">
+        <a href="tel:+971024439688" class="flex-1 text-center py-3 rounded-md border line-light text-xs font-medium">
+          +971 02 443 9688
+        </a>
+        <a href="https://wa.me/971501556260" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-3 rounded-md bg-navy text-ink-light text-xs font-medium">
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       FIXED RIGHT-SIDE SECTION PROGRESS RAIL (01 – 08)
+       ======================================================================== -->
+  <aside
+    id="section-rail"
+    data-theme="light"
+    aria-label="Section Index Navigation"
+    class="hidden xl:flex fixed right-7 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-2.5"
+  >
+    <div class="flex flex-col items-end gap-2">
+      <button type="button" data-target="section-01" data-active="true" aria-label="Section 01 Hero" class="rail-btn group flex items-center gap-2.5 py-0.5 cursor-pointer focus:outline-none">
+        <span class="rail-num font-mono text-[10px] tabular-nums transition-colors duration-300">01</span>
+        <span class="rail-tick block h-px w-3 group-data-[active=true]:w-7 transition-all duration-300"></span>
+      </button>
+      <button type="button" data-target="section-02" data-active="false" aria-label="Section 02 Overview" class="rail-btn group flex items-center gap-2.5 py-0.5 cursor-pointer focus:outline-none">
+        <span class="rail-num font-mono text-[10px] tabular-nums transition-colors duration-300">02</span>
+        <span class="rail-tick block h-px w-3 group-data-[active=true]:w-7 transition-all duration-300"></span>
+      </button>
+      <button type="button" data-target="section-03" data-active="false" aria-label="Section 03 Advantages" class="rail-btn group flex items-center gap-2.5 py-0.5 cursor-pointer focus:outline-none">
+        <span class="rail-num font-mono text-[10px] tabular-nums transition-colors duration-300">03</span>
+        <span class="rail-tick block h-px w-3 group-data-[active=true]:w-7 transition-all duration-300"></span>
+      </button>
+      <button type="button" data-target="section-04" data-active="false" aria-label="Section 04 Why SDOC" class="rail-btn group flex items-center gap-2.5 py-0.5 cursor-pointer focus:outline-none">
+        <span class="rail-num font-mono text-[10px] tabular-nums transition-colors duration-300">04</span>
+        <span class="rail-tick block h-px w-3 group-data-[active=true]:w-7 transition-all duration-300"></span>
+      </button>
+      <button type="button" data-target="section-05" data-active="false" aria-label="Section 05 Process" class="rail-btn group flex items-center gap-2.5 py-0.5 cursor-pointer focus:outline-none">
+        <span class="rail-num font-mono text-[10px] tabular-nums transition-colors duration-300">05</span>
+        <span class="rail-tick block h-px w-3 group-data-[active=true]:w-7 transition-all duration-300"></span>
+      </button>
+      <button type="button" data-target="section-06" data-active="false" aria-label="Section 06 Candidacy" class="rail-btn group flex items-center gap-2.5 py-0.5 cursor-pointer focus:outline-none">
+        <span class="rail-num font-mono text-[10px] tabular-nums transition-colors duration-300">06</span>
+        <span class="rail-tick block h-px w-3 group-data-[active=true]:w-7 transition-all duration-300"></span>
+      </button>
+      <button type="button" data-target="section-07" data-active="false" aria-label="Section 07 FAQ" class="rail-btn group flex items-center gap-2.5 py-0.5 cursor-pointer focus:outline-none">
+        <span class="rail-num font-mono text-[10px] tabular-nums transition-colors duration-300">07</span>
+        <span class="rail-tick block h-px w-3 group-data-[active=true]:w-7 transition-all duration-300"></span>
+      </button>
+      <button type="button" data-target="consultation" data-active="false" aria-label="Section 08 Consultation" class="rail-btn group flex items-center gap-2.5 py-0.5 cursor-pointer focus:outline-none">
+        <span class="rail-num font-mono text-[10px] tabular-nums transition-colors duration-300">08</span>
+        <span class="rail-tick block h-px w-3 group-data-[active=true]:w-7 transition-all duration-300"></span>
+      </button>
+    </div>
+
+    <!-- Step Controls -->
+    <div class="rail-nav-btns mt-2 pt-2.5 border-t flex flex-col items-center gap-1">
+      <button type="button" id="rail-prev-btn" aria-label="Previous Section" title="Previous section (↑)" class="p-1 opacity-70 hover:opacity-100 transition-opacity cursor-pointer">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.5L8 6l3.5 3.5" /></svg>
+      </button>
+      <button type="button" id="rail-next-btn" aria-label="Next Section" title="Next section (↓)" class="p-1 opacity-70 hover:opacity-100 transition-opacity cursor-pointer">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5L8 10l3.5-3.5" /></svg>
+      </button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ======================================================================
+         SECTION 01 — HERO (LIGHT SKY BLUE #DFF1FA)
+         Oversized Background-Isolated Sculptural Dental Implant Studio Showcase
+         ====================================================================== -->
+    <section
+      id="section-01"
+      data-theme="light"
+      class="snap-section min-h-[100svh] flex flex-col justify-between pt-20 bg-skybase text-ink-dark"
+    >
+      <div class="flex-1 flex items-center">
+        <div class="max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-14 py-10 lg:py-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Left Column: Calm Swiss-Editorial Copy & 3 Exact CTAs -->
+          <div class="lg:col-span-6 space-y-7 z-10">
+            <div class="reveal inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-skybase-surface border line-light">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-light"></span>
+              <span class="font-mono text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-ink-muted">
+                Specialized Dental &amp; Orthodontics Center &middot; Al Mushrif
+              </span>
+            </div>
+
+            <h1 class="reveal delay-75 font-display text-[2.3rem] sm:text-5xl xl:text-[3.45rem] font-light leading-[1.08] tracking-[-0.03em] text-ink-dark">
+              Dental Implants in Abu Dhabi &mdash; A
+              <span class="font-medium text-accent-light">Permanent Solution</span>
+              for a Confident Smile
+            </h1>
+
+            <p class="reveal delay-150 text-[15px] sm:text-base font-normal leading-[1.78] text-ink-muted max-w-xl">
+              Replace missing teeth with implants that look, feel, and function just like your natural teeth &mdash; backed by expert care at Specialized Dental &amp; Orthodontics Center, Al Mushrif.
+            </p>
+
+            <!-- 3 Exact CTAs -->
+            <div class="reveal delay-225 pt-2 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#consultation"
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-md bg-accent-light hover:bg-accent-light-hover text-skybase-surface text-sm font-medium tracking-wide transition-colors duration-300"
+              >
+                <span>Book Your Free Consultation</span>
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" />
+                </svg>
+              </a>
+
+              <a
+                href="tel:+971024439688"
+                class="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-md border line-light bg-skybase-surface hover:bg-white/70 text-ink-dark text-sm font-normal transition-colors duration-300"
+              >
+                <svg class="w-4 h-4 text-accent-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>Call Now: +971 02 443 9688</span>
+              </a>
+
+              <a
+                href="https://wa.me/971501556260"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium text-ink-dark border-b border-ink-dark/30 hover:border-accent-light hover:text-accent-light transition-colors duration-300"
+              >
+                <span>WhatsApp Us</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: OVERSIZED Background-Isolated Sculptural Dental Implant Studio Showcase -->
+          <div class="lg:col-span-6 flex items-center justify-center">
+            <div
+              id="hero-stage-frame"
+              class="reveal delay-150 photo-frame group relative w-full h-[500px] sm:h-[600px] lg:h-[690px] flex items-center justify-center rounded-xl overflow-visible"
+              data-swap-slot="hero"
+            >
+              <!-- Optional Custom Render Upload Overlay -->
+              <img id="hero-custom-img" src="" alt="Custom Dental Implant Studio Render" class="custom-photo-overlay rounded-xl" />
+
+              <!-- Oversized Sculptural Studio Icon (Clear Aligners Studio Inspired: Glowing Arch Halo + Circular Pedestal + Porcelain & Titanium Implant) -->
+              <div id="hero-stage-tilt" class="w-full h-full flex items-center justify-center">
+                <svg
+                  id="hero-studio-svg"
+                  viewBox="0 0 640 720"
+                  class="w-full h-full max-w-[620px] select-none overflow-visible"
+                  role="img"
+                  aria-label="Sculptural studio dental implant centerpiece resting on a luminous architectural pedestal"
+                >
+                  <defs>
+                    <!-- Soft Luminous Studio Archway Glow -->
+                    <radialGradient id="heroGlowHalo" cx="50%" cy="42%" r="46%">
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+                      <stop offset="38%" stop-color="#38BDF8" stop-opacity="0.34" />
+                      <stop offset="72%" stop-color="#0077B6" stop-opacity="0.08" />
+                      <stop offset="100%" stop-color="#DFF1FA" stop-opacity="0" />
+                    </radialGradient>
+
+                    <!-- Luminous Ring Stroke -->
+                    <linearGradient id="heroArchStroke" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
+                      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.65" />
+                      <stop offset="100%" stop-color="#0077B6" stop-opacity="0.06" />
+                    </linearGradient>
+
+                    <!-- Porcelain Crown Enamel Shading -->
+                    <radialGradient id="heroCrownBase" cx="38%" cy="28%" r="72%">
+                      <stop offset="0%" stop-color="#FFFFFF" />
+                      <stop offset="36%" stop-color="#F6FAFC" />
+                      <stop offset="72%" stop-color="#DCEBF3" />
+                      <stop offset="92%" stop-color="#B9D4E4" />
+                      <stop offset="100%" stop-color="#96B8CD" />
+                    </radialGradient>
+
+                    <linearGradient id="heroCrownSpecular" x1="18%" y1="5%" x2="82%" y2="95%">
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+                      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.18" />
+                      <stop offset="100%" stop-color="#0B2C3D" stop-opacity="0.12" />
+                    </linearGradient>
+
+                    <!-- Deep Navy & Sky-Blue Sculpted Abutment -->
+                    <linearGradient id="heroNavyShell" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#071E2A" />
+                      <stop offset="22%" stop-color="#0B2C3D" />
+                      <stop offset="46%" stop-color="#1A5472" />
+                      <stop offset="68%" stop-color="#0B2C3D" />
+                      <stop offset="100%" stop-color="#061923" />
+                    </linearGradient>
+
+                    <!-- Brushed Surgical Titanium Post -->
+                    <linearGradient id="heroTitaniumBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#3A596B" />
+                      <stop offset="22%" stop-color="#9DC0D4" />
+                      <stop offset="40%" stop-color="#F2FAFE" />
+                      <stop offset="58%" stop-color="#769BB0" />
+                      <stop offset="82%" stop-color="#224557" />
+                      <stop offset="100%" stop-color="#0B2C3D" />
+                    </linearGradient>
+
+                    <!-- Vibrant Sky Anodized Collar -->
+                    <linearGradient id="heroCyanCollar" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#005587" />
+                      <stop offset="35%" stop-color="#38BDF8" />
+                      <stop offset="54%" stop-color="#BAE6FD" />
+                      <stop offset="80%" stop-color="#0077B6" />
+                      <stop offset="100%" stop-color="#0B2C3D" />
+                    </linearGradient>
+
+                    <!-- Circular Studio Pedestal -->
+                    <linearGradient id="heroPedestalTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FFFFFF" />
+                      <stop offset="55%" stop-color="#E7F4FC" />
+                      <stop offset="100%" stop-color="#C0DFF0" />
+                    </linearGradient>
+
+                    <linearGradient id="heroPedestalRim" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#0B2C3D" />
+                      <stop offset="32%" stop-color="#0077B6" />
+                      <stop offset="52%" stop-color="#38BDF8" />
+                      <stop offset="76%" stop-color="#0B2C3D" />
+                      <stop offset="100%" stop-color="#071E2A" />
+                    </linearGradient>
+
+                    <radialGradient id="heroFloorShadow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#0B2C3D" stop-opacity="0.28" />
+                      <stop offset="55%" stop-color="#0B2C3D" stop-opacity="0.1" />
+                      <stop offset="100%" stop-color="#0B2C3D" stop-opacity="0" />
+                    </radialGradient>
+
+                    <filter id="heroSoftBlur" x="-30%" y="-30%" width="160%" height="160%">
+                      <feGaussianBlur stdDeviation="8" />
+                    </filter>
+
+                    <filter id="heroCrispGlow" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="3.5" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <!-- Soft Luminous Studio Backdrop Aura (No Rectangular Box — Pure Background Isolation) -->
+                  <circle cx="320" cy="310" r="275" fill="url(#heroGlowHalo)" class="animate-halo-pulse" />
+
+                  <!-- Architectural Studio Concentric Light Archways (Inspired by Clear Aligners Studio.jpg) -->
+                  <g opacity="0.92">
+                    <path d="M 110 580 L 110 290 A 210 210 0 0 1 530 290 L 530 580" fill="none" stroke="url(#heroArchStroke)" stroke-width="2.2" />
+                    <path d="M 158 580 L 158 295 A 162 162 0 0 1 482 295 L 482 580" fill="none" stroke="url(#heroArchStroke)" stroke-width="5" filter="url(#heroSoftBlur)" opacity="0.7" />
+                    <path d="M 158 580 L 158 295 A 162 162 0 0 1 482 295 L 482 580" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.88" />
+                    <!-- Subtle Precision Circular Halo Ring Behind Crown -->
+                    <circle cx="320" cy="245" r="142" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="4 7" opacity="0.65" class="animate-slow-orbit" />
+                  </g>
+
+                  <!-- Circular Architectural Studio Pedestal -->
+                  <g id="hero-pedestal">
+                    <ellipse cx="320" cy="640" rx="205" ry="38" fill="url(#heroFloorShadow)" />
+                    <!-- Deep Navy Lower Base Rim -->
+                    <path d="M 156 610 L 156 626 A 164 30 0 0 0 484 626 L 484 610 Z" fill="url(#heroPedestalRim)" />
+                    <!-- Pedestal Top Disc -->
+                    <ellipse cx="320" cy="610" rx="164" ry="30" fill="url(#heroPedestalTop)" stroke="#0B2C3D" stroke-opacity="0.16" stroke-width="1.2" />
+                    <!-- Luminous Sky Accent Inner Track -->
+                    <ellipse cx="320" cy="608" rx="134" ry="23" fill="none" stroke="#38BDF8" stroke-width="2" opacity="0.85" filter="url(#heroCrispGlow)" />
+                    <ellipse cx="320" cy="608" rx="92" ry="15" fill="none" stroke="#0B2C3D" stroke-opacity="0.14" stroke-width="1" />
+                    <!-- Soft Floating Shadow Under Implant Tip -->
+                    <ellipse cx="320" cy="607" rx="54" ry="9" fill="#0B2C3D" opacity="0.2" filter="url(#heroSoftBlur)" />
+                  </g>
+
+                  <!-- OVERSIZED FLOATING SCULPTURAL DENTAL IMPLANT CENTERPIECE -->
+                  <g class="animate-studio-float">
+                    <!-- Holographic Precision Sweeping Orbit Rings Around Implant -->
+                    <ellipse cx="320" cy="368" rx="176" ry="44" transform="rotate(-14 320 368)" fill="none" stroke="#38BDF8" stroke-width="1.4" opacity="0.55" />
+                    <ellipse cx="320" cy="342" rx="146" ry="32" transform="rotate(11 320 342)" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.72" />
+
+                    <!-- 3. GRADE-5 TITANIUM THREADED ROOT POST -->
+                    <g id="hero-titanium-root">
+                      <!-- Main Tapered Titanium Core -->
+                      <path
+                        d="M 256 368 L 384 368 L 368 532 C 365 556 346 574 320 574 C 294 574 275 556 272 532 Z"
+                        fill="url(#heroTitaniumBody)"
+                        stroke="#0B2C3D"
+                        stroke-opacity="0.22"
+                        stroke-width="1"
+                      />
+
+                      <!-- Micro-Grooved Cervical Collar -->
+                      <g stroke="#0B2C3D" stroke-opacity="0.28" stroke-width="1.2" fill="none">
+                        <path d="M 258 378 Q 320 388 382 378" />
+                        <path d="M 259 386 Q 320 396 381 386" />
+                        <path d="M 260 394 Q 320 404 380 394" />
+                      </g>
+
+                      <!-- Precision Helical Screw Threads (Sculpted Highlight + Deep Shadow Edge) -->
+                      <g>
+                        <!-- Thread 1 -->
+                        <path d="M 252 408 Q 320 422 388 402 L 385 412 Q 320 432 254 418 Z" fill="url(#heroTitaniumBody)" stroke="#0B2C3D" stroke-opacity="0.3" stroke-width="0.8" />
+                        <path d="M 255 410 Q 320 423 386 404" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1.2" />
+                        <!-- Thread 2 -->
+                        <path d="M 256 432 Q 320 446 384 426 L 381 436 Q 320 456 258 442 Z" fill="url(#heroTitaniumBody)" stroke="#0B2C3D" stroke-opacity="0.3" stroke-width="0.8" />
+                        <path d="M 259 434 Q 320 447 382 428" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1.2" />
+                        <!-- Thread 3 -->
+                        <path d="M 260 456 Q 320 470 380 450 L 377 460 Q 320 480 262 466 Z" fill="url(#heroTitaniumBody)" stroke="#0B2C3D" stroke-opacity="0.3" stroke-width="0.8" />
+                        <path d="M 263 458 Q 320 471 378 452" fill="none" stroke="#FFFFFF" stroke-opacity="0.68" stroke-width="1.2" />
+                        <!-- Thread 4 -->
+                        <path d="M 264 480 Q 320 494 376 474 L 373 484 Q 320 504 266 490 Z" fill="url(#heroTitaniumBody)" stroke="#0B2C3D" stroke-opacity="0.3" stroke-width="0.8" />
+                        <path d="M 267 482 Q 320 495 374 476" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.2" />
+                        <!-- Thread 5 -->
+                        <path d="M 269 504 Q 320 517 371 498 L 368 508 Q 320 526 271 514 Z" fill="url(#heroTitaniumBody)" stroke="#0B2C3D" stroke-opacity="0.3" stroke-width="0.8" />
+                        <path d="M 272 506 Q 320 518 369 500" fill="none" stroke="#FFFFFF" stroke-opacity="0.62" stroke-width="1.2" />
+                        <!-- Thread 6 -->
+                        <path d="M 275 528 Q 320 539 365 522 L 362 531 Q 320 547 277 537 Z" fill="url(#heroTitaniumBody)" stroke="#0B2C3D" stroke-opacity="0.3" stroke-width="0.8" />
+                        <!-- Apical Self-Tapping Flute -->
+                        <path d="M 332 516 L 344 514 L 340 562 C 334 567 328 568 325 568 Z" fill="#0B2C3D" opacity="0.34" />
+                      </g>
+
+                      <!-- Crisp Vertical Specular Reflection Line on Titanium -->
+                      <path d="M 297 375 L 305 562" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.32" filter="url(#heroSoftBlur)" />
+                    </g>
+
+                    <!-- 2. SCULPTED DEEP-NAVY & LUMINOUS SKY ABUTMENT COLLAR -->
+                    <g id="hero-abutment">
+                      <!-- Luminous Anodized Sky-Blue Micro-Ring -->
+                      <path d="M 254 352 Q 320 366 386 352 L 385 366 Q 320 380 255 366 Z" fill="url(#heroCyanCollar)" filter="url(#heroCrispGlow)" />
+                      <!-- Sculpted Deep-Navy Metallic Abutment Body -->
+                      <path
+                        d="M 244 292 L 396 292 C 394 316 390 336 386 353 Q 320 367 254 353 C 250 336 246 316 244 292 Z"
+                        fill="url(#heroNavyShell)"
+                      />
+                      <!-- Brushed Metallic Shoulder Rim Under Crown -->
+                      <ellipse cx="320" cy="292" rx="79" ry="14" fill="url(#heroTitaniumBody)" stroke="#0B2C3D" stroke-opacity="0.22" stroke-width="1" />
+                      <!-- Subtle Cyan Specular Rim Accent -->
+                      <path d="M 252 308 Q 320 322 388 308" fill="none" stroke="#38BDF8" stroke-width="1.4" opacity="0.7" />
+                    </g>
+
+                    <!-- 1. PEARLESCENT TRANSLUCENT PORCELAIN MOLAR CROWN -->
+                    <g id="hero-porcelain-crown">
+                      <!-- Main Anatomical Molar Silhouette -->
+                      <path
+                        d="M 226 276
+                           C 192 246 184 192 198 144
+                           C 208 108 238 92 268 100
+                           C 288 105 300 90 320 88
+                           C 340 90 352 105 372 100
+                           C 402 92 432 108 442 144
+                           C 456 192 448 246 414 276
+                           C 388 296 356 302 320 302
+                           C 284 302 252 296 226 276 Z"
+                        fill="url(#heroCrownBase)"
+                        stroke="#FFFFFF"
+                        stroke-width="1.8"
+                      />
+
+                      <!-- Soft Translucent Glaze Layer -->
+                      <path
+                        d="M 226 276
+                           C 192 246 184 192 198 144
+                           C 208 108 238 92 268 100
+                           C 288 105 300 90 320 88
+                           C 340 90 352 105 372 100
+                           C 402 92 432 108 442 144
+                           C 456 192 448 246 414 276
+                           C 388 296 356 302 320 302
+                           C 284 302 252 296 226 276 Z"
+                        fill="url(#heroCrownSpecular)"
+                      />
+
+                      <!-- Anatomical Molar Cusp Grooves & Translucent Shading -->
+                      <path d="M 250 116 C 276 138 302 144 320 132 C 338 144 364 138 390 116" fill="none" stroke="#99BDD1" stroke-width="3" stroke-linecap="round" opacity="0.55" />
+                      <path d="M 320 134 C 318 178 318 228 320 278" fill="none" stroke="#A6C7D9" stroke-width="2.4" stroke-linecap="round" opacity="0.38" />
+                      <path d="M 258 146 C 266 190 272 238 282 278" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.6" />
+                      <path d="M 382 146 C 374 190 368 238 358 278" fill="none" stroke="#B6D2E3" stroke-width="2.5" stroke-linecap="round" opacity="0.4" />
+
+                      <!-- Crisp Studio Softbox Specular Highlights on Enamel -->
+                      <path d="M 222 144 C 216 178 222 216 244 246" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" opacity="0.82" filter="url(#heroSoftBlur)" />
+                      <ellipse cx="262" cy="126" rx="22" ry="10" transform="rotate(-18 262 126)" fill="#FFFFFF" opacity="0.88" />
+                      <ellipse cx="386" cy="132" rx="18" ry="8" transform="rotate(20 386 132)" fill="#FFFFFF" opacity="0.65" />
+                      <path d="M 426 160 C 430 198 420 232 396 262" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" opacity="0.35" />
+                    </g>
+
+                    <!-- Luminous Orbital Accent Nodes -->
+                    <circle cx="158" cy="402" r="4" fill="#38BDF8" filter="url(#heroCrispGlow)" />
+                    <circle cx="486" cy="336" r="3.5" fill="#FFFFFF" filter="url(#heroCrispGlow)" />
+                  </g>
+
+                  <!-- Minimalist Floating Technical Annotations (Ultra-Clean, Zero Clutter) -->
+                  <g font-family="'JetBrains Mono', monospace" font-size="10" letter-spacing="1.4">
+                    <!-- Crown Pointer -->
+                    <line x1="436" y1="168" x2="492" y2="146" stroke="#0077B6" stroke-opacity="0.45" stroke-width="1" />
+                    <circle cx="436" cy="168" r="3" fill="#0077B6" />
+                    <text x="500" y="142" fill="#0077B6">01 &middot; CERAMIC</text>
+                    <text x="500" y="156" fill="#0B2C3D" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" letter-spacing="0">Custom Crown</text>
+
+                    <!-- Abutment Pointer -->
+                    <line x1="242" y1="332" x2="178" y2="332" stroke="#0077B6" stroke-opacity="0.45" stroke-width="1" />
+                    <circle cx="242" cy="332" r="3" fill="#0077B6" />
+                    <text x="170" y="328" text-anchor="end" fill="#0077B6">02 &middot; CONNECTOR</text>
+                    <text x="170" y="342" text-anchor="end" fill="#0B2C3D" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" letter-spacing="0">Precision Abutment</text>
+
+                    <!-- Titanium Root Pointer -->
+                    <line x1="378" y1="482" x2="452" y2="496" stroke="#0077B6" stroke-opacity="0.45" stroke-width="1" />
+                    <circle cx="378" cy="482" r="3" fill="#0077B6" />
+                    <text x="460" y="492" fill="#0077B6">03 &middot; TITANIUM</text>
+                    <text x="460" y="506" fill="#0B2C3D" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" letter-spacing="0">Artificial Root</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Discrete Hover-Only Custom Render Upload Option -->
+              <label
+                class="opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-300 absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-skybase-surface/95 border line-light text-ink-dark font-mono text-[10px] tracking-[0.12em] uppercase cursor-pointer hover:border-accent-light"
+              >
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <span>Swap Render</span>
+                <input type="file" accept="image/*" class="sr-only photo-file-input" data-target-overlay="hero-custom-img" />
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Hairline Trust Bar Pinned Along Bottom of Hero -->
+      <div class="w-full border-t line-light bg-skybase-surface">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-5">
+          <ul class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-xs sm:text-[13px] font-medium text-ink-dark tracking-wide">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent-light"></span>Specialist Dental Team</li>
+            <li class="hidden lg:block h-3.5 w-px bg-ink-dark/15" aria-hidden="true"></li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent-light"></span>Modern Technology</li>
+            <li class="hidden lg:block h-3.5 w-px bg-ink-dark/15" aria-hidden="true"></li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent-light"></span>Located in Al Mushrif</li>
+            <li class="hidden lg:block h-3.5 w-px bg-ink-dark/15" aria-hidden="true"></li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent-light"></span>Flexible Appointments</li>
+            <li class="hidden lg:block h-3.5 w-px bg-ink-dark/15" aria-hidden="true"></li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent-light"></span>Bilingual Care (EN/AR)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 02 — WHAT ARE DENTAL IMPLANTS? (DARK NAVY #0B2C3D)
+         Interactive 3-State Studio Showcase Left + Exact Narrative & Rows Right
+         ====================================================================== -->
+    <section
+      id="section-02"
+      data-theme="dark"
+      class="snap-section min-h-[100svh] flex items-center bg-navy text-ink-light py-24 lg:py-28"
+    >
+      <div class="max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+        <!-- Left Column: Smooth Cross-Fading 3-Layer Sculptural Studio Showcase -->
+        <div class="lg:col-span-6 order-2 lg:order-1">
+          <figure class="reveal space-y-3.5">
+            <div
+              id="anatomy-visual-stage"
+              class="photo-frame-dark group relative w-full h-[450px] sm:h-[540px] lg:h-[600px] rounded-xl overflow-hidden border line-dark bg-navy-surface"
+              data-swap-slot="anatomy"
+              data-active-index="0"
+            >
+              <!-- Optional Custom Overlays -->
+              <img id="anatomy-custom-0" src="" alt="Custom Titanium Post Visual" class="custom-photo-overlay" />
+              <img id="anatomy-custom-1" src="" alt="Custom Osseointegration Visual" class="custom-photo-overlay" />
+              <img id="anatomy-custom-2" src="" alt="Custom Crown Visual" class="custom-photo-overlay" />
+
+              <!-- LAYER 01: EXPLODED IMPLANT STUDIO ARCHITECTURE -->
+              <div class="studio-layer is-active" data-anatomy-layer="0">
+                <svg viewBox="0 0 540 600" class="w-full h-full" role="img" aria-label="Exploded dental implant studio architecture">
+                  <defs>
+                    <radialGradient id="an0Bg" cx="50%" cy="46%" r="54%">
+                      <stop offset="0%" stop-color="#195270" stop-opacity="0.7" />
+                      <stop offset="65%" stop-color="#0E3447" stop-opacity="0.35" />
+                      <stop offset="100%" stop-color="#0B2C3D" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="an0Arch" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.9" />
+                      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.22" />
+                      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+                    </linearGradient>
+                    <linearGradient id="an0Tit" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#1E4154" />
+                      <stop offset="28%" stop-color="#87B4CC" />
+                      <stop offset="48%" stop-color="#EDF7FD" />
+                      <stop offset="72%" stop-color="#53819A" />
+                      <stop offset="100%" stop-color="#153242" />
+                    </linearGradient>
+                    <radialGradient id="an0Crown" cx="38%" cy="30%" r="68%">
+                      <stop offset="0%" stop-color="#FFFFFF" />
+                      <stop offset="55%" stop-color="#DFF1FA" />
+                      <stop offset="100%" stop-color="#8EB4C9" />
+                    </radialGradient>
+                  </defs>
+                  <rect width="540" height="600" fill="url(#an0Bg)" />
+                  <!-- Studio Archways -->
+                  <path d="M 88 535 L 88 235 A 182 182 0 0 1 452 235 L 452 535" fill="none" stroke="url(#an0Arch)" stroke-width="1.8" />
+                  <path d="M 132 535 L 132 242 A 138 138 0 0 1 408 242 L 408 535" fill="none" stroke="#DFF1FA" stroke-opacity="0.18" stroke-width="1" />
+                  <!-- Pedestal -->
+                  <ellipse cx="270" cy="522" rx="146" ry="24" fill="#071E2A" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2" />
+                  <ellipse cx="270" cy="520" rx="112" ry="17" fill="none" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.4" />
+
+                  <!-- Central Precision Axis -->
+                  <line x1="270" y1="88" x2="270" y2="510" stroke="#38BDF8" stroke-dasharray="3 6" stroke-opacity="0.4" />
+
+                  <!-- Floating Exploded Assembly -->
+                  <g class="animate-studio-float">
+                    <!-- Top: Custom Porcelain Crown -->
+                    <path d="M 218 192 C 198 170 198 132 212 108 C 222 92 242 86 256 94 C 266 99 274 99 284 94 C 298 86 318 92 328 108 C 342 132 342 170 322 192 C 306 206 288 210 270 210 C 252 210 234 206 218 192 Z" fill="url(#an0Crown)" stroke="#FFFFFF" stroke-width="1.2" />
+                    <ellipse cx="270" cy="211" rx="44" ry="7" fill="url(#an0Tit)" />
+
+                    <!-- Middle: Precision Titanium Abutment -->
+                    <path d="M 238 246 L 302 246 L 310 302 Q 270 314 230 302 Z" fill="url(#an0Tit)" />
+                    <path d="M 231 290 Q 270 300 309 290 L 308 298 Q 270 308 232 298 Z" fill="#38BDF8" />
+                    <rect x="253" y="305" width="34" height="18" rx="4" fill="url(#an0Tit)" />
+
+                    <!-- Bottom: Highlighted Titanium Screw Post (Focal Piece) -->
+                    <g>
+                      <!-- Glowing Focus Ring Around Titanium Post -->
+                      <ellipse cx="270" cy="418" rx="88" ry="22" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-opacity="0.8" />
+                      <path d="M 232 356 L 308 356 L 298 474 C 296 490 284 498 270 498 C 256 498 244 490 242 474 Z" fill="url(#an0Tit)" />
+                      <path d="M 228 378 Q 270 388 312 374 L 310 382 Q 270 396 230 386 Z" fill="#DFF1FA" fill-opacity="0.88" />
+                      <path d="M 231 398 Q 270 408 309 394 L 307 402 Q 270 416 233 406 Z" fill="#DFF1FA" fill-opacity="0.82" />
+                      <path d="M 234 418 Q 270 428 306 414 L 304 422 Q 270 436 236 426 Z" fill="#DFF1FA" fill-opacity="0.78" />
+                      <path d="M 238 438 Q 270 448 302 434 L 300 442 Q 270 456 240 446 Z" fill="#DFF1FA" fill-opacity="0.74" />
+                      <path d="M 242 458 Q 270 467 298 454 L 296 462 Q 270 475 244 466 Z" fill="#DFF1FA" fill-opacity="0.7" />
+                    </g>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- LAYER 02: OSSEOINTEGRATION (BONE-TITANIUM BIOLOGICAL FUSION) -->
+              <div class="studio-layer" data-anatomy-layer="1">
+                <svg viewBox="0 0 540 600" class="w-full h-full" role="img" aria-label="Dental implant osseointegration lattice studio diagram">
+                  <defs>
+                    <radialGradient id="an1Bg" cx="50%" cy="50%" r="55%">
+                      <stop offset="0%" stop-color="#1A5878" stop-opacity="0.65" />
+                      <stop offset="100%" stop-color="#0B2C3D" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="an1Bone" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#EDF7FD" />
+                      <stop offset="55%" stop-color="#CBE4F2" />
+                      <stop offset="100%" stop-color="#7BA4BC" />
+                    </linearGradient>
+                    <linearGradient id="an1Tit" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#1E4154" />
+                      <stop offset="35%" stop-color="#E7F4FC" />
+                      <stop offset="70%" stop-color="#53819A" />
+                      <stop offset="100%" stop-color="#122E3D" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="540" height="600" fill="url(#an1Bg)" />
+                  <path d="M 98 530 L 98 238 A 172 172 0 0 1 442 238 L 442 530" fill="none" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.6" />
+                  <ellipse cx="270" cy="518" rx="152" ry="24" fill="#071E2A" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2" />
+
+                  <g class="animate-studio-float">
+                    <!-- Sculpted Architectural Bone Matrix Block -->
+                    <path d="M 142 224 Q 270 198 398 224 L 386 456 Q 270 486 154 456 Z" fill="url(#an1Bone)" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1.5" />
+                    <path d="M 142 224 Q 270 250 398 224 Q 270 198 142 224 Z" fill="#FFFFFF" fill-opacity="0.72" />
+
+                    <!-- Glowing Sky-Blue Cellular Osseointegration Lattice Inside Bone -->
+                    <g stroke="#0077B6" stroke-opacity="0.35" stroke-width="1" fill="#38BDF8" fill-opacity="0.35">
+                      <circle cx="192" cy="296" r="5" /><circle cx="212" cy="322" r="4" /><circle cx="186" cy="356" r="6" />
+                      <circle cx="210" cy="388" r="5" /><circle cx="195" cy="422" r="4" /><circle cx="348" cy="298" r="5" />
+                      <circle cx="330" cy="332" r="4.5" /><circle cx="354" cy="364" r="6" /><circle cx="332" cy="396" r="4.5" />
+                      <circle cx="344" cy="426" r="5" />
+                      <line x1="192" y1="296" x2="232" y2="310" /><line x1="212" y1="322" x2="234" y2="338" />
+                      <line x1="186" y1="356" x2="236" y2="366" /><line x1="210" y1="388" x2="240" y2="396" />
+                      <line x1="348" y1="298" x2="308" y2="310" /><line x1="330" y1="332" x2="306" y2="338" />
+                      <line x1="354" y1="364" x2="304" y2="366" /><line x1="332" y1="396" x2="300" y2="396" />
+                    </g>
+
+                    <!-- Integrated Titanium Fixture Seated Flush Inside Jawbone -->
+                    <path d="M 228 214 L 312 214 L 300 418 C 298 436 286 446 270 446 C 254 446 242 436 240 418 Z" fill="url(#an1Tit)" stroke="#0B2C3D" stroke-opacity="0.25" />
+                    <!-- Luminous Fusion Wave Rings -->
+                    <path d="M 224 268 Q 270 280 316 264" fill="none" stroke="#38BDF8" stroke-width="3" />
+                    <path d="M 227 302 Q 270 314 313 298" fill="none" stroke="#38BDF8" stroke-width="3" />
+                    <path d="M 231 336 Q 270 348 309 332" fill="none" stroke="#38BDF8" stroke-width="3" />
+                    <path d="M 236 370 Q 270 382 304 366" fill="none" stroke="#38BDF8" stroke-width="3" />
+                    <path d="M 241 402 Q 270 413 299 398" fill="none" stroke="#38BDF8" stroke-width="3" />
+                    <!-- Precision Titanium Collar Top -->
+                    <ellipse cx="270" cy="214" rx="42" ry="10" fill="#EDF7FD" stroke="#0077B6" stroke-width="1.8" />
+                    <ellipse cx="270" cy="214" rx="22" ry="5" fill="#0B2C3D" />
+                  </g>
+                </svg>
+              </div>
+
+              <!-- LAYER 03: CUSTOM TRANSLUCENT CERAMIC CROWN -->
+              <div class="studio-layer" data-anatomy-layer="2">
+                <svg viewBox="0 0 540 600" class="w-full h-full" role="img" aria-label="Custom handcrafted translucent porcelain crown on studio pedestal">
+                  <defs>
+                    <radialGradient id="an2Glow" cx="50%" cy="44%" r="50%">
+                      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.42" />
+                      <stop offset="100%" stop-color="#0B2C3D" stop-opacity="0" />
+                    </radialGradient>
+                    <radialGradient id="an2Crown" cx="35%" cy="25%" r="72%">
+                      <stop offset="0%" stop-color="#FFFFFF" />
+                      <stop offset="45%" stop-color="#EEF7FC" />
+                      <stop offset="82%" stop-color="#BBD8E9" />
+                      <stop offset="100%" stop-color="#7EA6BE" />
+                    </radialGradient>
+                  </defs>
+                  <circle cx="270" cy="276" r="220" fill="url(#an2Glow)" />
+                  <path d="M 94 526 L 94 242 A 176 176 0 0 1 446 242 L 446 526" fill="none" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.8" />
+                  <!-- Studio Pedestal -->
+                  <ellipse cx="270" cy="486" rx="158" ry="28" fill="#071E2A" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.4" />
+                  <ellipse cx="270" cy="483" rx="124" ry="20" fill="#10374B" stroke="#DFF1FA" stroke-opacity="0.3" stroke-width="1" />
+
+                  <g class="animate-studio-float">
+                    <!-- Glowing Studio Halo Behind Crown -->
+                    <circle cx="270" cy="264" r="134" fill="none" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.4" />
+                    <circle cx="270" cy="264" r="112" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="3 6" />
+                    <!-- Large Sculpted Porcelain Molar Crown -->
+                    <path
+                      d="M 164 344
+                         C 126 306 122 238 140 184
+                         C 154 142 190 124 222 136
+                         C 242 144 252 126 270 124
+                         C 288 126 298 144 318 136
+                         C 350 124 386 142 400 184
+                         C 418 238 414 306 376 344
+                         C 346 372 310 380 270 380
+                         C 230 380 194 372 164 344 Z"
+                      fill="url(#an2Crown)"
+                      stroke="#FFFFFF"
+                      stroke-width="2"
+                    />
+                    <!-- Enamel Anatomical Contours & Luster -->
+                    <path d="M 196 154 C 224 180 250 186 270 172 C 290 186 316 180 344 154" fill="none" stroke="#8EB4C9" stroke-width="3.2" stroke-linecap="round" opacity="0.55" />
+                    <path d="M 270 174 C 268 232 268 294 270 352" fill="none" stroke="#9BBFD4" stroke-width="2.4" stroke-linecap="round" opacity="0.36" />
+                    <path d="M 168 188 C 160 232 168 278 196 314" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.78" />
+                    <ellipse cx="212" cy="166" rx="22" ry="10" transform="rotate(-16 212 166)" fill="#FFFFFF" opacity="0.9" />
+                    <!-- Precision Brushed Titanium Collar Base -->
+                    <ellipse cx="270" cy="382" rx="82" ry="14" fill="#38BDF8" fill-opacity="0.24" stroke="#38BDF8" stroke-width="1.6" />
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Whisper-Quiet Replace Photo Pill (Hover-Only) -->
+              <label
+                class="opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-300 absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-navy-surface/95 border line-dark text-ink-light font-mono text-[10px] tracking-[0.12em] uppercase cursor-pointer hover:border-accent-dark"
+              >
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <span>Swap Render</span>
+                <input type="file" accept="image/*" class="sr-only photo-file-input" data-target-slot="anatomy" />
+              </label>
+            </div>
+
+            <!-- Restrained Mono Caption -->
+            <figcaption class="flex items-center justify-between gap-4 font-mono text-[11px] tracking-[0.12em] uppercase text-ink-light-muted">
+              <span id="anatomy-caption" class="caption-fade">01 / 03 &mdash; Titanium Post &middot; Exploded Architecture</span>
+              <span class="hidden sm:inline opacity-60">SDOC Implantology</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Right Column: Exact Narrative + 3 Interactive Hairline Rows -->
+        <div class="lg:col-span-6 order-1 lg:order-2 space-y-7">
+          <div class="reveal flex items-center gap-4">
+            <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ink-light-muted">02</span>
+            <span class="h-px w-10 bg-ink-light/20" aria-hidden="true"></span>
+            <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ink-light-muted">Clinical Overview</span>
+          </div>
+
+          <h2 class="reveal delay-75 font-display text-3xl sm:text-[2.75rem] font-light leading-[1.12] tracking-[-0.025em] text-ink-light">
+            What Are <span class="font-medium text-accent-dark">Dental Implants?</span>
+          </h2>
+
+          <div class="reveal delay-150 space-y-4 text-[15px] font-normal leading-[1.78] text-ink-light-muted">
+            <p>
+              Dental implants are the most effective, biomechanically sound, and esthetically appealing way to replace missing teeth. Unlike dentures or bridges, implants are a permanent solution &mdash; designed to act, feel, and look like your natural teeth.
+            </p>
+            <p>
+              A titanium post is placed into the jawbone, acting as an artificial tooth root. Once it integrates with the bone, a custom-made crown is attached &mdash; giving you a result that is virtually impossible to distinguish from your natural teeth.
+            </p>
+            <p class="text-ink-light font-medium pt-1">
+              With proper care, dental implants can last a lifetime.
+            </p>
+          </div>
+
+          <!-- 3 Quiet Interactive Rows Synced with Studio Showcase -->
+          <div class="reveal delay-225 pt-3 border-t line-dark divide-y line-dark" role="region" aria-label="Implant Component Architecture">
+            <!-- Row 01 -->
+            <div class="anatomy-row" data-open="true" data-anatomy-index="0" data-caption="01 / 03 — Titanium Post · Exploded Architecture">
+              <button type="button" aria-expanded="true" class="anatomy-trigger w-full py-4 flex items-center justify-between gap-4 text-left cursor-pointer group">
+                <span class="flex items-baseline gap-4">
+                  <span class="font-mono text-xs text-accent-dark tabular-nums">01</span>
+                  <span class="font-display text-base font-medium text-ink-light group-hover:text-accent-dark transition-colors">Titanium Post</span>
+                </span>
+                <svg class="w-4 h-4 text-ink-light-muted shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+                  <line x1="3" y1="8" x2="13" y2="8" />
+                  <line class="plus-line-v" x1="8" y1="3" x2="8" y2="13" />
+                </svg>
+              </button>
+              <div class="silent-collapse">
+                <div class="silent-collapse-inner">
+                  <p class="pb-5 pl-8 text-sm leading-relaxed text-ink-light-muted">
+                    A biocompatible titanium post positioned into the jawbone, acting as a stable artificial tooth root engineered for lifetime strength.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 02 -->
+            <div class="anatomy-row" data-open="false" data-anatomy-index="1" data-caption="02 / 03 — Osseointegration · Jawbone Fusion">
+              <button type="button" aria-expanded="false" class="anatomy-trigger w-full py-4 flex items-center justify-between gap-4 text-left cursor-pointer group">
+                <span class="flex items-baseline gap-4">
+                  <span class="font-mono text-xs text-accent-dark tabular-nums">02</span>
+                  <span class="font-display text-base font-medium text-ink-light group-hover:text-accent-dark transition-colors">Osseointegration</span>
+                </span>
+                <svg class="w-4 h-4 text-ink-light-muted shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+                  <line x1="3" y1="8" x2="13" y2="8" />
+                  <line class="plus-line-v" x1="8" y1="3" x2="8" y2="13" />
+                </svg>
+              </button>
+              <div class="silent-collapse">
+                <div class="silent-collapse-inner">
+                  <p class="pb-5 pl-8 text-sm leading-relaxed text-ink-light-muted">
+                    The titanium root naturally fuses with the surrounding jawbone over a few months, preserving bone density and anchoring the restoration permanently.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 03 -->
+            <div class="anatomy-row" data-open="false" data-anatomy-index="2" data-caption="03 / 03 — Custom Crown · Translucent Porcelain">
+              <button type="button" aria-expanded="false" class="anatomy-trigger w-full py-4 flex items-center justify-between gap-4 text-left cursor-pointer group">
+                <span class="flex items-baseline gap-4">
+                  <span class="font-mono text-xs text-accent-dark tabular-nums">03</span>
+                  <span class="font-display text-base font-medium text-ink-light group-hover:text-accent-dark transition-colors">Custom Crown</span>
+                </span>
+                <svg class="w-4 h-4 text-ink-light-muted shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+                  <line x1="3" y1="8" x2="13" y2="8" />
+                  <line class="plus-line-v" x1="8" y1="3" x2="8" y2="13" />
+                </svg>
+              </button>
+              <div class="silent-collapse">
+                <div class="silent-collapse-inner">
+                  <p class="pb-5 pl-8 text-sm leading-relaxed text-ink-light-muted">
+                    A custom-made porcelain crown matched to your natural enamel shade and bite contours &mdash; virtually indistinguishable from your natural teeth.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 03 — WHY CHOOSE DENTAL IMPLANTS? (LIGHT SKY BLUE #DFF1FA)
+         Architectural Hairline Grid + Bespoke Minimalist Studio Medallion Icons
+         ====================================================================== -->
+    <section
+      id="section-03"
+      data-theme="light"
+      class="snap-section min-h-[100svh] flex items-center bg-skybase text-ink-dark py-24 lg:py-28"
+    >
+      <div class="max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="reveal flex items-center gap-4">
+              <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ink-muted">03</span>
+              <span class="h-px w-10 bg-ink-dark/20" aria-hidden="true"></span>
+              <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ink-muted">Clinical Advantages</span>
+            </div>
+            <h2 class="reveal delay-75 font-display text-3xl sm:text-[2.75rem] font-light leading-[1.12] tracking-[-0.025em] text-ink-dark">
+              Why Choose <span class="font-medium text-accent-light">Dental Implants?</span>
+            </h2>
+          </div>
+          <div class="lg:col-span-5 lg:text-right">
+            <p class="reveal delay-150 text-sm sm:text-[15px] leading-relaxed text-ink-muted max-w-sm lg:ml-auto">
+              Engineered to restore biological strength, long-term jawbone stability, and effortless aesthetics.
+            </p>
+          </div>
+        </div>
+
+        <!-- Hairline Grid (5 Advantages with Bespoke Studio Medallions) -->
+        <div class="reveal delay-150 rounded-xl overflow-hidden border line-light bg-ink-dark/[0.11] grid grid-cols-1 md:grid-cols-6 gap-px">
+
+          <!-- 01 Natural Look & Feel -->
+          <article class="md:col-span-3 bg-skybase-surface p-8 sm:p-10 flex flex-col justify-between gap-10 transition-colors duration-300 hover:bg-skybase">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs tracking-[0.14em] text-accent-light tabular-nums">01</span>
+              <span class="w-11 h-11 rounded-lg border line-light bg-skybase flex items-center justify-center text-accent-light" aria-hidden="true">
+                <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 19c-2-2.2-2.8-5.5-1.8-8.8.8-2.6 2.8-3.6 4.8-2.8 1.2.5 2.8.5 4 0 2-.8 4 .2 4.8 2.8 1 3.3.2 6.6-1.8 8.8-1.4 1.5-3.2 2-5 2s-3.6-.5-5-2Z" />
+                  <path d="M11.5 11.5c1.5 1 3.5 1 5 0" stroke-opacity="0.55" />
+                </svg>
+              </span>
+            </div>
+            <div class="space-y-3">
+              <h3 class="font-display text-xl sm:text-2xl font-medium tracking-[-0.015em] text-ink-dark">Natural Look &amp; Feel</h3>
+              <p class="text-sm sm:text-[15px] leading-[1.7] text-ink-muted max-w-md">
+                Implants are designed to blend seamlessly with your existing teeth &mdash; no one will know the difference.
+              </p>
+            </div>
+          </article>
+
+          <!-- 02 Long-Term Durability -->
+          <article class="md:col-span-3 bg-skybase-surface p-8 sm:p-10 flex flex-col justify-between gap-10 transition-colors duration-300 hover:bg-skybase">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs tracking-[0.14em] text-accent-light tabular-nums">02</span>
+              <span class="w-11 h-11 rounded-lg border line-light bg-skybase flex items-center justify-center text-accent-light" aria-hidden="true">
+                <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 5v18" />
+                  <path d="M10 9.5h8M10.5 13.5h7M11 17.5h6" />
+                  <circle cx="14" cy="14" r="10" stroke-opacity="0.3" />
+                </svg>
+              </span>
+            </div>
+            <div class="space-y-3">
+              <h3 class="font-display text-xl sm:text-2xl font-medium tracking-[-0.015em] text-ink-dark">Long-Term Durability</h3>
+              <p class="text-sm sm:text-[15px] leading-[1.7] text-ink-muted max-w-md">
+                Built to last, dental implants offer the strength and stability of natural tooth roots.
+              </p>
+            </div>
+          </article>
+
+          <!-- 03 Protect Your Jawbone & Gums -->
+          <article class="md:col-span-2 bg-skybase-surface p-8 sm:p-10 flex flex-col justify-between gap-10 transition-colors duration-300 hover:bg-skybase">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs tracking-[0.14em] text-accent-light tabular-nums">03</span>
+              <span class="w-11 h-11 rounded-lg border line-light bg-skybase flex items-center justify-center text-accent-light" aria-hidden="true">
+                <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 4.5 21.5 7.5v6.2c0 4.6-3.1 8.4-7.5 9.8-4.4-1.4-7.5-5.2-7.5-9.8V7.5L14 4.5Z" />
+                  <path d="M10.8 14.2 13 16.4l4.5-4.8" />
+                </svg>
+              </span>
+            </div>
+            <div class="space-y-3">
+              <h3 class="font-display text-xl font-medium tracking-[-0.015em] text-ink-dark">Protect Your Jawbone &amp; Gums</h3>
+              <p class="text-sm leading-[1.7] text-ink-muted">
+                Replacing a missing tooth with an implant helps prevent bone loss and stops the progression of gum disease.
+              </p>
+            </div>
+          </article>
+
+          <!-- 04 Restore Full Function -->
+          <article class="md:col-span-2 bg-skybase-surface p-8 sm:p-10 flex flex-col justify-between gap-10 transition-colors duration-300 hover:bg-skybase">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs tracking-[0.14em] text-accent-light tabular-nums">04</span>
+              <span class="w-11 h-11 rounded-lg border line-light bg-skybase flex items-center justify-center text-accent-light" aria-hidden="true">
+                <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 14c2.2 3.2 4.6 4.8 7 4.8s4.8-1.6 7-4.8" />
+                  <path d="M7 14c2.2-3.2 4.6-4.8 7-4.8s4.8 1.6 7 4.8" stroke-opacity="0.35" />
+                  <circle cx="14" cy="14" r="2" fill="currentColor" />
+                </svg>
+              </span>
+            </div>
+            <div class="space-y-3">
+              <h3 class="font-display text-xl font-medium tracking-[-0.015em] text-ink-dark">Restore Full Function</h3>
+              <p class="text-sm leading-[1.7] text-ink-muted">
+                Eat, speak, and smile with confidence &mdash; implants restore your bite just like natural teeth.
+              </p>
+            </div>
+          </article>
+
+          <!-- 05 Single Tooth or Full Mouth -->
+          <article class="md:col-span-2 bg-skybase-surface p-8 sm:p-10 flex flex-col justify-between gap-10 transition-colors duration-300 hover:bg-skybase">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs tracking-[0.14em] text-accent-light tabular-nums">05</span>
+              <span class="w-11 h-11 rounded-lg border line-light bg-skybase flex items-center justify-center text-accent-light" aria-hidden="true">
+                <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5.5 16c2.5 3.6 5.4 5.2 8.5 5.2s6-1.6 8.5-5.2" />
+                  <rect x="7.5" y="10" width="3.5" height="5.5" rx="1.5" />
+                  <rect x="12.25" y="9" width="3.5" height="6.5" rx="1.5" />
+                  <rect x="17" y="10" width="3.5" height="5.5" rx="1.5" />
+                </svg>
+              </span>
+            </div>
+            <div class="space-y-3">
+              <h3 class="font-display text-xl font-medium tracking-[-0.015em] text-ink-dark">Single Tooth or Full Mouth</h3>
+              <p class="text-sm leading-[1.7] text-ink-muted">
+                Whether you're missing one tooth or several, SDOC offers tailored implant solutions for every case.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 04 — WHY CHOOSE SDO CENTER FOR YOUR IMPLANTS? (DARK #0B2C3D)
+         Sculptural Studio Dental Arch Showcase Left + 6 SDOC Pillars Right
+         ====================================================================== -->
+    <section
+      id="section-04"
+      data-theme="dark"
+      class="snap-section min-h-[100svh] flex items-center bg-navy text-ink-light py-24 lg:py-28"
+    >
+      <div class="max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+        <!-- Left Column: Sculptural Studio Showcase Inspired Directly by Clear Aligners Studio.jpg -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="reveal flex items-center gap-4 lg:mb-6">
+            <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ink-light-muted">04</span>
+            <span class="h-px w-10 bg-ink-light/20" aria-hidden="true"></span>
+            <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ink-light-muted">The SDOC Standard</span>
+          </div>
+
+          <figure class="reveal delay-75 space-y-3.5">
+            <div
+              class="photo-frame-dark group relative w-full h-[390px] sm:h-[480px] lg:h-[560px] rounded-xl overflow-hidden border line-dark bg-navy-surface flex items-center justify-center"
+              data-swap-slot="clinic"
+            >
+              <img id="clinic-custom-img" src="" alt="Custom SDOC Studio Render" class="custom-photo-overlay" />
+
+              <!-- Sculptural Full-Arch Restoration Showcase on Circular Pedestal with Glowing Archways -->
+              <svg viewBox="0 0 520 580" class="w-full h-full" role="img" aria-label="Sculptural full-arch dental implant restoration on illuminated studio pedestal">
+                <defs>
+                  <radialGradient id="sdocGlow" cx="50%" cy="46%" r="52%">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45" />
+                    <stop offset="55%" stop-color="#0077B6" stop-opacity="0.16" />
+                    <stop offset="100%" stop-color="#0B2C3D" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="sdocArchLight" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#DFF1FA" stop-opacity="0.95" />
+                    <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.05" />
+                  </linearGradient>
+                  <linearGradient id="sdocShellNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#071E2A" />
+                    <stop offset="48%" stop-color="#0E3B52" />
+                    <stop offset="82%" stop-color="#0077B6" />
+                    <stop offset="100%" stop-color="#38BDF8" />
+                  </linearGradient>
+                  <linearGradient id="sdocGlassArch" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72" />
+                    <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#DFF1FA" stop-opacity="0.52" />
+                  </linearGradient>
+                  <radialGradient id="sdocTooth" cx="38%" cy="28%" r="70%">
+                    <stop offset="0%" stop-color="#FFFFFF" />
+                    <stop offset="65%" stop-color="#DFF1FA" />
+                    <stop offset="100%" stop-color="#9AC1D6" />
+                  </radialGradient>
+                </defs>
+
+                <circle cx="260" cy="272" r="225" fill="url(#sdocGlow)" class="animate-halo-pulse" />
+
+                <!-- Twin Side Architectural Light Archways + Center Halo (Echoing Clear Aligners Studio.jpg) -->
+                <path d="M 18 520 L 18 270 A 48 48 0 0 1 114 270 L 114 520" fill="none" stroke="url(#sdocArchLight)" stroke-width="2" opacity="0.45" />
+                <path d="M 406 520 L 406 270 A 48 48 0 0 1 502 270 L 502 520" fill="none" stroke="url(#sdocArchLight)" stroke-width="2" opacity="0.45" />
+                <circle cx="260" cy="252" r="144" fill="none" stroke="url(#sdocArchLight)" stroke-width="2.4" />
+                <circle cx="260" cy="252" r="112" fill="none" stroke="#38BDF8" stroke-opacity="0.42" stroke-width="1.2" />
+
+                <!-- Sleek Circular Studio Pedestal -->
+                <ellipse cx="260" cy="488" rx="176" ry="28" fill="#071E2A" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.5" />
+                <ellipse cx="260" cy="482" rx="156" ry="23" fill="#10374B" stroke="#DFF1FA" stroke-opacity="0.35" stroke-width="1.1" />
+                <ellipse cx="260" cy="481" rx="126" ry="17" fill="none" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.2" />
+
+                <!-- Sculptural Precision Dental Arch & Translucent Digital Shield -->
+                <g class="animate-studio-float">
+                  <!-- Sculpted Deep-Navy & Electric Sky Base Cradle -->
+                  <path
+                    d="M 110 342
+                       C 118 424 188 456 272 448
+                       C 356 440 422 364 446 254
+                       C 424 282 386 322 332 346
+                       C 256 380 164 380 110 342 Z"
+                    fill="url(#sdocShellNavy)"
+                    stroke="#38BDF8"
+                    stroke-width="1.8"
+                  />
+                  <!-- Fine Luminous Trim Curve -->
+                  <path d="M 116 356 C 176 392 264 392 340 356 C 388 334 420 298 440 266" fill="none" stroke="#DFF1FA" stroke-width="1.4" opacity="0.78" />
+
+                  <!-- Embedded Titanium Implant Roots Visible Through Translucent Gum Matrix -->
+                  <g fill="#DFF1FA" fill-opacity="0.36" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1">
+                    <rect x="160" y="328" width="12" height="38" rx="5" transform="rotate(-12 166 347)" />
+                    <rect x="234" y="338" width="13" height="42" rx="5" />
+                    <rect x="312" y="324" width="13" height="40" rx="5" transform="rotate(10 318 344)" />
+                    <rect x="374" y="294" width="12" height="36" rx="5" transform="rotate(18 380 312)" />
+                  </g>
+
+                  <!-- Sculpted Pearlescent Teeth Arch -->
+                  <g stroke="#FFFFFF" stroke-width="1">
+                    <rect x="122" y="256" width="32" height="58" rx="14" transform="rotate(-10 138 285)" fill="url(#sdocTooth)" />
+                    <rect x="155" y="264" width="34" height="62" rx="14" transform="rotate(-6 172 295)" fill="url(#sdocTooth)" />
+                    <rect x="191" y="268" width="36" height="66" rx="14" transform="rotate(-2 209 301)" fill="url(#sdocTooth)" />
+                    <rect x="230" y="268" width="38" height="68" rx="15" fill="url(#sdocTooth)" />
+                    <rect x="271" y="264" width="37" height="66" rx="15" transform="rotate(3 289 297)" fill="url(#sdocTooth)" />
+                    <rect x="310" y="254" width="36" height="64" rx="14" transform="rotate(7 328 286)" fill="url(#sdocTooth)" />
+                    <rect x="348" y="240" width="35" height="60" rx="14" transform="rotate(11 365 270)" fill="url(#sdocTooth)" />
+                    <rect x="383" y="224" width="33" height="54" rx="14" transform="rotate(16 399 251)" fill="url(#sdocTooth)" />
+                  </g>
+
+                  <!-- Translucent Glass-Like Digital Precision Contour Overlay -->
+                  <path
+                    d="M 114 252
+                       C 178 276 266 276 340 248
+                       C 380 232 412 208 430 190
+                       L 422 266
+                       C 376 312 316 340 246 346
+                       C 184 352 136 336 112 308 Z"
+                    fill="url(#sdocGlassArch)"
+                    stroke="#FFFFFF"
+                    stroke-opacity="0.7"
+                    stroke-width="1.3"
+                  />
+
+                  <!-- Precision Orbital Scan Ring -->
+                  <ellipse cx="266" cy="296" rx="194" ry="52" transform="rotate(-11 266 296)" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-opacity="0.65" />
+                </g>
+              </svg>
+
+              <!-- Hover-Only Custom Render Upload -->
+              <label
+                class="opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-300 absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-navy-surface/95 border line-dark text-ink-light font-mono text-[10px] tracking-[0.12em] uppercase cursor-pointer hover:border-accent-dark"
+              >
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <span>Swap Render</span>
+                <input type="file" accept="image/*" class="sr-only photo-file-input" data-target-overlay="clinic-custom-img" />
+              </label>
+            </div>
+            <figcaption class="flex items-center justify-between font-mono text-[11px] tracking-[0.12em] uppercase text-ink-light-muted">
+              <span>Al Mushrif &middot; W24-01, Abu Dhabi</span>
+              <span>Digital Implant Studio</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Right Column: Editorial Intro + 6 Exact SDOC Pillars -->
+        <div class="lg:col-span-7 space-y-8">
+          <div class="space-y-5">
+            <h2 class="reveal delay-75 font-display text-3xl sm:text-[2.75rem] font-light leading-[1.12] tracking-[-0.025em] text-ink-light">
+              Why Choose <span class="font-medium text-accent-dark">SDO Center</span> for Your Implants?
+            </h2>
+            <p class="reveal delay-150 text-[15px] sm:text-base leading-[1.75] text-ink-light-muted max-w-2xl">
+              At Specialized Dental &amp; Orthodontics Center, we combine specialist expertise with a patient-first approach to deliver implant results that look and feel completely natural.
+            </p>
+          </div>
+
+          <ul class="reveal delay-225 border-t line-dark divide-y line-dark">
+            <li class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+              <span class="sm:col-span-5 flex items-baseline gap-3.5">
+                <span class="font-mono text-[11px] text-accent-dark tabular-nums">01</span>
+                <span class="font-display text-base font-medium text-ink-light">Experienced Specialists</span>
+              </span>
+              <p class="sm:col-span-7 text-sm leading-relaxed text-ink-light-muted pl-7 sm:pl-0">
+                Our doctors bring years of expertise in implant dentistry and restorative care.
+              </p>
+            </li>
+            <li class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+              <span class="sm:col-span-5 flex items-baseline gap-3.5">
+                <span class="font-mono text-[11px] text-accent-dark tabular-nums">02</span>
+                <span class="font-display text-base font-medium text-ink-light">Modern Technology</span>
+              </span>
+              <p class="sm:col-span-7 text-sm leading-relaxed text-ink-light-muted pl-7 sm:pl-0">
+                Precise diagnostics and treatment planning for predictable, lasting results.
+              </p>
+            </li>
+            <li class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+              <span class="sm:col-span-5 flex items-baseline gap-3.5">
+                <span class="font-mono text-[11px] text-accent-dark tabular-nums">03</span>
+                <span class="font-display text-base font-medium text-ink-light">Patient-Centered Care</span>
+              </span>
+              <p class="sm:col-span-7 text-sm leading-relaxed text-ink-light-muted pl-7 sm:pl-0">
+                Every treatment plan is tailored to your individual needs, with full transparency at every step.
+              </p>
+            </li>
+            <li class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+              <span class="sm:col-span-5 flex items-baseline gap-3.5">
+                <span class="font-mono text-[11px] text-accent-dark tabular-nums">04</span>
+                <span class="font-display text-base font-medium text-ink-light">Convenient Location</span>
+              </span>
+              <p class="sm:col-span-7 text-sm leading-relaxed text-ink-light-muted pl-7 sm:pl-0">
+                Easily accessible in Al Mushrif, Abu Dhabi.
+              </p>
+            </li>
+            <li class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+              <span class="sm:col-span-5 flex items-baseline gap-3.5">
+                <span class="font-mono text-[11px] text-accent-dark tabular-nums">05</span>
+                <span class="font-display text-base font-medium text-ink-light">Bilingual Team</span>
+              </span>
+              <p class="sm:col-span-7 text-sm leading-relaxed text-ink-light-muted pl-7 sm:pl-0">
+                Comfortable communication in both English and Arabic.
+              </p>
+            </li>
+            <li class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+              <span class="sm:col-span-5 flex items-baseline gap-3.5">
+                <span class="font-mono text-[11px] text-accent-dark tabular-nums">06</span>
+                <span class="font-display text-base font-medium text-ink-light">Quick &amp; Easy Booking</span>
+              </span>
+              <p class="sm:col-span-7 text-sm leading-relaxed text-ink-light-muted pl-7 sm:pl-0">
+                Online, phone, or WhatsApp appointments available.
+              </p>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 05 — THE DENTAL IMPLANT PROCESS (LIGHT SKY BLUE #DFF1FA)
+         Scroll-Driven 2-Column Sticky Experience: 5 Steps Left + Smooth Cross-Fading Studio Icons Right
+         ====================================================================== -->
+    <section
+      id="section-05"
+      data-theme="light"
+      class="snap-section bg-skybase text-ink-dark py-24 lg:py-32"
+      style="overflow-x: clip;"
+    >
+      <div class="max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-14">
+
+        <!-- Section Header -->
+        <div class="max-w-2xl space-y-5 mb-14 lg:mb-20">
+          <div class="reveal flex items-center gap-4">
+            <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ink-muted">05</span>
+            <span class="h-px w-10 bg-ink-dark/20" aria-hidden="true"></span>
+            <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ink-muted">Clinical Pathway</span>
+          </div>
+          <h2 class="reveal delay-75 font-display text-3xl sm:text-[2.75rem] font-light leading-[1.12] tracking-[-0.025em] text-ink-dark">
+            The Dental Implant <span class="font-medium text-accent-light">Process</span>
+          </h2>
+          <p class="reveal delay-150 text-sm sm:text-[15px] leading-[1.75] text-ink-muted">
+            Scroll gently through each stage to see how our specialists guide your restoration from 3D digital imaging to final crown placement.
+          </p>
+        </div>
+
+        <!-- 2-Column Scroll-Driven Sticky Grid -->
+        <div class="process-layout-grid">
+
+          <!-- Left Column: Vertical Scroll-Synced Spine + 5 Process Step Cards -->
+          <div id="process-timeline" class="relative pl-9 sm:pl-12">
+            <!-- Base Hairline Spine -->
+            <div class="absolute left-[7px] top-4 bottom-4 w-px bg-ink-dark/15" aria-hidden="true"></div>
+            <!-- Scroll-Filled Progress Spine -->
+            <div
+              id="process-spine-fill"
+              class="absolute left-[7px] top-4 w-px bg-accent-light transition-[height] duration-150 ease-out"
+              style="height: 0%;"
+              aria-hidden="true"
+            ></div>
+
+            <ol class="space-y-8 lg:space-y-6">
+
+              <!-- Step 01 -->
+              <li
+                class="reveal process-step-card relative rounded-xl p-6 sm:p-8 border border-accent-light/40 bg-skybase-surface cursor-pointer"
+                data-process-step="0"
+                data-active="true"
+                data-caption="01 / 05 — Free Consultation & Assessment"
+                tabindex="0"
+                role="button"
+                aria-label="Step 01: Free Consultation and Assessment"
+              >
+                <span class="step-tick absolute -left-9 sm:-left-12 top-8 lg:top-1/2 lg:-translate-y-1/2 w-[15px] h-[15px] rounded-full bg-accent-light border border-accent-light transition-colors duration-300"></span>
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="font-mono text-xs tracking-[0.16em] text-accent-light tabular-nums">STEP 01</span>
+                    <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-ink-muted">3D CBCT Diagnostics</span>
+                  </div>
+                  <h3 class="font-display text-xl sm:text-2xl font-medium tracking-[-0.015em] text-ink-dark">
+                    Free Consultation &amp; Assessment
+                  </h3>
+                  <p class="text-sm sm:text-[15px] leading-[1.75] text-ink-muted max-w-xl">
+                    A thorough examination and digital imaging to evaluate your jawbone and oral health.
+                  </p>
+                </div>
+                <div class="process-mobile-media mt-6 rounded-lg overflow-hidden border line-light bg-navy h-64 sm:h-72 flex items-center justify-center" data-mobile-clone="0"></div>
+              </li>
+
+              <!-- Step 02 -->
+              <li
+                class="reveal process-step-card relative rounded-xl p-6 sm:p-8 border line-light bg-transparent cursor-pointer"
+                data-process-step="1"
+                data-active="false"
+                data-caption="02 / 05 — Personalized Treatment Plan"
+                tabindex="0"
+                role="button"
+                aria-label="Step 02: Personalized Treatment Plan"
+              >
+                <span class="step-tick absolute -left-9 sm:-left-12 top-8 lg:top-1/2 lg:-translate-y-1/2 w-[15px] h-[15px] rounded-full bg-skybase border border-ink-dark/25 transition-colors duration-300"></span>
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="font-mono text-xs tracking-[0.16em] text-accent-light tabular-nums">STEP 02</span>
+                    <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-ink-muted">Digital Surgical Guide</span>
+                  </div>
+                  <h3 class="font-display text-xl sm:text-2xl font-medium tracking-[-0.015em] text-ink-dark">
+                    Personalized Treatment Plan
+                  </h3>
+                  <p class="text-sm sm:text-[15px] leading-[1.75] text-ink-muted max-w-xl">
+                    Our specialists design a plan tailored to your specific needs and goals.
+                  </p>
+                </div>
+                <div class="process-mobile-media mt-6 rounded-lg overflow-hidden border line-light bg-skybase h-64 sm:h-72 flex items-center justify-center" data-mobile-clone="1"></div>
+              </li>
+
+              <!-- Step 03 -->
+              <li
+                class="reveal process-step-card relative rounded-xl p-6 sm:p-8 border line-light bg-transparent cursor-pointer"
+                data-process-step="2"
+                data-active="false"
+                data-caption="03 / 05 — Implant Placement"
+                tabindex="0"
+                role="button"
+                aria-label="Step 03: Implant Placement"
+              >
+                <span class="step-tick absolute -left-9 sm:-left-12 top-8 lg:top-1/2 lg:-translate-y-1/2 w-[15px] h-[15px] rounded-full bg-skybase border border-ink-dark/25 transition-colors duration-300"></span>
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="font-mono text-xs tracking-[0.16em] text-accent-light tabular-nums">STEP 03</span>
+                    <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-ink-muted">Guided Microsurgery</span>
+                  </div>
+                  <h3 class="font-display text-xl sm:text-2xl font-medium tracking-[-0.015em] text-ink-dark">
+                    Implant Placement
+                  </h3>
+                  <p class="text-sm sm:text-[15px] leading-[1.75] text-ink-muted max-w-xl">
+                    The titanium implant post is precisely placed into the jawbone under local anesthesia.
+                  </p>
+                </div>
+                <div class="process-mobile-media mt-6 rounded-lg overflow-hidden border line-light bg-navy h-64 sm:h-72 flex items-center justify-center" data-mobile-clone="2"></div>
+              </li>
+
+              <!-- Step 04 -->
+              <li
+                class="reveal process-step-card relative rounded-xl p-6 sm:p-8 border line-light bg-transparent cursor-pointer"
+                data-process-step="3"
+                data-active="false"
+                data-caption="04 / 05 — Healing & Integration"
+                tabindex="0"
+                role="button"
+                aria-label="Step 04: Healing and Integration"
+              >
+                <span class="step-tick absolute -left-9 sm:-left-12 top-8 lg:top-1/2 lg:-translate-y-1/2 w-[15px] h-[15px] rounded-full bg-skybase border border-ink-dark/25 transition-colors duration-300"></span>
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="font-mono text-xs tracking-[0.16em] text-accent-light tabular-nums">STEP 04</span>
+                    <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-ink-muted">Biological Fusion</span>
+                  </div>
+                  <h3 class="font-display text-xl sm:text-2xl font-medium tracking-[-0.015em] text-ink-dark">
+                    Healing &amp; Integration
+                  </h3>
+                  <p class="text-sm sm:text-[15px] leading-[1.75] text-ink-muted max-w-xl">
+                    The implant fuses with the bone over a few months for a strong, stable foundation.
+                  </p>
+                </div>
+                <div class="process-mobile-media mt-6 rounded-lg overflow-hidden border line-light bg-skybase h-64 sm:h-72 flex items-center justify-center" data-mobile-clone="3"></div>
+              </li>
+
+              <!-- Step 05 -->
+              <li
+                class="reveal process-step-card relative rounded-xl p-6 sm:p-8 border line-light bg-transparent cursor-pointer"
+                data-process-step="4"
+                data-active="false"
+                data-caption="05 / 05 — Custom Crown Placement"
+                tabindex="0"
+                role="button"
+                aria-label="Step 05: Custom Crown Placement"
+              >
+                <span class="step-tick absolute -left-9 sm:-left-12 top-8 lg:top-1/2 lg:-translate-y-1/2 w-[15px] h-[15px] rounded-full bg-skybase border border-ink-dark/25 transition-colors duration-300"></span>
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="font-mono text-xs tracking-[0.16em] text-accent-light tabular-nums">STEP 05</span>
+                    <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-ink-muted">Final Ceramic Crown</span>
+                  </div>
+                  <h3 class="font-display text-xl sm:text-2xl font-medium tracking-[-0.015em] text-ink-dark">
+                    Custom Crown Placement
+                  </h3>
+                  <p class="text-sm sm:text-[15px] leading-[1.75] text-ink-muted max-w-xl">
+                    A natural-looking crown is fitted, completing your new smile.
+                  </p>
+                </div>
+                <div class="process-mobile-media mt-6 rounded-lg overflow-hidden border line-light bg-skybase h-64 sm:h-72 flex items-center justify-center" data-mobile-clone="4"></div>
+              </li>
+
+            </ol>
+          </div>
+
+          <!-- Right Column: Sticky Smooth Cross-Fading 5-Stage Sculptural Studio Visuals (Desktop >= 960px) -->
+          <div class="process-sticky-col">
+            <div class="reveal delay-150 space-y-4">
+              <div
+                id="process-visual-stage"
+                class="photo-frame group relative w-full h-[66vh] min-h-[490px] max-h-[640px] rounded-xl overflow-hidden border line-light bg-navy"
+                data-swap-slot="process"
+                data-active-index="0"
+              >
+                <!-- Optional Custom Render Overlays for All 5 Steps -->
+                <img id="process-custom-0" src="" alt="Custom Step 01 Visual" class="custom-photo-overlay" />
+                <img id="process-custom-1" src="" alt="Custom Step 02 Visual" class="custom-photo-overlay" />
+                <img id="process-custom-2" src="" alt="Custom Step 03 Visual" class="custom-photo-overlay" />
+                <img id="process-custom-3" src="" alt="Custom Step 04 Visual" class="custom-photo-overlay" />
+                <img id="process-custom-4" src="" alt="Custom Step 05 Visual" class="custom-photo-overlay" />
+
+                <!-- STAGE 01: FREE CONSULTATION & 3D DIGITAL CBCT SCANNER -->
+                <div class="studio-layer is-active bg-navy" data-process-layer="0">
+                  <svg viewBox="0 0 540 600" class="w-full h-full" role="img" aria-label="Step 01: 3D digital CBCT jawbone diagnostic scan studio icon">
+                    <defs>
+                      <radialGradient id="pr0Glow" cx="50%" cy="46%" r="52%">
+                        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.46" />
+                        <stop offset="65%" stop-color="#0077B6" stop-opacity="0.14" />
+                        <stop offset="100%" stop-color="#0B2C3D" stop-opacity="0" />
+                      </radialGradient>
+                      <linearGradient id="pr0ScanPlane" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
+                        <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.85" />
+                        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="540" height="600" fill="#0B2C3D" />
+                    <circle cx="270" cy="276" r="230" fill="url(#pr0Glow)" />
+                    <path d="M 88 532 L 88 232 A 182 182 0 0 1 452 232 L 452 532" fill="none" stroke="#38BDF8" stroke-opacity="0.38" stroke-width="1.8" />
+                    <!-- Pedestal -->
+                    <ellipse cx="270" cy="500" rx="162" ry="26" fill="#071E2A" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.4" />
+                    <ellipse cx="270" cy="496" rx="126" ry="18" fill="#10374B" stroke="#DFF1FA" stroke-opacity="0.3" />
+                    <!-- Holographic 3D Wireframe Jaw & Scanning Orb -->
+                    <g class="animate-studio-float">
+                      <circle cx="270" cy="284" r="146" fill="none" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="4 6" />
+                      <ellipse cx="270" cy="284" rx="146" ry="52" fill="none" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.2" />
+                      <ellipse cx="270" cy="284" rx="52" ry="146" fill="none" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.1" />
+                      <!-- Holographic Dental Arch Scan -->
+                      <path d="M 164 294 C 174 374 218 408 270 408 C 322 408 366 374 376 294 C 338 320 202 320 164 294 Z" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-width="1.8" />
+                      <!-- Luminous Teeth Silhouettes in CBCT View -->
+                      <g fill="#DFF1FA" fill-opacity="0.82" stroke="#38BDF8" stroke-width="1">
+                        <rect x="184" y="256" width="22" height="44" rx="8" />
+                        <rect x="210" y="264" width="24" height="48" rx="9" />
+                        <rect x="238" y="268" width="26" height="50" rx="9" />
+                        <rect x="276" y="268" width="26" height="50" rx="9" />
+                        <rect x="306" y="264" width="24" height="48" rx="9" />
+                        <rect x="334" y="256" width="22" height="44" rx="8" />
+                      </g>
+                      <!-- Target Site Digital Reticle for Missing Tooth -->
+                      <circle cx="270" cy="348" r="24" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.8" />
+                      <line x1="270" y1="316" x2="270" y2="380" stroke="#DFF1FA" stroke-width="1.2" />
+                      <line x1="238" y1="348" x2="302" y2="348" stroke="#DFF1FA" stroke-width="1.2" />
+                      <!-- Luminous Diagnostic Scan Beam -->
+                      <rect x="116" y="294" width="308" height="3" rx="1.5" fill="url(#pr0ScanPlane)" />
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- STAGE 02: PERSONALIZED TREATMENT PLAN (CLEAR SURGICAL GUIDE OVER SCULPTED ARCH) -->
+                <div class="studio-layer bg-skybase-surface" data-process-layer="1">
+                  <svg viewBox="0 0 540 600" class="w-full h-full" role="img" aria-label="Step 02: Clear digital surgical guide floating above sculpted dental arch">
+                    <defs>
+                      <radialGradient id="pr1Glow" cx="50%" cy="46%" r="54%">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+                        <stop offset="48%" stop-color="#38BDF8" stop-opacity="0.28" />
+                        <stop offset="100%" stop-color="#DFF1FA" stop-opacity="0" />
+                      </radialGradient>
+                      <linearGradient id="pr1NavyBase" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#0B2C3D" />
+                        <stop offset="60%" stop-color="#0077B6" />
+                        <stop offset="100%" stop-color="#38BDF8" />
+                      </linearGradient>
+                      <linearGradient id="pr1Guide" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88" />
+                        <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.28" />
+                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.72" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="540" height="600" fill="#EDF7FD" />
+                    <circle cx="270" cy="284" r="240" fill="url(#pr1Glow)" />
+                    <path d="M 88 532 L 88 232 A 182 182 0 0 1 452 232 L 452 532" fill="none" stroke="#0077B6" stroke-opacity="0.22" stroke-width="1.8" />
+                    <!-- Pedestal -->
+                    <ellipse cx="270" cy="498" rx="164" ry="26" fill="#DFF1FA" stroke="#0B2C3D" stroke-opacity="0.22" stroke-width="1.5" />
+                    <ellipse cx="270" cy="495" rx="134" ry="20" fill="none" stroke="#0077B6" stroke-opacity="0.45" stroke-width="1.4" />
+
+                    <g class="animate-studio-float">
+                      <!-- Lower Sculpted Dental Arch on Navy & Sky Cradle -->
+                      <path d="M 122 362 C 134 438 200 462 278 456 C 356 450 412 396 430 318 C 378 360 202 384 122 362 Z" fill="url(#pr1NavyBase)" />
+                      <g fill="#FFFFFF" stroke="#0B2C3D" stroke-opacity="0.18" stroke-width="1.1">
+                        <rect x="140" y="302" width="32" height="58" rx="13" transform="rotate(-8 156 331)" />
+                        <rect x="176" y="308" width="35" height="62" rx="14" transform="rotate(-3 193 339)" />
+                        <rect x="215" y="310" width="37" height="64" rx="14" />
+                        <rect x="256" y="308" width="37" height="64" rx="14" />
+                        <rect x="297" y="302" width="35" height="62" rx="14" transform="rotate(4 314 333)" />
+                        <rect x="336" y="290" width="34" height="58" rx="13" transform="rotate(9 353 319)" />
+                        <rect x="372" y="274" width="32" height="54" rx="13" transform="rotate(14 388 301)" />
+                      </g>
+
+                      <!-- Precision Alignment Vectors Connecting Guide to Arch -->
+                      <g stroke="#0077B6" stroke-dasharray="3 5" stroke-width="1.3" opacity="0.65">
+                        <line x1="186" y1="228" x2="192" y2="306" />
+                        <line x1="274" y1="226" x2="274" y2="304" />
+                        <line x1="354" y1="208" x2="352" y2="288" />
+                      </g>
+
+                      <!-- Floating Crystal-Clear Custom Surgical Guide (Directly Inspired by Clear Aligners Studio.jpg) -->
+                      <path
+                        d="M 134 198
+                           C 196 226 286 224 358 194
+                           C 386 182 406 164 414 148
+                           L 404 206
+                           C 356 244 294 260 226 258
+                           C 176 256 144 242 130 226 Z"
+                        fill="url(#pr1Guide)"
+                        stroke="#0077B6"
+                        stroke-opacity="0.55"
+                        stroke-width="1.6"
+                      />
+                      <!-- Titanium Guided-Surgery Sleeve Port in Guide -->
+                      <ellipse cx="274" cy="222" rx="18" ry="8" fill="#0B2C3D" stroke="#38BDF8" stroke-width="2" />
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- STAGE 03: IMPLANT PLACEMENT (PRECISION TITANIUM FIXTURE & LASER AXIS) -->
+                <div class="studio-layer bg-navy" data-process-layer="2">
+                  <svg viewBox="0 0 540 600" class="w-full h-full" role="img" aria-label="Step 03: Precision guided titanium implant placement studio icon">
+                    <defs>
+                      <radialGradient id="pr2Glow" cx="50%" cy="48%" r="50%">
+                        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.4" />
+                        <stop offset="100%" stop-color="#0B2C3D" stop-opacity="0" />
+                      </radialGradient>
+                      <linearGradient id="pr2Tit" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#1E4154" />
+                        <stop offset="32%" stop-color="#9AC1D6" />
+                        <stop offset="50%" stop-color="#FFFFFF" />
+                        <stop offset="72%" stop-color="#53819A" />
+                        <stop offset="100%" stop-color="#102C3B" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="540" height="600" fill="#0B2C3D" />
+                    <circle cx="270" cy="292" r="226" fill="url(#pr2Glow)" />
+                    <path d="M 90 532 L 90 232 A 180 180 0 0 1 450 232 L 450 532" fill="none" stroke="#38BDF8" stroke-opacity="0.38" stroke-width="1.8" />
+                    <!-- Pedestal -->
+                    <ellipse cx="270" cy="500" rx="160" ry="25" fill="#071E2A" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.4" />
+                    <ellipse cx="270" cy="497" rx="110" ry="16" fill="none" stroke="#38BDF8" stroke-opacity="0.8" stroke-width="1.4" />
+
+                    <!-- Vertical Guided Laser Placement Axis -->
+                    <line x1="270" y1="74" x2="270" y2="496" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="4 6" opacity="0.65" />
+
+                    <g class="animate-studio-float">
+                      <!-- Concentric Surgical Precision Calibration Rings -->
+                      <ellipse cx="270" cy="240" rx="118" ry="26" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-opacity="0.6" />
+                      <ellipse cx="270" cy="360" rx="94" ry="21" fill="none" stroke="#DFF1FA" stroke-width="1.2" stroke-opacity="0.45" />
+
+                      <!-- Precision Surgical Placement Driver Top -->
+                      <rect x="252" y="102" width="36" height="44" rx="8" fill="url(#pr2Tit)" />
+                      <rect x="261" y="146" width="18" height="44" fill="url(#pr2Tit)" />
+                      <path d="M 244 190 L 296 190 L 290 208 L 250 208 Z" fill="#38BDF8" />
+
+                      <!-- Grade-5 Helical Titanium Implant Fixture -->
+                      <path d="M 224 232 L 316 232 L 302 420 C 299 442 286 454 270 454 C 254 454 241 442 238 420 Z" fill="url(#pr2Tit)" />
+                      <!-- Micro-Collar -->
+                      <rect x="224" y="232" width="92" height="14" rx="3" fill="#38BDF8" fill-opacity="0.72" />
+                      <!-- Helical Precision Threads -->
+                      <g fill="#EDF7FD" fill-opacity="0.88">
+                        <path d="M 220 264 Q 270 278 320 260 L 318 270 Q 270 288 222 274 Z" />
+                        <path d="M 224 294 Q 270 308 316 290 L 314 300 Q 270 318 226 304 Z" />
+                        <path d="M 228 324 Q 270 338 312 320 L 310 330 Q 270 348 230 334 Z" />
+                        <path d="M 233 354 Q 270 368 307 350 L 305 360 Q 270 378 235 364 Z" />
+                        <path d="M 238 384 Q 270 397 302 380 L 300 390 Q 270 406 240 394 Z" />
+                        <path d="M 244 414 Q 270 424 296 410 L 294 418 Q 270 432 246 422 Z" />
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- STAGE 04: HEALING & INTEGRATION (BONE-TITANIUM FUSION MATRIX) -->
+                <div class="studio-layer bg-skybase-surface" data-process-layer="3">
+                  <svg viewBox="0 0 540 600" class="w-full h-full" role="img" aria-label="Step 04: Titanium implant healing and osseointegration inside bone matrix">
+                    <defs>
+                      <radialGradient id="pr3Glow" cx="50%" cy="46%" r="54%">
+                        <stop offset="0%" stop-color="#FFFFFF" />
+                        <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.22" />
+                        <stop offset="100%" stop-color="#DFF1FA" stop-opacity="0" />
+                      </radialGradient>
+                      <linearGradient id="pr3Block" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FFFFFF" />
+                        <stop offset="55%" stop-color="#DDF0FA" />
+                        <stop offset="100%" stop-color="#A7CCE0" />
+                      </linearGradient>
+                      <linearGradient id="pr3Tit" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#0B2C3D" />
+                        <stop offset="35%" stop-color="#9BC0D6" />
+                        <stop offset="54%" stop-color="#FFFFFF" />
+                        <stop offset="82%" stop-color="#29546B" />
+                        <stop offset="100%" stop-color="#0B2C3D" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="540" height="600" fill="#EDF7FD" />
+                    <circle cx="270" cy="284" r="236" fill="url(#pr3Glow)" />
+                    <path d="M 88 532 L 88 232 A 182 182 0 0 1 452 232 L 452 532" fill="none" stroke="#0077B6" stroke-opacity="0.22" stroke-width="1.8" />
+                    <ellipse cx="270" cy="500" rx="162" ry="26" fill="#DFF1FA" stroke="#0B2C3D" stroke-opacity="0.2" stroke-width="1.4" />
+
+                    <g class="animate-studio-float">
+                      <!-- Sculpted Architectural Bone Cutaway -->
+                      <path d="M 142 216 Q 270 188 398 216 L 386 446 Q 270 478 154 446 Z" fill="url(#pr3Block)" stroke="#0B2C3D" stroke-opacity="0.16" stroke-width="1.4" />
+                      <path d="M 142 216 Q 270 242 398 216 Q 270 188 142 216 Z" fill="#FFFFFF" stroke="#0B2C3D" stroke-opacity="0.12" />
+
+                      <!-- Integrated Titanium Fixture -->
+                      <path d="M 228 206 L 312 206 L 300 408 C 298 426 286 436 270 436 C 254 436 242 426 240 408 Z" fill="url(#pr3Tit)" />
+                      <!-- Healing Abutment Cap -->
+                      <path d="M 234 186 Q 270 172 306 186 L 312 206 Q 270 218 228 206 Z" fill="#0B2C3D" />
+                      <ellipse cx="270" cy="186" rx="36" ry="8" fill="#38BDF8" />
+
+                      <!-- Glowing Osseointegration Fusion Rings & Cellular Nodes -->
+                      <g stroke="#0077B6" stroke-width="1.5" fill="none" opacity="0.72">
+                        <path d="M 184 268 Q 270 294 356 268" />
+                        <path d="M 176 318 Q 270 344 364 318" />
+                        <path d="M 184 368 Q 270 394 356 368" />
+                      </g>
+                      <g fill="#0077B6">
+                        <circle cx="192" cy="272" r="4" /><circle cx="348" cy="272" r="4" />
+                        <circle cx="182" cy="322" r="4.5" /><circle cx="358" cy="322" r="4.5" />
+                        <circle cx="192" cy="372" r="4" /><circle cx="348" cy="372" r="4" />
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- STAGE 05: CUSTOM CROWN PLACEMENT (COMPLETED RESTORATION ON STUDIO PEDESTAL) -->
+                <div class="studio-layer bg-navy" data-process-layer="4">
+                  <svg viewBox="0 0 540 600" class="w-full h-full" role="img" aria-label="Step 05: Final custom porcelain crown seated on titanium implant">
+                    <defs>
+                      <radialGradient id="pr4Glow" cx="50%" cy="42%" r="52%">
+                        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.52" />
+                        <stop offset="60%" stop-color="#0077B6" stop-opacity="0.16" />
+                        <stop offset="100%" stop-color="#0B2C3D" stop-opacity="0" />
+                      </radialGradient>
+                      <radialGradient id="pr4Crown" cx="38%" cy="28%" r="70%">
+                        <stop offset="0%" stop-color="#FFFFFF" />
+                        <stop offset="48%" stop-color="#EDF7FD" />
+                        <stop offset="86%" stop-color="#B9D8EA" />
+                        <stop offset="100%" stop-color="#7FA7BF" />
+                      </radialGradient>
+                      <linearGradient id="pr4Tit" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#1E4154" />
+                        <stop offset="35%" stop-color="#DFF1FA" />
+                        <stop offset="72%" stop-color="#53819A" />
+                        <stop offset="100%" stop-color="#122E3D" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="540" height="600" fill="#0B2C3D" />
+                    <circle cx="270"
