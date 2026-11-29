@@ -65,11 +65,13 @@
       background-color: var(--bg-light);
       color: var(--bg-dark);
       font-family: 'Inter', sans-serif;
+      /* Use overflow-x: clip so position: sticky never breaks across sections */
+      overflow-x: clip;
     }
 
     body {
       margin: 0;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -78,14 +80,23 @@
       overflow: hidden;
     }
 
-    /* Subtle matte paper grain overlay */
+    /*
+      PERFORMANCE FIX:
+      Replaced heavy SVG <feTurbulence> filter across 8 sections with a zero-filter
+      CSS micro-surface dot texture for silky 60fps scrolling.
+    */
     .matte-grain::before {
       content: '';
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.03;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.35;
+      background-image: radial-gradient(rgba(11, 44, 61, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    [data-theme="dark"].matte-grain::before {
+      background-image: radial-gradient(rgba(223, 241, 250, 0.04) 1px, transparent 1px);
     }
 
     /* ==========================================================================
@@ -105,14 +116,14 @@
         visibility 0.85s ease;
     }
 
-    /* Subtle matte grain texture matching the landing page */
     #preloader::before {
       content: '';
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.35;
+      background-image: radial-gradient(rgba(223, 241, 250, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
     }
 
     /* Ambient deep radial sanctuary glow */
@@ -434,20 +445,21 @@
     }
 
     /* ==========================================================================
-       2. ADAPTIVE NAVBAR
+       2. ADAPTIVE NAVBAR (GPU-promoted for smooth scrolling)
        ========================================================================== */
     #site-nav {
-      transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease;
+      transform: translateZ(0);
+      transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
     }
 
     #site-nav.nav-light {
-      background-color: rgba(223, 241, 250, 0.86);
+      background-color: rgba(223, 241, 250, 0.92);
       color: #0B2C3D;
       border-bottom: 1px solid rgba(11, 44, 61, 0.08);
     }
 
     #site-nav.nav-dark {
-      background-color: rgba(11, 44, 61, 0.88);
+      background-color: rgba(11, 44, 61, 0.93);
       color: #DFF1FA;
       border-bottom: 1px solid rgba(223, 241, 250, 0.1);
     }
@@ -468,7 +480,6 @@
       opacity: var(--hero-exit-opacity);
       transform-origin: center top;
       will-change: transform, opacity;
-      transition: opacity 0.1s linear;
     }
 
     .hero-aperture-frame {
@@ -596,8 +607,7 @@
 
     /* Trust Bar: Floating Pedestal Dock */
     .trust-dock-card {
-      background-color: rgba(236, 247, 253, 0.86);
-      backdrop-filter: blur(16px);
+      background-color: rgba(236, 247, 253, 0.88);
       border: 1px solid rgba(11, 44, 61, 0.11);
       box-shadow:
         0 20px 44px -18px rgba(11, 44, 61, 0.18),
@@ -638,13 +648,13 @@
        ========================================================================== */
     .reveal-up {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
+      transform: translate3d(0, 20px, 0);
+      transition: opacity 0.58s var(--ease-out-expo), transform 0.58s var(--ease-out-expo);
     }
 
     .reveal-up.is-visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
     }
 
     .light-pedestal-base {
@@ -674,7 +684,7 @@
       );
       filter: blur(9px);
       opacity: 0.72;
-      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+      transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
     }
 
     .light-pedestal-beam {
@@ -690,7 +700,7 @@
         transparent 100%
       );
       box-shadow: 0 0 12px rgba(5, 150, 105, 0.55);
-      transition: transform 0.7s var(--ease-out-expo), box-shadow 0.7s var(--ease-out-expo);
+      transition: transform 0.6s var(--ease-out-expo), box-shadow 0.6s var(--ease-out-expo);
     }
 
     .light-pedestal-plate {
@@ -718,11 +728,11 @@
 
     /* ==========================================================================
        5. SECTION 1: WHAT ARE DENTAL IMPLANTS?
-          SCROLL STORYTELLING + KINETIC TYPOGRAPHY + STICKY PEDESTAL STAGE
+          FIXED: Viewport-safe Sticky Height (Never Clips Under Navbar) + Full Implant Framing
        ========================================================================== */
     .kinetic-line {
-      color: rgba(11, 44, 61, 0.22);
-      transition: color 0.7s var(--ease-out-expo);
+      color: rgba(11, 44, 61, 0.24);
+      transition: color 0.52s var(--ease-out-expo);
     }
 
     .kinetic-line.is-lit {
@@ -730,30 +740,34 @@
     }
 
     .kinetic-line.is-passed {
-      color: rgba(11, 44, 61, 0.62);
+      color: rgba(11, 44, 61, 0.66);
     }
 
     .story-visual-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 5;
+      /* Constrained to fit cleanly inside 720p+ laptop viewports below the fixed navbar */
+      height: clamp(320px, calc(100vh - 11.5rem), 460px);
       border-radius: 1.5rem;
       overflow: hidden;
-      background-color: #0B2C3D;
+      background-color: #071D29;
+      border: 1px solid rgba(11, 44, 61, 0.14);
       box-shadow:
         0 28px 60px -22px rgba(11, 44, 61, 0.28),
         0 14px 30px -12px rgba(5, 150, 105, 0.18);
+      contain: layout paint;
     }
 
     .story-slide {
       position: absolute;
       inset: 0;
       opacity: 0;
-      transform: scale(1.06);
+      transform: scale(1.04);
       transition:
-        opacity 0.95s var(--ease-out-expo),
-        transform 1.15s var(--ease-out-expo);
+        opacity 0.65s var(--ease-out-expo),
+        transform 0.85s var(--ease-out-expo);
       pointer-events: none;
+      will-change: opacity, transform;
     }
 
     .story-slide.is-active {
@@ -766,6 +780,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center center;
     }
 
     .story-beacon {
@@ -773,10 +788,9 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 8px 14px;
+      padding: 7px 14px;
       border-radius: 9999px;
-      background-color: rgba(11, 44, 61, 0.72);
-      backdrop-filter: blur(12px);
+      background-color: rgba(11, 44, 61, 0.82);
       border: 1px solid rgba(52, 211, 153, 0.35);
       color: #DFF1FA;
     }
@@ -796,7 +810,7 @@
     .expanding-panels-deck {
       display: flex;
       gap: 14px;
-      height: 520px;
+      height: clamp(420px, 64vh, 520px);
     }
 
     .expand-panel {
@@ -809,9 +823,9 @@
       border: 1px solid rgba(223, 241, 250, 0.12);
       cursor: pointer;
       transition:
-        flex 0.8s var(--ease-out-expo),
-        border-color 0.55s ease,
-        box-shadow 0.65s var(--ease-out-expo);
+        flex 0.72s var(--ease-out-expo),
+        border-color 0.45s ease,
+        box-shadow 0.55s var(--ease-out-expo);
     }
 
     .expand-panel.is-active {
@@ -828,9 +842,10 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       opacity: 0.16;
-      transform: scale(1.08);
-      transition: opacity 0.8s var(--ease-out-expo), transform 1.1s var(--ease-out-expo);
+      transform: scale(1.06);
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.95s var(--ease-out-expo);
     }
 
     .expand-panel.is-active .expand-panel-bg {
@@ -859,7 +874,7 @@
       align-items: center;
       justify-content: space-between;
       opacity: 1;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.3s ease;
     }
 
     .expand-panel.is-active .expand-panel-collapsed {
@@ -883,11 +898,11 @@
       flex-direction: column;
       justify-content: space-between;
       opacity: 0;
-      transform: translateY(18px);
+      transform: translateY(16px);
       pointer-events: none;
       transition:
-        opacity 0.45s ease 0s,
-        transform 0.65s var(--ease-out-expo) 0s;
+        opacity 0.4s ease 0s,
+        transform 0.55s var(--ease-out-expo) 0s;
     }
 
     .expand-panel.is-active .expand-panel-content {
@@ -895,8 +910,8 @@
       transform: translateY(0);
       pointer-events: auto;
       transition:
-        opacity 0.6s ease 0.22s,
-        transform 0.75s var(--ease-out-expo) 0.18s;
+        opacity 0.52s ease 0.18s,
+        transform 0.65s var(--ease-out-expo) 0.14s;
     }
 
     /* Luminous emerald bottom beam when panel opens */
@@ -911,7 +926,7 @@
       box-shadow: 0 0 18px rgba(16, 185, 129, 0.95), 0 -8px 24px rgba(16, 185, 129, 0.55);
       transform: scaleX(0);
       opacity: 0;
-      transition: transform 0.75s var(--ease-out-expo), opacity 0.55s ease;
+      transition: transform 0.65s var(--ease-out-expo), opacity 0.45s ease;
     }
 
     .expand-panel.is-active .expand-panel-beam {
@@ -928,7 +943,7 @@
       .expand-panel {
         flex: none;
         min-height: 76px;
-        transition: min-height 0.65s var(--ease-out-expo), border-color 0.45s ease;
+        transition: min-height 0.55s var(--ease-out-expo), border-color 0.4s ease;
       }
 
       .expand-panel.is-active {
@@ -954,15 +969,15 @@
 
     /* ==========================================================================
        7. SECTION 3: WHY CHOOSE SDO CENTER?
-          SPOTLIGHT EDITORIAL LIST + SMOOTH CURTAIN WIPE SHOWCASE
+          FIXED: Viewport-safe Sticky Showcase Height (Matches Section 1 Fix)
        ========================================================================== */
     .spotlight-row {
       position: relative;
       border-bottom: 1px solid rgba(11, 44, 61, 0.13);
       transition:
-        padding-left 0.55s var(--ease-out-expo),
-        border-color 0.45s ease,
-        opacity 0.45s ease;
+        padding-left 0.45s var(--ease-out-expo),
+        border-color 0.35s ease,
+        opacity 0.35s ease;
     }
 
     .spotlight-row::before {
@@ -976,7 +991,7 @@
       background-color: #059669;
       transform: scaleY(0);
       transform-origin: center;
-      transition: transform 0.55s var(--ease-out-expo);
+      transition: transform 0.45s var(--ease-out-expo);
     }
 
     #spotlight-list .spotlight-row:not(.is-active) {
@@ -999,7 +1014,7 @@
 
     .spotlight-num {
       color: rgba(11, 44, 61, 0.42);
-      transition: color 0.35s ease;
+      transition: color 0.3s ease;
     }
 
     .spotlight-row.is-active .spotlight-num {
@@ -1009,7 +1024,7 @@
     .spotlight-body {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.55s var(--ease-out-expo);
+      transition: grid-template-rows 0.45s var(--ease-out-expo);
     }
 
     .spotlight-row.is-active .spotlight-body {
@@ -1023,13 +1038,15 @@
     .spotlight-showcase-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 5;
+      /* Viewport-safe height so sticky card never clips behind the navbar */
+      height: clamp(340px, calc(100vh - 11.5rem), 480px);
       border-radius: 1.5rem;
       overflow: hidden;
       background-color: #0B2C3D;
       box-shadow:
         0 28px 56px -22px rgba(11, 44, 61, 0.28),
         0 14px 28px -12px rgba(5, 150, 105, 0.18);
+      contain: layout paint;
     }
 
     .showcase-slide {
@@ -1039,8 +1056,8 @@
       clip-path: inset(0 0 100% 0);
       opacity: 0;
       transition:
-        clip-path 0.85s var(--ease-out-expo),
-        opacity 0.55s ease;
+        clip-path 0.72s var(--ease-out-expo),
+        opacity 0.45s ease;
       pointer-events: none;
     }
 
@@ -1061,8 +1078,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transform: scale(1.06);
-      transition: transform 1.1s var(--ease-out-expo);
+      transform: scale(1.05);
+      transition: transform 0.95s var(--ease-out-expo);
     }
 
     .showcase-slide.is-active img {
@@ -1071,9 +1088,11 @@
 
     /* ==========================================================================
        8. SECTION 4: THE DENTAL IMPLANT PROCESS
-          CONTINUOUS HORIZONTAL SCROLL + SMOOTH WAVE + ILLUMINATED PEDESTALS
+          FIXED: Exact Pixel Slide Width (No Windows Scrollbar Drift) +
+                 Viewport-Safe Card Heights + Pixel-Accurate Wave Node Alignment
        ========================================================================== */
     #section-process {
+      --slide-w: 100%;
       position: relative;
       height: 420vh;
       background-color: #0B2C3D;
@@ -1090,19 +1109,18 @@
       flex-direction: column;
       justify-content: space-between;
       opacity: 0.35;
-      transform: translateY(20px);
-      transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+      transition: opacity 0.75s var(--ease-out-expo);
     }
 
     #section-process.in-view .h-sticky-stage {
       opacity: 1;
-      transform: translateY(0);
     }
 
     .h-viewport {
       position: relative;
       flex: 1;
       width: 100%;
+      min-height: 0;
       overflow: hidden;
     }
 
@@ -1129,19 +1147,19 @@
       transform-box: fill-box;
       transform-origin: center;
       transform: scale(0.5);
-      transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+      transition: opacity 0.55s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
     }
 
     .wave-node-ring {
       fill: #0B2C3D;
       stroke: rgba(223, 241, 250, 0.28);
       stroke-width: 2;
-      transition: stroke 0.55s ease, filter 0.55s ease;
+      transition: stroke 0.45s ease, filter 0.45s ease;
     }
 
     .wave-node-core {
       fill: rgba(223, 241, 250, 0.32);
-      transition: fill 0.55s ease;
+      transition: fill 0.45s ease;
     }
 
     .wave-node-label {
@@ -1149,7 +1167,7 @@
       font-size: 10px;
       letter-spacing: 0.14em;
       fill: rgba(223, 241, 250, 0.4);
-      transition: fill 0.55s ease;
+      transition: fill 0.45s ease;
     }
 
     .wave-node-group.is-lit .wave-node-halo {
@@ -1170,29 +1188,29 @@
       fill: #34D399;
     }
 
-    /* Each of the 5 Process Slides */
+    /* Each of the 5 Process Slides — sized cleanly via JS --slide-w to eliminate scrollbar drift */
     .h-slide {
       --focus: 0;
       position: relative;
       z-index: 3;
-      width: 100vw;
+      width: var(--slide-w);
       height: 100%;
       flex-shrink: 0;
       display: grid;
       grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr);
       align-items: center;
-      padding: 0 7vw;
+      padding: 0 6.5vw;
       box-sizing: border-box;
     }
 
     .slide-text-wrap {
       align-self: start;
       justify-self: start;
-      margin-top: 6vh;
+      margin-top: clamp(14px, 4.5vh, 48px);
       width: 100%;
-      max-width: 470px;
+      max-width: 460px;
       opacity: calc(0.45 + var(--focus) * 0.55);
-      transform: translateY(calc((1 - var(--focus)) * 16px));
+      transform: translate3d(0, calc((1 - var(--focus)) * 14px), 0);
       will-change: transform, opacity;
     }
 
@@ -1205,21 +1223,21 @@
     }
 
     .slide-node-anchor[data-wave-dir="up"] {
-      transform: translateY(-48px);
+      transform: translateY(-42px);
     }
 
     .slide-node-anchor[data-wave-dir="down"] {
-      transform: translateY(48px);
+      transform: translateY(42px);
     }
 
     .slide-image-wrap {
       align-self: end;
       justify-self: end;
-      margin-bottom: 6vh;
+      margin-bottom: clamp(14px, 4.5vh, 48px);
       width: 100%;
-      max-width: 470px;
+      max-width: 460px;
       opacity: calc(0.45 + var(--focus) * 0.55);
-      transform: translateY(calc((1 - var(--focus)) * -16px));
+      transform: translate3d(0, calc((1 - var(--focus)) * -14px), 0);
       will-change: transform, opacity;
     }
 
@@ -1232,7 +1250,7 @@
       border-radius: 1rem;
       overflow: hidden;
       box-shadow: 0 22px 48px rgba(4, 18, 27, 0.42);
-      transition: box-shadow 0.7s var(--ease-out-expo), border-color 0.7s var(--ease-out-expo);
+      transition: box-shadow 0.6s var(--ease-out-expo), border-color 0.6s var(--ease-out-expo);
     }
 
     .editorial-text-card::before {
@@ -1262,7 +1280,7 @@
       );
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.7s var(--ease-out-expo);
+      transition: opacity 0.6s var(--ease-out-expo);
     }
 
     .editorial-image-frame {
@@ -1272,7 +1290,7 @@
       border-radius: 1.15rem;
       border: 1px solid rgba(16, 185, 129, 0.2);
       box-shadow: 0 24px 52px rgba(4, 18, 27, 0.48);
-      transition: box-shadow 0.7s var(--ease-out-expo), border-color 0.7s var(--ease-out-expo);
+      transition: box-shadow 0.6s var(--ease-out-expo), border-color 0.6s var(--ease-out-expo);
     }
 
     /* Upward light-bounce reflection cast onto bottom of Image Box when reached */
@@ -1290,7 +1308,7 @@
       opacity: 0;
       pointer-events: none;
       z-index: 2;
-      transition: opacity 0.7s var(--ease-out-expo);
+      transition: opacity 0.6s var(--ease-out-expo);
     }
 
     .editorial-image-inner {
@@ -1299,6 +1317,9 @@
       overflow: hidden;
       background-color: #0B2C3D;
       aspect-ratio: 16 / 10;
+      /* Prevents vertical pedestal clipping on shorter 720p laptop displays */
+      max-height: 34vh;
+      width: 100%;
     }
 
     .editorial-image-inner img {
@@ -1338,7 +1359,7 @@
       );
       filter: blur(10px);
       opacity: 0;
-      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+      transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
     }
 
     .pedestal-beam {
@@ -1357,9 +1378,9 @@
       transform: scaleX(0.55);
       box-shadow: none;
       transition:
-        opacity 0.65s var(--ease-out-expo),
-        transform 0.7s var(--ease-out-expo),
-        box-shadow 0.7s var(--ease-out-expo);
+        opacity 0.55s var(--ease-out-expo),
+        transform 0.6s var(--ease-out-expo),
+        box-shadow 0.6s var(--ease-out-expo);
     }
 
     .pedestal-plate {
@@ -1375,7 +1396,7 @@
       );
       border: 1px solid rgba(223, 241, 250, 0.1);
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
-      transition: border-color 0.65s ease, box-shadow 0.7s var(--ease-out-expo);
+      transition: border-color 0.55s ease, box-shadow 0.6s var(--ease-out-expo);
     }
 
     .pedestal-glow {
@@ -1394,7 +1415,7 @@
       );
       filter: blur(11px);
       opacity: 0;
-      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+      transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
     }
 
     /* REACHED STATE: Synchronized ignition when wave line lights the center node */
@@ -1453,7 +1474,7 @@
       height: 5px;
       border-radius: 9999px;
       background-color: rgba(223, 241, 250, 0.22);
-      transition: width 0.45s var(--ease-out-expo), background-color 0.45s ease;
+      transition: width 0.4s var(--ease-out-expo), background-color 0.4s ease;
       cursor: pointer;
     }
 
@@ -1494,7 +1515,7 @@
       stroke-width: 5.5;
       stroke-linecap: round;
       filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.65));
-      transition: stroke-dashoffset 0.75s var(--ease-out-expo), stroke 0.45s ease;
+      transition: stroke-dashoffset 0.65s var(--ease-out-expo), stroke 0.4s ease;
     }
 
     .candidate-slat {
@@ -1504,11 +1525,11 @@
       border: 1px solid rgba(11, 44, 61, 0.12);
       color: #0B2C3D;
       transition:
-        background-color 0.55s var(--ease-out-expo),
-        border-color 0.55s ease,
-        color 0.45s ease,
-        transform 0.55s var(--ease-out-expo),
-        box-shadow 0.65s var(--ease-out-expo);
+        background-color 0.45s var(--ease-out-expo),
+        border-color 0.45s ease,
+        color 0.4s ease,
+        transform 0.45s var(--ease-out-expo),
+        box-shadow 0.55s var(--ease-out-expo);
     }
 
     .candidate-slat::before {
@@ -1521,7 +1542,7 @@
       background: linear-gradient(180deg, #34D399, #10B981, #059669);
       transform: scaleY(0);
       transform-origin: center;
-      transition: transform 0.55s var(--ease-out-expo);
+      transition: transform 0.45s var(--ease-out-expo);
     }
 
     .candidate-slat::after {
@@ -1539,7 +1560,7 @@
       );
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.6s var(--ease-out-expo);
+      transition: opacity 0.5s var(--ease-out-expo);
     }
 
     .candidate-slat:hover {
@@ -1567,7 +1588,7 @@
 
     .slat-num {
       color: rgba(11, 44, 61, 0.42);
-      transition: color 0.4s ease;
+      transition: color 0.35s ease;
     }
 
     .candidate-slat.is-checked .slat-num {
@@ -1580,7 +1601,7 @@
       border-radius: 9999px;
       border: 1.5px solid rgba(11, 44, 61, 0.25);
       background-color: transparent;
-      transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     }
 
     .candidate-slat.is-checked .slat-pulse-dot {
@@ -1594,7 +1615,7 @@
       box-shadow:
         0 10px 24px -8px rgba(5, 150, 105, calc(0.22 + var(--cta-glow) * 0.48)),
         0 0 calc(var(--cta-glow) * 28px) rgba(16, 185, 129, calc(var(--cta-glow) * 0.52));
-      transition: background-color 0.35s ease, box-shadow 0.65s var(--ease-out-expo), transform 0.35s ease;
+      transition: background-color 0.35s ease, box-shadow 0.55s var(--ease-out-expo), transform 0.35s ease;
     }
 
     /* ==========================================================================
@@ -1604,9 +1625,9 @@
       position: relative;
       border-bottom: 1px solid rgba(11, 44, 61, 0.13);
       transition:
-        padding-left 0.55s var(--ease-out-expo),
-        border-color 0.45s ease,
-        opacity 0.4s ease;
+        padding-left 0.45s var(--ease-out-expo),
+        border-color 0.38s ease,
+        opacity 0.35s ease;
     }
 
     .faq-index-row::before {
@@ -1620,7 +1641,7 @@
       background-color: #059669;
       transform: scaleY(0);
       transform-origin: center;
-      transition: transform 0.55s var(--ease-out-expo);
+      transition: transform 0.45s var(--ease-out-expo);
     }
 
     .faq-index-list .faq-index-row:not(.is-active) {
@@ -1643,7 +1664,7 @@
 
     .faq-index-num {
       color: rgba(11, 44, 61, 0.4);
-      transition: color 0.35s ease;
+      transition: color 0.3s ease;
     }
 
     .faq-index-row.is-active .faq-index-num {
@@ -1670,11 +1691,11 @@
       flex-direction: column;
       justify-content: space-between;
       opacity: 0;
-      transform: translateY(18px);
+      transform: translateY(16px);
       pointer-events: none;
       transition:
-        opacity 0.55s var(--ease-out-expo),
-        transform 0.65s var(--ease-out-expo);
+        opacity 0.45s var(--ease-out-expo),
+        transform 0.55s var(--ease-out-expo);
     }
 
     .faq-reading-panel.is-active {
@@ -1686,7 +1707,7 @@
     .faq-mobile-drawer {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.45s var(--ease-out-expo);
+      transition: grid-template-rows 0.4s var(--ease-out-expo);
     }
 
     .faq-index-row.is-active .faq-mobile-drawer {
@@ -1711,7 +1732,7 @@
       transform-origin: center center;
       transform: scaleX(0);
       opacity: 0;
-      transition: transform 1.2s var(--ease-out-expo) 0.15s, opacity 0.8s ease 0.15s;
+      transition: transform 1.05s var(--ease-out-expo) 0.12s, opacity 0.7s ease 0.12s;
     }
 
     #section-contact.in-view .finale-closing-line {
@@ -1726,10 +1747,10 @@
       border-radius: 0.95rem;
       padding: 14px 16px;
       transition:
-        border-color 0.4s ease,
-        background-color 0.4s ease,
-        box-shadow 0.45s var(--ease-out-expo),
-        transform 0.45s var(--ease-out-expo);
+        border-color 0.35s ease,
+        background-color 0.35s ease,
+        box-shadow 0.4s var(--ease-out-expo),
+        transform 0.4s var(--ease-out-expo);
     }
 
     .contact-tile:hover {
@@ -1742,7 +1763,7 @@
     .copy-pill {
       opacity: 0;
       transform: translateY(4px);
-      transition: opacity 0.3s ease, transform 0.3s var(--ease-out-expo);
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-out-expo);
       pointer-events: none;
     }
 
@@ -1764,7 +1785,7 @@
         0 24px 55px rgba(4, 18, 27, 0.52),
         0 20px calc(26px + var(--form-charge) * 28px) -10px rgba(16, 185, 129, calc(0.14 + var(--form-charge) * 0.46)),
         inset 0 -18px 30px -14px rgba(16, 185, 129, calc(0.06 + var(--form-charge) * 0.38));
-      transition: border-color 0.65s var(--ease-out-expo), box-shadow 0.65s var(--ease-out-expo);
+      transition: border-color 0.55s var(--ease-out-expo), box-shadow 0.55s var(--ease-out-expo);
     }
 
     #form-pedestal-wrap .live-form-card::after {
@@ -1781,7 +1802,7 @@
         transparent 78%
       );
       pointer-events: none;
-      transition: background 0.65s ease;
+      transition: background 0.55s ease;
     }
 
     #form-pedestal-wrap .pedestal-base::before {
@@ -1810,7 +1831,7 @@
     }
 
     .form-view-panel {
-      transition: opacity 0.55s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+      transition: opacity 0.45s var(--ease-out-expo), transform 0.5s var(--ease-out-expo);
     }
 
     .form-view-panel.is-hidden-morph {
@@ -1825,13 +1846,13 @@
     .confirm-check-circle {
       stroke-dasharray: 220;
       stroke-dashoffset: 220;
-      transition: stroke-dashoffset 0.9s var(--ease-out-expo) 0.12s;
+      transition: stroke-dashoffset 0.85s var(--ease-out-expo) 0.1s;
     }
 
     .confirm-check-mark {
       stroke-dasharray: 64;
       stroke-dashoffset: 64;
-      transition: stroke-dashoffset 0.65s var(--ease-out-expo) 0.55s;
+      transition: stroke-dashoffset 0.6s var(--ease-out-expo) 0.48s;
     }
 
     .is-confirmed .confirm-check-circle,
@@ -1867,6 +1888,7 @@
 
       .editorial-image-inner {
         aspect-ratio: 16 / 9;
+        max-height: 28vh;
       }
     }
   </style>
@@ -1990,7 +2012,7 @@
   <!-- =========================================================================
        FIXED ADAPTIVE NAVBAR
        ========================================================================= -->
-  <header id="site-nav" class="nav-light fixed top-0 left-0 right-0 z-50 backdrop-blur-md">
+  <header id="site-nav" class="nav-light fixed top-0 left-0 right-0 z-50 backdrop-blur-sm">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
       <a href="/" class="flex items-center gap-3" title="Back to SDO Center Main Site">
         <div class="w-9 h-9 rounded-lg border border-current/25 flex items-center justify-center font-display font-semibold text-xs tracking-wider">
@@ -2069,6 +2091,9 @@
             id="hero-parallax-img"
             src="assets/Dental Implants & Bone Reconstruction.jpg"
             alt="Natural confident smile dental implant care at SDO Center Al Mushrif"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
             class="hero-bg-image w-full h-full object-cover object-[72%_center]"
             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
           />
@@ -2114,7 +2139,7 @@
 
             <a
               href="tel:+971024439688"
-              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#ECF7FD]/92 backdrop-blur-md border border-[#0B2C3D]/15 text-[#0B2C3D] font-display font-medium text-sm hover:border-[#059669] transition-colors"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#ECF7FD]/92 border border-[#0B2C3D]/15 text-[#0B2C3D] font-display font-medium text-sm hover:border-[#059669] transition-colors"
             >
               <svg class="w-4 h-4 text-[#059669]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
@@ -2126,7 +2151,7 @@
               href="https://wa.me/971501556260"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#ECF7FD]/78 backdrop-blur-md border border-[#0B2C3D]/20 text-[#0B2C3D] font-display font-medium text-sm hover:bg-[#ECF7FD] hover:border-[#059669] transition-colors"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#ECF7FD]/78 border border-[#0B2C3D]/20 text-[#0B2C3D] font-display font-medium text-sm hover:bg-[#ECF7FD] hover:border-[#059669] transition-colors"
             >
               <svg class="w-4 h-4 text-[#059669]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
@@ -2192,20 +2217,20 @@
 
     <!-- =======================================================================
          SECTION 1: WHAT ARE DENTAL IMPLANTS?
-         SCROLL STORYTELLING + KINETIC TYPOGRAPHY + STICKY PEDESTAL STAGE
+         SCROLL STORYTELLING + KINETIC TYPOGRAPHY + VIEWPORT-SAFE STICKY STAGE
          ======================================================================= -->
     <section
       id="section-what"
       data-theme="light"
-      class="matte-grain relative bg-[#ECF7FD] text-[#0B2C3D] py-28 sm:py-36 border-t border-[#0B2C3D]/10"
+      class="matte-grain relative bg-[#ECF7FD] text-[#0B2C3D] py-24 sm:py-32 border-t border-[#0B2C3D]/10"
     >
-      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
-        <div class="lg:col-span-7">
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-7 lg:pb-20">
           <h2 class="font-display font-semibold text-3xl sm:text-4xl lg:text-[2.75rem] leading-tight tracking-tight text-[#0B2C3D] reveal-up">
             What Are <span class="text-[#059669]">Dental Implants?</span>
           </h2>
 
-          <div class="mt-14 sm:mt-20 space-y-20 sm:space-y-28">
+          <div class="mt-12 sm:mt-16 space-y-16 sm:space-y-24">
             <div class="story-block" data-story-step="0">
               <p class="font-display font-medium text-2xl sm:text-[1.75rem] lg:text-[1.95rem] leading-[1.45] tracking-tight">
                 <span class="kinetic-line">Dental implants are the most effective, biomechanically sound, and esthetically appealing way to replace missing teeth.</span>
@@ -2221,7 +2246,7 @@
               </p>
             </div>
 
-            <div class="story-block pt-4 pb-6 border-t border-[#0B2C3D]/12" data-story-step="2">
+            <div class="story-block pt-6 pb-8 border-t border-[#0B2C3D]/12" data-story-step="2">
               <p class="font-display font-semibold text-3xl sm:text-4xl lg:text-[2.6rem] leading-[1.2] tracking-tight">
                 <span class="kinetic-line">With proper care, dental implants can <span class="text-[#059669]">last a lifetime.</span></span>
               </p>
@@ -2229,17 +2254,18 @@
           </div>
         </div>
 
-        <div class="lg:col-span-5 lg:sticky lg:top-28">
+        <div class="lg:col-span-5 lg:sticky lg:top-24">
           <div id="story-stage-wrapper">
             <div class="story-visual-stage">
               <div class="story-slide is-active" data-story-slide="0">
                 <img
                   src="assets/implant-studio/hero-implant-studio.webp"
                   alt="Dental implants permanent tooth replacement"
+                  decoding="async"
                   onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#0B2C3D]/60 via-transparent to-transparent"></div>
-                <div class="story-beacon bottom-6 left-6">
+                <div class="story-beacon bottom-5 left-5">
                   <span class="story-beacon-dot"></span>
                   <span class="font-mono text-[11px] tracking-[0.14em] uppercase">01 / 03</span>
                 </div>
@@ -2249,10 +2275,12 @@
                 <img
                   src="assets/implant-studio/anatomy-osseointegration.webp"
                   alt="Titanium post placed into jawbone and custom-made crown"
+                  loading="lazy"
+                  decoding="async"
                   onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#0B2C3D]/65 via-transparent to-transparent"></div>
-                <div class="story-beacon bottom-6 left-6">
+                <div class="story-beacon bottom-5 left-5">
                   <span class="story-beacon-dot"></span>
                   <span class="font-mono text-[11px] tracking-[0.14em] uppercase">02 / 03</span>
                 </div>
@@ -2262,10 +2290,12 @@
                 <img
                   src="assets/implant-studio/process-05-crown.webp"
                   alt="Confident natural smile lasting a lifetime"
+                  loading="lazy"
+                  decoding="async"
                   onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#0B2C3D]/65 via-transparent to-transparent"></div>
-                <div class="story-beacon bottom-6 left-6">
+                <div class="story-beacon bottom-5 left-5">
                   <span class="story-beacon-dot"></span>
                   <span class="font-mono text-[11px] tracking-[0.14em] uppercase">03 / 03</span>
                 </div>
@@ -2289,7 +2319,7 @@
     <section
       id="section-benefits"
       data-theme="dark"
-      class="matte-grain relative bg-[#0B2C3D] text-[#DFF1FA] py-28 sm:py-32 border-t border-[#DFF1FA]/10"
+      class="matte-grain relative bg-[#0B2C3D] text-[#DFF1FA] py-24 sm:py-32 border-t border-[#DFF1FA]/10"
     >
       <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
         <div class="reveal-up">
@@ -2298,13 +2328,15 @@
           </h2>
         </div>
 
-        <div id="expanding-panels" class="expanding-panels-deck mt-12 reveal-up" style="transition-delay: 100ms;">
+        <div id="expanding-panels" class="expanding-panels-deck mt-12 reveal-up">
           <!-- Panel 01 -->
           <article class="expand-panel is-active" tabindex="0" role="button" aria-expanded="true">
             <img
               class="expand-panel-bg"
               src="assets/implant-studio/anatomy-custom-crown.webp"
               alt="Natural Look and Feel"
+              loading="lazy"
+              decoding="async"
               onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
             />
             <div class="expand-panel-scrim"></div>
@@ -2335,6 +2367,8 @@
               class="expand-panel-bg"
               src="assets/implant-studio/anatomy-titanium-post.webp"
               alt="Long-Term Durability"
+              loading="lazy"
+              decoding="async"
               onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
             />
             <div class="expand-panel-scrim"></div>
@@ -2364,6 +2398,8 @@
               class="expand-panel-bg"
               src="assets/Dental Implants & Bone Reconstruction.jpg"
               alt="Protect Your Jawbone and Gums"
+              loading="lazy"
+              decoding="async"
               onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
             />
             <div class="expand-panel-scrim"></div>
@@ -2394,6 +2430,8 @@
               class="expand-panel-bg"
               src="assets/implant-studio/clinic-sdoc-standard.webp"
               alt="Restore Full Function"
+              loading="lazy"
+              decoding="async"
               onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
             />
             <div class="expand-panel-scrim"></div>
@@ -2424,6 +2462,8 @@
               class="expand-panel-bg"
               src="assets/Restorative Dentistry & Prosthetics.jpg"
               alt="Single Tooth or Full Mouth"
+              loading="lazy"
+              decoding="async"
               onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
             />
             <div class="expand-panel-scrim"></div>
@@ -2458,7 +2498,7 @@
     <section
       id="section-sdoc"
       data-theme="light"
-      class="matte-grain relative bg-[#DFF1FA] text-[#0B2C3D] py-28 sm:py-32 border-t border-[#0B2C3D]/10"
+      class="matte-grain relative bg-[#DFF1FA] text-[#0B2C3D] py-24 sm:py-32 border-t border-[#0B2C3D]/10"
     >
       <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
         <div class="max-w-3xl reveal-up">
@@ -2590,18 +2630,20 @@
           </div>
 
           <!-- Right: Floating Showcase Stage with Curtain Wipe + Pedestal -->
-          <div class="lg:col-span-5 lg:sticky lg:top-28 reveal-up" style="transition-delay: 120ms;">
+          <div class="lg:col-span-5 lg:sticky lg:top-24 reveal-up">
             <div id="spotlight-showcase" class="spotlight-showcase-stage">
               <!-- Slide 01: Experienced Specialists -->
               <div class="showcase-slide is-active bg-gradient-to-b from-[#13425A] to-[#0B2C3D]">
                 <img
                   src="assets/doctor-snehal-760.webp"
                   alt="Experienced dental implant specialists"
+                  loading="lazy"
+                  decoding="async"
                   style="object-fit: contain; object-position: bottom center; padding-top: 1.5rem;"
                   onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#0B2C3D]/85 via-transparent to-transparent"></div>
-                <div class="absolute bottom-7 left-7 right-7">
+                <div class="absolute bottom-6 left-6 right-6">
                   <span class="font-mono text-[11px] tracking-[0.18em] text-[#34D399]">01 / 06</span>
                   <p class="mt-1.5 font-display font-semibold text-xl text-[#DFF1FA]">Experienced Specialists</p>
                 </div>
@@ -2612,10 +2654,12 @@
                 <img
                   src="assets/implant-studio/process-01-cbct.webp"
                   alt="Modern digital dental diagnostics"
+                  loading="lazy"
+                  decoding="async"
                   onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#0B2C3D]/80 via-transparent to-transparent"></div>
-                <div class="absolute bottom-7 left-7 right-7">
+                <div class="absolute bottom-6 left-6 right-6">
                   <span class="font-mono text-[11px] tracking-[0.18em] text-[#34D399]">02 / 06</span>
                   <p class="mt-1.5 font-display font-semibold text-xl text-[#DFF1FA]">Modern Technology</p>
                 </div>
@@ -2626,10 +2670,12 @@
                 <img
                   src="assets/implant-studio/process-02-guide.webp"
                   alt="Patient-centered personalized dental care"
+                  loading="lazy"
+                  decoding="async"
                   onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#0B2C3D]/80 via-transparent to-transparent"></div>
-                <div class="absolute bottom-7 left-7 right-7">
+                <div class="absolute bottom-6 left-6 right-6">
                   <span class="font-mono text-[11px] tracking-[0.18em] text-[#34D399]">03 / 06</span>
                   <p class="mt-1.5 font-display font-semibold text-xl text-[#DFF1FA]">Patient-Centered Care</p>
                 </div>
@@ -2640,10 +2686,12 @@
                 <img
                   src="assets/sdo/clinic-cover.webp"
                   alt="SDO Center in Al Mushrif, Abu Dhabi"
+                  loading="lazy"
+                  decoding="async"
                   onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#0B2C3D]/90 via-[#0B2C3D]/35 to-transparent"></div>
-                <div class="absolute bottom-7 left-7 right-7 rounded-2xl bg-[#0B2C3D]/80 backdrop-blur-md border border-[#34D399]/35 p-5">
+                <div class="absolute bottom-6 left-6 right-6 rounded-2xl bg-[#0B2C3D]/85 border border-[#34D399]/35 p-5">
                   <div class="flex items-center gap-2 text-[#34D399]">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -2744,7 +2792,7 @@
         </div>
 
         <!-- Horizontal Viewport -->
-        <div class="h-viewport">
+        <div id="h-viewport" class="h-viewport">
           <div id="horizontal-track">
             <!-- Continuous Smooth Wave SVG spanning all 5 steps -->
             <svg id="wave-svg" aria-hidden="true">
@@ -2805,6 +2853,8 @@
                     <img
                       src="assets/implant-studio/process-01-cbct.webp"
                       alt="Free Consultation and Assessment"
+                      loading="lazy"
+                      decoding="async"
                       onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
                     />
                   </div>
@@ -2847,6 +2897,8 @@
                     <img
                       src="assets/implant-studio/process-02-guide.webp"
                       alt="Personalized Treatment Plan"
+                      loading="lazy"
+                      decoding="async"
                       onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
                     />
                   </div>
@@ -2889,6 +2941,8 @@
                     <img
                       src="assets/implant-studio/process-03-placement.webp"
                       alt="Implant Placement"
+                      loading="lazy"
+                      decoding="async"
                       onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
                     />
                   </div>
@@ -2931,6 +2985,8 @@
                     <img
                       src="assets/implant-studio/process-04-healing.webp"
                       alt="Healing and Integration"
+                      loading="lazy"
+                      decoding="async"
                       onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
                     />
                   </div>
@@ -2973,6 +3029,8 @@
                     <img
                       src="assets/implant-studio/process-05-crown.webp"
                       alt="Custom Crown Placement"
+                      loading="lazy"
+                      decoding="async"
                       onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./public/'+this.getAttribute('src');}"
                     />
                   </div>
@@ -3010,7 +3068,7 @@
     <section
       id="section-candidate"
       data-theme="light"
-      class="matte-grain relative bg-[#DFF1FA] text-[#0B2C3D] py-28 sm:py-32 border-t border-[#0B2C3D]/10"
+      class="matte-grain relative bg-[#DFF1FA] text-[#0B2C3D] py-24 sm:py-32 border-t border-[#0B2C3D]/10"
     >
       <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         <div class="lg:col-span-5 reveal-up">
@@ -3065,7 +3123,7 @@
           </div>
         </div>
 
-        <div class="lg:col-span-7 space-y-3.5 reveal-up" style="transition-delay: 100ms;">
+        <div class="lg:col-span-7 space-y-3.5 reveal-up">
           <button
             type="button"
             class="candidate-slat w-full text-left rounded-2xl px-6 py-5 sm:py-6 flex items-center justify-between gap-5"
@@ -3146,7 +3204,7 @@
     <section
       id="section-faq"
       data-theme="light"
-      class="matte-grain relative bg-[#ECF7FD] text-[#0B2C3D] py-28 sm:py-32 border-t border-[#0B2C3D]/10"
+      class="matte-grain relative bg-[#ECF7FD] text-[#0B2C3D] py-24 sm:py-32 border-t border-[#0B2C3D]/10"
     >
       <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
         <div class="reveal-up">
@@ -3264,7 +3322,7 @@
           </div>
 
           <!-- Desktop Fixed Reading Stage -->
-          <div class="hidden lg:block lg:col-span-6 lg:sticky lg:top-28 reveal-up" style="transition-delay: 120ms;">
+          <div class="hidden lg:block lg:col-span-6 lg:sticky lg:top-24 reveal-up">
             <div class="faq-reading-card">
               <div class="faq-reading-panel is-active" data-faq-panel="0">
                 <span class="pointer-events-none select-none absolute -top-4 right-7 font-display font-bold text-[8.5rem] leading-none text-[#0B2C3D]/[0.05]">01</span>
@@ -3477,7 +3535,7 @@
           </div>
         </div>
 
-        <div id="form-pedestal-wrap" class="lg:col-span-7 reveal-up" style="transition-delay: 120ms;">
+        <div id="form-pedestal-wrap" class="lg:col-span-7 reveal-up">
           <div class="live-form-card rounded-2xl p-7 sm:p-9 min-h-[470px] flex flex-col justify-center">
             <div class="relative z-10">
               <div id="form-input-panel" class="form-view-panel">
@@ -3626,7 +3684,8 @@
   </main>
 
   <!-- =========================================================================
-       INTERACTIVE ENGINE
+       ZERO-JANK INTERACTIVE ENGINE
+       Batched Read/Write Scroll Engine + On-Demand rAF Loops
        ========================================================================= -->
   <script>
     let preloaderRafId = null;
@@ -3706,7 +3765,7 @@
     }
 
     /**
-     * 1. Preloader & Hero Architectural Aperture (Parallax + Scroll Depth Exit)
+     * 1. Preloader & On-Demand Hero Parallax (Zero Idle CPU Usage)
      */
     function initPreloaderAndHero() {
       runImplantPreloader();
@@ -3717,65 +3776,60 @@
       let targetY = 0;
       let currentX = 0;
       let currentY = 0;
-
-      heroSection.addEventListener('mousemove', (e) => {
-        if (window.innerWidth < 1024) return;
-        const rect = heroSection.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        targetX = -nx * 16;
-        targetY = -ny * 12;
-      });
-
-      heroSection.addEventListener('mouseleave', () => {
-        targetX = 0;
-        targetY = 0;
-      });
+      let parallaxRunning = false;
+      let cachedRect = null;
 
       function tickParallax() {
         currentX += (targetX - currentX) * 0.08;
         currentY += (targetY - currentY) * 0.08;
         heroSection.style.setProperty('--hero-px', `${currentX.toFixed(2)}px`);
         heroSection.style.setProperty('--hero-py', `${currentY.toFixed(2)}px`);
-        requestAnimationFrame(tickParallax);
+
+        if (Math.abs(targetX - currentX) > 0.04 || Math.abs(targetY - currentY) > 0.04) {
+          requestAnimationFrame(tickParallax);
+        } else {
+          parallaxRunning = false;
+        }
       }
-      tickParallax();
 
-      let exitTicking = false;
-      const updateDepthExit = () => {
-        exitTicking = false;
-        const h = heroSection.offsetHeight || window.innerHeight;
-        const scrollY = window.scrollY;
-        const progress = Math.max(0, Math.min(1, scrollY / (h * 0.92)));
-        const scale = 1 - progress * 0.045;
-        const opacity = 1 - progress * 0.42;
-        heroSection.style.setProperty('--hero-exit-scale', scale.toFixed(4));
-        heroSection.style.setProperty('--hero-exit-opacity', opacity.toFixed(4));
-      };
+      function wakeParallax() {
+        if (!parallaxRunning) {
+          parallaxRunning = true;
+          requestAnimationFrame(tickParallax);
+        }
+      }
 
-      window.addEventListener(
-        'scroll',
-        () => {
-          if (!exitTicking) {
-            exitTicking = true;
-            requestAnimationFrame(updateDepthExit);
-          }
-        },
-        { passive: true }
-      );
-      updateDepthExit();
+      heroSection.addEventListener('mouseenter', () => {
+        if (window.innerWidth >= 1024) {
+          cachedRect = heroSection.getBoundingClientRect();
+        }
+      });
+
+      heroSection.addEventListener('mousemove', (e) => {
+        if (window.innerWidth < 1024) return;
+        const rect = cachedRect || heroSection.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        targetX = -nx * 16;
+        targetY = -ny * 12;
+        wakeParallax();
+      });
+
+      heroSection.addEventListener('mouseleave', () => {
+        cachedRect = null;
+        targetX = 0;
+        targetY = 0;
+        wakeParallax();
+      });
     }
 
     /**
-     * 2. Adaptive Navbar theme polarity + Mobile menu toggle
+     * 2. Mobile Menu Drawer
      */
-    function initAdaptiveNavbar() {
-      const nav = document.getElementById('site-nav');
-      const navCta = document.getElementById('nav-cta');
+    function initMobileMenu() {
       const mobileBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
       const mobileLinks = document.querySelectorAll('.mobile-nav-link');
-      const sections = Array.from(document.querySelectorAll('section[data-theme]'));
 
       if (mobileBtn && mobileMenu) {
         mobileBtn.addEventListener('click', () => {
@@ -3785,111 +3839,153 @@
           link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
       }
+    }
 
-      if (!nav || !sections.length) return;
-      let ticking = false;
+    /**
+     * 3. UNIFIED BATCHED SCROLL ENGINE
+     *    Handles Hero Depth Exit, Adaptive Navbar, and Section 1 Kinetic Storytelling
+     *    in a single passive rAF cycle (All DOM Reads -> All DOM Writes).
+     */
+    function initUnifiedScrollEngine() {
+      const heroSection = document.getElementById('section-hero');
+      const nav = document.getElementById('site-nav');
+      const navCta = document.getElementById('nav-cta');
+      const themedSections = Array.from(document.querySelectorAll('section[data-theme]'));
+      let lastNavTheme = 'light';
 
-      const updateNavTheme = () => {
-        ticking = false;
+      const storySection = document.getElementById('section-what');
+      const storyLines = Array.from(document.querySelectorAll('#section-what .kinetic-line'));
+      const storyBlocks = Array.from(document.querySelectorAll('#section-what .story-block'));
+      const storySlides = Array.from(document.querySelectorAll('#section-what .story-slide'));
+      const stageWrapper = document.getElementById('story-stage-wrapper');
+      let lastStoryStep = 0;
+
+      let rafScheduled = false;
+
+      function onScrollFrame() {
+        rafScheduled = false;
+        const vh = window.innerHeight;
+        const scrollY = window.scrollY;
         const probeY = 72;
-        let activeTheme = 'light';
 
-        for (const sec of sections) {
-          const rect = sec.getBoundingClientRect();
+        /* -------------------------------------------------------------------
+           PHASE 1: ALL DOM READS
+           ------------------------------------------------------------------- */
+
+        // 1A. Hero Depth Exit
+        let heroScale = 1;
+        let heroOpacity = 1;
+        let heroVisible = false;
+        if (heroSection) {
+          const h = heroSection.offsetHeight || vh;
+          if (scrollY <= h * 1.15) {
+            heroVisible = true;
+            const progress = Math.max(0, Math.min(1, scrollY / (h * 0.92)));
+            heroScale = 1 - progress * 0.045;
+            heroOpacity = 1 - progress * 0.42;
+          }
+        }
+
+        // 1B. Adaptive Navbar Theme
+        let nextNavTheme = lastNavTheme;
+        for (let i = 0; i < themedSections.length; i++) {
+          const rect = themedSections[i].getBoundingClientRect();
           if (rect.top <= probeY && rect.bottom > probeY) {
-            activeTheme = sec.getAttribute('data-theme') || 'light';
+            nextNavTheme = themedSections[i].getAttribute('data-theme') || 'light';
             break;
           }
         }
 
-        if (activeTheme === 'dark') {
-          nav.classList.remove('nav-light');
-          nav.classList.add('nav-dark');
-          if (navCta) {
-            navCta.classList.remove('bg-[#059669]', 'text-[#ECF7FD]');
-            navCta.classList.add('bg-[#10B981]', 'text-[#0B2C3D]');
-          }
-        } else {
-          nav.classList.remove('nav-dark');
-          nav.classList.add('nav-light');
-          if (navCta) {
-            navCta.classList.remove('bg-[#10B981]', 'text-[#0B2C3D]');
-            navCta.classList.add('bg-[#059669]', 'text-[#ECF7FD]');
+        // 1C. Section 1 Kinetic Storytelling (Viewport-gated)
+        let storyVisible = false;
+        let lineStates = null;
+        let activeStep = lastStoryStep;
+        if (storySection && storyLines.length && storyBlocks.length) {
+          const sRect = storySection.getBoundingClientRect();
+          if (sRect.bottom >= -120 && sRect.top <= vh + 120) {
+            storyVisible = true;
+            const focusLineY = vh * 0.72;
+            const passedLineY = vh * 0.16;
+
+            lineStates = storyLines.map((line) => {
+              const r = line.getBoundingClientRect();
+              const center = r.top + r.height * 0.5;
+              return {
+                lit: center <= focusLineY,
+                passed: center < passedLineY,
+              };
+            });
+
+            activeStep = 0;
+            for (let i = 0; i < storyBlocks.length; i++) {
+              const bRect = storyBlocks[i].getBoundingClientRect();
+              if (bRect.top <= vh * 0.60) {
+                activeStep = i;
+              }
+            }
           }
         }
-      };
 
-      window.addEventListener(
-        'scroll',
-        () => {
-          if (!ticking) {
-            ticking = true;
-            requestAnimationFrame(updateNavTheme);
-          }
-        },
-        { passive: true }
-      );
-      updateNavTheme();
-    }
+        /* -------------------------------------------------------------------
+           PHASE 2: ALL DOM WRITES
+           ------------------------------------------------------------------- */
 
-    /**
-     * 3. Section 1 (What Are Dental Implants?):
-     *    Kinetic Line-by-Line Illumination + Synchronized Sticky Pedestal Visuals
-     */
-    function initKineticStorytelling() {
-      const section = document.getElementById('section-what');
-      const lines = Array.from(document.querySelectorAll('#section-what .kinetic-line'));
-      const blocks = Array.from(document.querySelectorAll('#section-what .story-block'));
-      const slides = Array.from(document.querySelectorAll('#section-what .story-slide'));
-      const stageWrapper = document.getElementById('story-stage-wrapper');
+        // 2A. Hero Depth Exit
+        if (heroVisible && heroSection) {
+          heroSection.style.setProperty('--hero-exit-scale', heroScale.toFixed(4));
+          heroSection.style.setProperty('--hero-exit-opacity', heroOpacity.toFixed(4));
+        }
 
-      if (!section || !lines.length || !blocks.length) return;
-      let ticking = false;
-
-      const updateStory = () => {
-        ticking = false;
-        const vh = window.innerHeight;
-        const focusLineY = vh * 0.62;
-
-        lines.forEach((line) => {
-          const rect = line.getBoundingClientRect();
-          const lineCenter = rect.top + rect.height * 0.5;
-          if (lineCenter <= focusLineY) {
-            line.classList.add('is-lit');
-            line.classList.toggle('is-passed', lineCenter < vh * 0.24);
+        // 2B. Adaptive Navbar
+        if (nav && nextNavTheme !== lastNavTheme) {
+          lastNavTheme = nextNavTheme;
+          if (nextNavTheme === 'dark') {
+            nav.classList.remove('nav-light');
+            nav.classList.add('nav-dark');
+            if (navCta) {
+              navCta.classList.remove('bg-[#059669]', 'text-[#ECF7FD]');
+              navCta.classList.add('bg-[#10B981]', 'text-[#0B2C3D]');
+            }
           } else {
-            line.classList.remove('is-lit', 'is-passed');
+            nav.classList.remove('nav-dark');
+            nav.classList.add('nav-light');
+            if (navCta) {
+              navCta.classList.remove('bg-[#10B981]', 'text-[#0B2C3D]');
+              navCta.classList.add('bg-[#059669]', 'text-[#ECF7FD]');
+            }
           }
-        });
+        }
 
-        let activeStep = 0;
-        blocks.forEach((block, idx) => {
-          const rect = block.getBoundingClientRect();
-          if (rect.top <= vh * 0.58) {
-            activeStep = idx;
+        // 2C. Section 1 Kinetic Lines & Sticky Stage
+        if (storyVisible && lineStates) {
+          for (let i = 0; i < storyLines.length; i++) {
+            const st = lineStates[i];
+            storyLines[i].classList.toggle('is-lit', st.lit);
+            storyLines[i].classList.toggle('is-passed', st.lit && st.passed);
           }
-        });
 
-        slides.forEach((slide, idx) => {
-          slide.classList.toggle('is-active', idx === activeStep);
-        });
+          if (activeStep !== lastStoryStep) {
+            lastStoryStep = activeStep;
+            for (let i = 0; i < storySlides.length; i++) {
+              storySlides[i].classList.toggle('is-active', i === activeStep);
+            }
+            if (stageWrapper) {
+              stageWrapper.classList.toggle('pedestal-pulse', activeStep === 2);
+            }
+          }
+        }
+      }
 
-        if (stageWrapper) {
-          stageWrapper.classList.toggle('pedestal-pulse', activeStep === 2);
+      const schedule = () => {
+        if (!rafScheduled) {
+          rafScheduled = true;
+          requestAnimationFrame(onScrollFrame);
         }
       };
 
-      window.addEventListener(
-        'scroll',
-        () => {
-          if (!ticking) {
-            ticking = true;
-            requestAnimationFrame(updateStory);
-          }
-        },
-        { passive: true }
-      );
-      updateStory();
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule, { passive: true });
+      onScrollFrame();
     }
 
     /**
@@ -3968,10 +4064,12 @@
 
     /**
      * 6. Section 4 (The Dental Implant Process):
-     *    Continuous Smooth Lerp Horizontal Scroll + Smooth Wave SVG + Illuminated Pedestals
+     *    Pixel-Exact Horizontal Scroll (Eliminates Windows Scrollbar Drift) +
+     *    Smooth Wave SVG + Illuminated Pedestals + On-Demand rAF Engine
      */
     function initHorizontalWaveSection() {
       const section = document.getElementById('section-process');
+      const viewport = document.getElementById('h-viewport');
       const track = document.getElementById('horizontal-track');
       const slides = Array.from(document.querySelectorAll('.h-slide'));
       const waveSvg = document.getElementById('wave-svg');
@@ -3983,17 +4081,19 @@
       const btnPrev = document.getElementById('btn-prev-slide');
       const btnNext = document.getElementById('btn-next-slide');
 
-      if (!section || !track || !slides.length || !waveSvg || !basePath || !progressPath) return;
+      if (!section || !viewport || !track || !slides.length || !waveSvg || !basePath || !progressPath) return;
 
       const totalSlides = slides.length;
       const SVG_NS = 'http://www.w3.org/2000/svg';
 
+      let slideWidth = viewport.clientWidth || document.documentElement.clientWidth;
       let targetProgress = 0;
       let smoothProgress = 0;
       let totalPathLength = 1;
       let nodeRatios = [];
       let nodeElements = [];
-      let currentActiveIndex = 0;
+      let currentActiveIndex = -1;
+      let rafActive = false;
 
       const viewObserver = new IntersectionObserver(
         (entries) => {
@@ -4003,15 +4103,80 @@
             }
           });
         },
-        { threshold: 0.08 }
+        { threshold: 0.05 }
       );
       viewObserver.observe(section);
 
+      function renderProgress() {
+        const maxTranslateX = (totalSlides - 1) * slideWidth;
+        const currentX = smoothProgress * maxTranslateX;
+        track.style.transform = `translate3d(${-currentX.toFixed(2)}px, 0, 0)`;
+
+        if (totalPathLength > 1) {
+          const ratio = smoothProgress;
+          const dashOffset = totalPathLength * (1 - ratio);
+          progressPath.style.strokeDashoffset = `${dashOffset.toFixed(2)}`;
+
+          for (let i = 0; i < nodeElements.length; i++) {
+            const reached = ratio >= nodeRatios[i] - 0.012;
+            nodeElements[i].classList.toggle('is-lit', reached);
+            if (slides[i]) {
+              slides[i].classList.toggle('is-reached', reached);
+            }
+          }
+        }
+
+        const continuousIndex = smoothProgress * (totalSlides - 1);
+        for (let i = 0; i < slides.length; i++) {
+          const dist = Math.abs(continuousIndex - i);
+          const focus = Math.max(0, 1 - dist * 1.15);
+          slides[i].style.setProperty('--focus', focus.toFixed(3));
+        }
+
+        const nearestIndex = Math.round(continuousIndex);
+        if (nearestIndex !== currentActiveIndex) {
+          currentActiveIndex = nearestIndex;
+          if (counterEl) {
+            counterEl.textContent = `0${currentActiveIndex + 1} / 0${totalSlides}`;
+          }
+          stepPills.forEach((pill, i) => {
+            pill.classList.toggle('is-active', i === currentActiveIndex);
+          });
+        }
+      }
+
+      function tickHorizontal() {
+        const diff = targetProgress - smoothProgress;
+        smoothProgress += diff * 0.1;
+
+        if (Math.abs(diff) < 0.00025) {
+          smoothProgress = targetProgress;
+          renderProgress();
+          rafActive = false;
+          return;
+        }
+
+        renderProgress();
+        requestAnimationFrame(tickHorizontal);
+      }
+
+      function wakeHorizontal() {
+        if (!rafActive) {
+          rafActive = true;
+          requestAnimationFrame(tickHorizontal);
+        }
+      }
+
       function buildWaveGeometry() {
         try {
+          // Lock slide width to exact viewport clientWidth (eliminates Windows scrollbar drift)
+          slideWidth = viewport.clientWidth || document.documentElement.clientWidth;
+          section.style.setProperty('--slide-w', `${slideWidth}px`);
+
+          // Read anchor coordinates relative to #horizontal-track (translation cancels cleanly)
           const trackRect = track.getBoundingClientRect();
-          const trackWidth = track.scrollWidth;
-          const trackHeight = track.clientHeight || window.innerHeight;
+          const trackWidth = slideWidth * totalSlides;
+          const trackHeight = viewport.clientHeight || window.innerHeight;
 
           waveSvg.setAttribute('width', trackWidth);
           waveSvg.setAttribute('height', trackHeight);
@@ -4042,7 +4207,6 @@
 
           totalPathLength = progressPath.getTotalLength() || 1;
           progressPath.style.strokeDasharray = `${totalPathLength}`;
-          progressPath.style.strokeDashoffset = `${totalPathLength}`;
 
           const samples = 240;
           const sampledPts = [];
@@ -4106,6 +4270,8 @@
             nodesLayer.appendChild(g);
             return g;
           });
+
+          renderProgress();
         } catch (err) {
           console.error('Wave geometry error:', err);
         }
@@ -4115,7 +4281,11 @@
         const rect = section.getBoundingClientRect();
         const scrollableDist = Math.max(1, section.offsetHeight - window.innerHeight);
         const scrolled = -rect.top;
-        targetProgress = Math.max(0, Math.min(1, scrolled / scrollableDist));
+        const nextTarget = Math.max(0, Math.min(1, scrolled / scrollableDist));
+        if (Math.abs(nextTarget - targetProgress) > 0.0001) {
+          targetProgress = nextTarget;
+          wakeHorizontal();
+        }
       }
 
       function scrollToSlide(index) {
@@ -4136,56 +4306,17 @@
       window.addEventListener('resize', () => {
         buildWaveGeometry();
         computeScrollTarget();
-      });
+      }, { passive: true });
 
-      function animate() {
-        smoothProgress += (targetProgress - smoothProgress) * 0.085;
-        if (Math.abs(targetProgress - smoothProgress) < 0.0001) {
-          smoothProgress = targetProgress;
-        }
-
-        const maxTranslateX = (totalSlides - 1) * window.innerWidth;
-        const currentX = smoothProgress * maxTranslateX;
-        track.style.transform = `translate3d(${-currentX.toFixed(2)}px, 0, 0)`;
-
-        if (totalPathLength > 1) {
-          const ratio = smoothProgress;
-          const dashOffset = totalPathLength * (1 - ratio);
-          progressPath.style.strokeDashoffset = `${dashOffset.toFixed(2)}`;
-
-          nodeElements.forEach((nodeEl, i) => {
-            const reached = ratio >= nodeRatios[i] - 0.01;
-            nodeEl.classList.toggle('is-lit', reached);
-            if (slides[i]) {
-              slides[i].classList.toggle('is-reached', reached);
-            }
-          });
-        }
-
-        const continuousIndex = smoothProgress * (totalSlides - 1);
-        slides.forEach((slide, i) => {
-          const dist = Math.abs(continuousIndex - i);
-          const focus = Math.max(0, 1 - dist * 1.15);
-          slide.style.setProperty('--focus', focus.toFixed(3));
-        });
-
-        const nearestIndex = Math.round(continuousIndex);
-        if (nearestIndex !== currentActiveIndex) {
-          currentActiveIndex = nearestIndex;
-          if (counterEl) {
-            counterEl.textContent = `0${currentActiveIndex + 1} / 0${totalSlides}`;
-          }
-          stepPills.forEach((pill, i) => {
-            pill.classList.toggle('is-active', i === currentActiveIndex);
-          });
-        }
-
-        requestAnimationFrame(animate);
+      // Rebuild wave geometry after fonts & full window load so node positions are 100% exact
+      window.addEventListener('load', buildWaveGeometry);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(buildWaveGeometry);
       }
 
       buildWaveGeometry();
       computeScrollTarget();
-      animate();
+      renderProgress();
     }
 
     /**
@@ -4296,7 +4427,7 @@
               }
             });
           },
-          { threshold: 0.16 }
+          { threshold: 0.1 }
         );
         finaleObserver.observe(section);
       }
@@ -4384,7 +4515,7 @@
     }
 
     /**
-     * 10. Scroll Reveal Observer across all sections
+     * 10. Scroll Reveal Observer — Low threshold & snappy entrance
      */
     function initScrollReveals() {
       const elements = document.querySelectorAll('.reveal-up');
@@ -4399,7 +4530,7 @@
             }
           });
         },
-        { threshold: 0.14 }
+        { threshold: 0.04, rootMargin: '0px 0px -20px 0px' }
       );
 
       elements.forEach((el) => observer.observe(el));
@@ -4407,8 +4538,8 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       initPreloaderAndHero();
-      initAdaptiveNavbar();
-      initKineticStorytelling();
+      initMobileMenu();
+      initUnifiedScrollEngine();
       initExpandingPanels();
       initSpotlightEditorialList();
       initHorizontalWaveSection();
