@@ -17,7 +17,39 @@
       "destination": "/orthodontics.html"
     },
     {
-      "source": "/((?!llms\\.txt|robots\\.txt|sitemap\\.xml|\\.well-known/|assets/|fonts/|favicon|apple-touch-icon|dental-implants|orthodontics).*)",
+      "source": "/dental-implants-sdoc",
+      "destination": "/dental_implants_landing_page_sdoc.html"
+    },
+    {
+      "source": "/dental-implants-sdoc/",
+      "destination": "/dental_implants_landing_page_sdoc.html"
+    },
+    {
+      "source": "/dental_implants_landing_page_sdoc",
+      "destination": "/dental_implants_landing_page_sdoc.html"
+    },
+    {
+      "source": "/dental_implants_landing_page_sdoc/",
+      "destination": "/dental_implants_landing_page_sdoc.html"
+    },
+    {
+      "source": "/orthodontics-sdoc",
+      "destination": "/orthodontics_landing_page_sdoc.html"
+    },
+    {
+      "source": "/orthodontics-sdoc/",
+      "destination": "/orthodontics_landing_page_sdoc.html"
+    },
+    {
+      "source": "/orthodontics_landing_page_sdoc",
+      "destination": "/orthodontics_landing_page_sdoc.html"
+    },
+    {
+      "source": "/orthodontics_landing_page_sdoc/",
+      "destination": "/orthodontics_landing_page_sdoc.html"
+    },
+    {
+      "source": "/((?!llms\\.txt|robots\\.txt|sitemap\\.xml|\\.well-known/|assets/|fonts/|favicon|apple-touch-icon|dental-implants|orthodontics|dental_implants_landing_page_sdoc|orthodontics_landing_page_sdoc|v2ortho).*)",
       "destination": "/index.html"
     }
   ],
